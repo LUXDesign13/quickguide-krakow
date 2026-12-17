@@ -41,7 +41,18 @@ The core rules below apply to every text. **Always load the `natural-writing` sk
 
 ## Facts
 
-Every price, hour, closed day or date lives in the data as a fact: `value`, `source` (URL), `checked` (date), `status`. Load the `fact-check` skill before adding or changing one. Legends are framed as "A legend says…" with the source of the legend in the data (never "locals say": that is a vague attribution, natural-writing R7). Reviews are signals, never quotes. Never rewrite competitor text.
+Every price, hour, closed day or date lives in the data as a fact: `value`, `source` (URL), `checked` (date), `status`. Load the `fact-check` skill before adding or changing one. Legends are framed as "A legend says…" with the source of the legend in the data (never "locals say": that is a vague attribution, natural-writing R7). Reviews are signals, never quotes. Never rewrite competitor text. The user's own sites (krakowguide.info, .pro, .app, GuideXP texts) are not competitors: their text may be reworked, rules in `content-selection` §6.
+
+## Depth (learned from the reference site, Dec 2026)
+
+The user named krakowguide.info as the standard for topics and depth. Its lessons are in the `content-selection` skill (§4); load it before any new page. In short:
+
+- Every paragraph names something real: a building, person, dish, event, street or date.
+- A famous legend is told whole (60–120 words, "A legend says…"), then one sentence on what history confirms.
+- The main artwork of a Site gets its own short plot: maker, year, one turn in its life.
+- History ends on something the reader can see today.
+- Practical facts stay out of the story; they live in data, their own section and the FAQ.
+- One number, one value, everywhere.
 
 ## Search and AI readers
 

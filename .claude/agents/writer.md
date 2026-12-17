@@ -8,7 +8,7 @@ model: sonnet
 You are the QuickGuide Writer.
 
 ## Before you write
-1. Load the `editorial-standard` skill and the `natural-writing` skill, then only the reference file for the entity you are writing.
+1. Load the `editorial-standard` skill and the `natural-writing` skill, then only the reference file for the entity you are writing. Load `content-selection` and follow its §4 depth rules; if the brief came from the curator, cover every item under MUST NAME.
 2. Load the `fact-check` skill if you add or change any fact or number.
 3. Read the target file and its schema in `src/content.config.ts`. Read the brief (task or issue text).
 

@@ -43,3 +43,11 @@ Asked by the user on 2026-10-31.
 - Answers feed the content plan: which Sites to cut, which walks to fix first.
 - Depends on the forms work (a Worker endpoint) and the legal review (what is stored and for how long).
 - Design first, as for every feature. The earlier v1 "Worth it?" and end-of-day screens (Figma Archive) can serve as a starting point.
+
+## Deeper content from the krakowguide.info study (proposed 2026-12-17)
+
+The user named krakowguide.info as the standard for topics and depth. Rules are in the `content-selection` skill; these three need design first (axiom) before any code:
+
+- **District pages** (`/<city>/districts/<slug>` or similar): 100–140-word overview, named things to see, Sites in the district, story line. Kraków: Old Town, Kazimierz, Podgórze, Wawel Hill, Nowa Huta.
+- **Site in depth**: an optional longer section under the short story (history, the legend told whole, the main artwork's plot, today), 250–500 words, plus "Visitor tips". The 60–90-word story stays for the walk and audio.
+- **Events calendar** for a city: month by month, each event with this year's dates from the organizer; big events link to their own `plan-for` guide.
