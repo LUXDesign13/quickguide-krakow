@@ -1,0 +1,38 @@
+# Address, founding year and hours confirmed on the official site. Kept as draft, not for review yet: it opens at 9:00,
+# so it does not fit the ~8:15 Coffee slot at the Barbican. Tier niche until a second independent major source is added.
+# Second source for "popular" (visitmalopolska.pl, culture.pl) appeared in search but was not opened.
+# A 2014 court dispute over the furniture (skozk.pl, 2014-10-01) is not a closure.
+city: krakow
+slug: jama-michalika
+name: "Jama Michalika"
+kind: cafe
+tier: niche
+area: "Old Town"
+near: florian-gate-and-barbican
+status: draft
+origin: scout
+why: "Cafe founded in 1895; the cakes include kremówki, Sernik Krakowski and the Wawel cake."
+officialUrl: "https://www.jamamichalika.pl/"
+practical:
+  address:
+    value: "ul. Floriańska 45, 31-019 Kraków"
+    source: "https://www.jamamichalika.pl/en/"
+    checked: 2026-12-17
+    status: verified-online
+  hours:
+    value: "Daily 9:00–22:00; Fri–Sat 9:00–23:00"
+    source: "https://jamamichalika.pl/kontakt-2/"
+    checked: 2026-12-17
+    status: verified-online
+facts:
+  founded:
+    value: "1895"
+    source: "https://www.jamamichalika.pl/"
+    checked: 2026-12-17
+    status: verified-online
+  cakes:
+    value: "Kremówki, Sernik Krakowski and Wawel cake are named on the home page."
+    source: "https://www.jamamichalika.pl/"
+    checked: 2026-12-17
+    status: verified-online
+photos: []

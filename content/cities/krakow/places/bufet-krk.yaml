@@ -1,0 +1,58 @@
+# Scout run 2026-12-17; reviewer fixes the same day. Tier niche: the krakow.pl page only repeats the Michelin list,
+# so there is one independent major source. Fits the Dinner slot (Tue-Sun); lunch only Sat-Sun.
+city: krakow
+slug: bufet-krk
+name: "Bufet KRK"
+kind: restaurant
+tier: niche
+price: "€€"
+area: "Kazimierz"
+near: old-synagogue
+status: reviewed
+origin: scout
+why: "Brasserie by the Old Synagogue; order the homemade black pudding (kaszanka) with foie gras and caramelized onion."
+officialUrl: "https://bufetkrk.com"
+practical:
+  address:
+    value: "ul. Dajwór 8, 31-035 Kraków"
+    source: "https://bufetkrk.com/"
+    checked: 2026-12-17
+    status: verified-online
+  hours:
+    value: "Closed Monday. Tue–Fri 16:00–23:00 (orders until 22:00). Sat 13:00–23:00 (orders until 22:00). Sun 13:00–22:00 (orders until 21:00)."
+    source: "https://bufetkrk.com/"
+    checked: 2026-12-17
+    status: verified-online
+facts:
+  priceBand:
+    value: "Mains 59–99 PLN, grill 75–149 PLN (trout 149); starters 36–59 PLN. Band €€."
+    source: "https://bufetkrk.com/menu"
+    checked: 2026-12-17
+    status: verified-online
+  award:
+    value: "Michelin Bib Gourmand, 2026 guide; described as a modern brasserie, younger sibling of Bottiglieria 1881."
+    source: "https://guide.michelin.com/en/lesser-poland/krakow/restaurant/bufet-krk"
+    checked: 2026-12-17
+    status: verified-online
+  award-city:
+    value: "Listed among Bib Gourmand restaurants, first-time recipient."
+    source: "https://krakow.pl/krakow_open_city/news/322875,245,komunikat,krakow%E2%80%99s_culinary_gems_recognised_by_the_michelin_guide.html"
+    checked: 2026-12-17
+    status: verified-online
+    note: "Page dated 2026-05-29."
+  district:
+    value: "The official site places it in Kazimierz."
+    source: "https://bufetkrk.com/"
+    checked: 2026-12-17
+    status: verified-online
+  location:
+    value: "Michelin coordinates 50.05185, 19.94932: about 75 m from the Old Synagogue."
+    source: "https://guide.michelin.com/en/lesser-poland/krakow/restaurant/bufet-krk"
+    checked: 2026-12-17
+    status: verified-online
+  blackPudding:
+    value: "Domowa kaszanka (homemade black pudding with foie gras, caramelized onion, guanciale, marjoram), starter, 59 PLN."
+    source: "https://bufetkrk.com/menu"
+    checked: 2026-12-17
+    status: verified-online
+photos: []

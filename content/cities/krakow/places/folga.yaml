@@ -1,0 +1,49 @@
+# STUB: address confirmed on the official site, but folgakrakow.pl shows no opening hours (its menu PDF and booking page did not load).
+# Hours below come from the Michelin Guide page (2026 edition, no day-level date) -> to-recheck. No price band: the PDF menu was not readable.
+# Weekday lunch is not possible: Mon-Thu it opens at 16:00 per Michelin. Use as dinner, or lunch Fri-Sun.
+city: krakow
+slug: folga
+name: "Folga"
+kind: restaurant
+tier: niche
+area: "Kazimierz"
+near: plac-nowy
+status: stub
+origin: scout
+why: "Brasserie on Plac Nowy; the menu includes oysters and ceviche."
+officialUrl: "https://folgakrakow.pl/en/front-page/"
+practical:
+  address:
+    value: "ul. Estery 12, Kraków"
+    source: "https://folgakrakow.pl/en/contact/"
+    checked: 2026-12-17
+    status: verified-online
+  hours:
+    value: "Mon–Wed 16:00–22:00, Thu 16:00–23:00, Fri 12:00–23:00, Sat 12:00–22:00, Sun 12:00–21:00"
+    source: "https://guide.michelin.com/en/lesser-poland/krakow/restaurant/folga"
+    checked: 2026-12-17
+    status: to-recheck
+    note: "Michelin page, 2026 guide, not dated by day. The official site gives no hours."
+  booking:
+    value: "Reservations through the TheFork widget on the official site, or by phone +48 515 392 674."
+    source: "https://folgakrakow.pl/"
+    checked: 2026-12-17
+    status: verified-online
+facts:
+  award:
+    value: "Michelin Bib Gourmand, 2026 guide. Michelin describes it as a lively brasserie on Plac Nowy."
+    source: "https://guide.michelin.com/en/lesser-poland/krakow/restaurant/folga"
+    checked: 2026-12-17
+    status: verified-online
+  award-city:
+    value: "Listed among Bib Gourmand restaurants."
+    source: "https://krakow.pl/krakow_open_city/news/322875,245,komunikat,krakow%E2%80%99s_culinary_gems_recognised_by_the_michelin_guide.html"
+    checked: 2026-12-17
+    status: verified-online
+    note: "Page dated 2026-05-29; the city page reports the Michelin list, so not an independent second source."
+  menu:
+    value: "Michelin: menu runs from oysters and arancini to tempura and ceviche."
+    source: "https://guide.michelin.com/en/lesser-poland/krakow/restaurant/folga"
+    checked: 2026-12-17
+    status: verified-online
+photos: []
