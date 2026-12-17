@@ -2,7 +2,7 @@
 city: krakow
 slug: krakow-christmas-market-and-szopki
 type: plan-for
-status: draft
+status: reviewed
 title: "Kraków Christmas market and szopki: dates, food, where"
 description: "Kraków's Christmas market on the Main Market Square runs Nov 27, 2026 to Jan 1, 2027. Where to see the szopki, the Nativity scenes of Kraków."
 question: "When and where is the Kraków Christmas market, and where do you see the szopki?"
@@ -98,7 +98,7 @@ facts:
     status: verified-online
     note: "The museum page confirms the 19th century, the bricklayers, the first contest on Dec 21, 1937 and Dobrzycki. Wikipedia says masons and woodworkers; museum wording used."
   appearance:
-    value: "A szopka is a lightweight structure that shows the nativity scene with Kraków's houses and monuments, each reinterpreted by its maker. Figurines and lighting also show events from Kraków, Poland and the world. About forty of the most active makers build new ones every year."
+    value: "A szopka is a lightweight structure that shows the nativity scene with Kraków's houses and monuments, each reinterpreted by its maker. Figurines and lighting also show events from Kraków, Poland and the world. Forty of the most active makers build new ones every year."
     source: "https://ich.unesco.org/en/RL/nativity-scene-szopka-tradition-in-krakow-01362?RL=01362"
     checked: 2026-12-17
     status: verified-online
@@ -127,11 +127,11 @@ faq:
   - q: "When is the Kraków Christmas market in 2026?"
     a: "It runs from Nov 27, 2026 to Jan 1, 2027 on the Main Market Square. The city lists about 100 trade and food kiosks. Daily hours are not in the city announcement. Check the organizer, Krakowska Kongregacja Kupiecka, before you plan Dec 24–26 or Jan 1."
   - q: "What food do you find at the Kraków Christmas market?"
-    a: "The city lists maczanka krakowska (a pork sandwich), pierogi, sausages and highland cheeses. For something sweet, there is hand-decorated gingerbread, roasted nuts, krówki fudge and hot chocolate. Vendors come from six countries."
+    a: "The city lists maczanka krakowska (a pork sandwich), pierogi, sausages and highland cheeses. For something sweet, there is hand-decorated gingerbread, roasted nuts, krówki fudge and hot chocolate. Vendors come from Poland, Lithuania, Ukraine, Slovakia, the UK and Hungary, so some stalls sell food from those countries."
   - q: "What are szopki?"
     a: "A szopka is a Kraków Nativity scene built as a small model of the city. It shows the manger inside a structure of houses and monuments. Forty of the most active makers build new ones each year. UNESCO listed the tradition in 2018."
   - q: "Where can you see the szopki in Kraków?"
-    a: "The Museum of Kraków shows the contest entries at Krzysztofory Palace, Rynek Główny 35, from December to February. On contest day, the entries stand on the steps of the Adam Mickiewicz Monument before the jury sees them."
+    a: "The Museum of Kraków shows the contest entries at Krzysztofory Palace, Rynek Główny 35, from December to February. On contest day, the entries stand on the steps of the Adam Mickiewicz Monument before the jury sees them. After each show, the museum buys the finest szopki for its collection."
 sources:
   - title: "City of Kraków: Christmas market returns to the Main Market Square (2026)"
     url: "https://krakow.pl/aktualnosci/346609,33,komunikat,krakow_w_swiatecznej_odslonie__jarmark_bozonarodzeniowy_wraca_na_rynek_glowny.html"
@@ -161,7 +161,7 @@ On Dec 19 a carol procession (Korowód Kolędniczy) leaves the Barbican at 11:30
 
 The city's food list is long. Look for maczanka krakowska, a pork sandwich from Kraków. There are also pierogi, sausages, highland cheeses and hot chocolate. For sweets, buy hand-decorated gingerbread (pierniki), roasted nuts or krówki, a soft fudge.
 
-Last year's official announcement lists the goods. There are hand-painted baubles, wreaths, candles and embroidered textiles. Cooks can pick up a wooden rolling pin. For winter, look at the wool products, leather goods and sheepskin coats.
+Last year's stalls sold hand-painted baubles, wreaths, candles and embroidered textiles, says the official announcement. Cooks can pick up a wooden rolling pin. For winter, look at the wool products, leather goods and sheepskin coats.
 
 Small Nativity scenes are sold too. Buy one before the museum, and you will see how far the contest pieces go beyond it.
 
@@ -177,7 +177,7 @@ Missed the day? The Museum of Kraków shows the entries at Krzysztofory Palace, 
 
 ## The tradition behind the szopki
 
-The szopka began in the 19th century. Part of its start was money: bricklayers from Kraków's suburbs built Nativity scenes for winter income. They carried them from house to house. After World War I the custom faded.
+The szopka began in the 19th century. Part of its start was money: bricklayers from Kraków's suburbs built Nativity scenes for winter income. Carrying a szopka from house to house was a winter custom. After World War I the custom faded.
 
 In 1937 Jerzy Dobrzycki, who worked at the city hall, started a contest to save it. The first one was on Dec 21, 1937. The Museum of Kraków has run it since 1946. A family category began in 2018.
 

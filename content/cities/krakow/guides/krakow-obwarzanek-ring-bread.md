@@ -2,11 +2,11 @@
 city: krakow
 slug: krakow-obwarzanek-ring-bread
 type: eat-and-shop
-status: draft
+status: reviewed
 title: "Obwarzanek krakowski: Kraków's ring bread"
 description: "Kraków's obwarzanek: a boiled, baked ring of bread first recorded in 1394. Its name has been EU-protected since 2010."
 question: "What is the obwarzanek sold in Kraków, and where does it come from?"
-shortAnswer: "The obwarzanek krakowski is a twisted ring of dough, boiled and then baked, 12–17 cm across. A royal court account from 1394 is the earliest record. Since 2010 the name has been an EU Protected Geographical Indication. Only bakers in Kraków and two nearby counties may use it."
+shortAnswer: "The obwarzanek krakowski is a twisted ring of dough, boiled and then baked, 12–17 cm across. A royal court account from 1394 is the earliest record. Since 2010 the name has been an EU Protected Geographical Indication, for bakers in Kraków and two nearby counties only."
 updated: 2026-12-17
 sites: [main-market-square, florian-gate-and-barbican]
 readMinutes: 4
@@ -92,7 +92,7 @@ faq:
   - q: "Where can obwarzanek krakowski be made?"
     a: "The protected ring may be made in the city of Kraków and in the Kraków and Wieliczka counties. Both are in Lesser Poland Voivodeship. A ring baked elsewhere can be a similar bread, but it cannot carry the name obwarzanek krakowski."
   - q: "Where do you buy obwarzanek in Kraków?"
-    a: "Buy it from a street cart, a bakery or a shop. Carts are the classic way: the 2010 EU document counted about 170–180 of them in Kraków. It stays fresh for only a few hours. Buy it in the morning and eat it the same day."
+    a: "Buy it from a street cart, a bakery or a shop. Street carts are one way: the 2010 EU document counted about 170–180 of them in Kraków. It stays fresh for only a few hours. Buy it in the morning and eat it the same day."
   - q: "Which topping should I choose?"
     a: "Start with poppy seed or salt for a first try. The EU specification lists salt, sesame, poppy seed, black cumin, spice and herb mixes, cheese and onion, and allows others. Poppy seed, sesame and salt are the three the Polish Ministry of Agriculture names."
 sources:
@@ -120,11 +120,11 @@ In 1496 King Jan Olbracht (John I Albert) gave Kraków bakers a privilege. Outsi
 
 In 1611 the bakers' guild took control of obwarzanki sales in the city and chose the sellers. A resolution of Jan 22, 1802 let each baker bake obwarzanki when his turn came. From 1843 the turns were drawn by lottery.
 
-Those guild rules ended long ago. The rings still sell on the street, from carts instead of stalls.
+The lottery was set to run until 1849. The rings still sell on the street, from carts now instead of stalls.
 
 ## How Kraków sells it today
 
-The ring has always been a morning bread. Old stalls, called jatki, opened before 6:00 so residents had fresh obwarzanki for breakfast. In the 1950s sellers carried them in wicker baskets.
+It was a morning bread. Old stalls, called jatki, opened before 6:00 so residents had fresh obwarzanki for breakfast. In the 1950s sellers carried them in wicker baskets.
 
 Today you buy one in a shop, a bakery or from a street cart. The 2010 EU document counted about 170–180 carts in Kraków. Freshness is the catch: an obwarzanek stays fresh for only a few hours. Eat it the same day.
 
@@ -136,6 +136,6 @@ The name may be used for rings made in the city of Kraków and in the Kraków an
 
 ## Do it in Explore
 
-The [one-day Explore](/krakow/explore/one-day) leaves a snack slot at about 8:45 near the [Main Market Square](/krakow/main-market-square). That is a map-based estimate, not a timed visit. The walk starts earlier at the [Florian Gate and Barbican](/krakow/florian-gate-and-barbican), with a coffee stop planned there.
+The [one-day Explore](/krakow/explore/one-day) leaves a snack slot at ≈ 8:45 near the [Main Market Square](/krakow/main-market-square). The walk starts earlier at the [Florian Gate and Barbican](/krakow/florian-gate-and-barbican), with a coffee stop planned there.
 
-Morning is the right time for this bread anyway. Look for a cart as you walk from the gate to the square, and pick poppy seed or salt.
+Morning is the right time for an obwarzanek anyway. Look for a cart as you walk from the gate to the square, and pick poppy seed or salt.
