@@ -8,7 +8,8 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Photo from '../../components/Photo.astro';
 import CardPlace from '../../components/CardPlace.astro';
-import { GUIDE_TYPE, firstPhoto, formatDate, getCity, getExploreVariants, getSites } from '../../lib/data';
+import { GUIDE_TYPE, firstPhoto, formatDate, getCity, getExploreVariants, getHandbook, getSites } from '../../lib/data';
+import { guidePhoto as photoOfGuide } from '../../lib/photos';
 
 export async function getStaticPaths() {
   const guides = (await getCollection('guides')).filter((g) => g.data.status === 'reviewed' || g.data.status === 'published');
@@ -26,7 +27,8 @@ const bySlug = new Map(sites.map((s) => [s.data.slug, s]));
 const missing = d.sites.filter((s) => !bySlug.has(s));
 if (missing.length) throw new Error(`Guide ${guide.id}: unknown site(s) ${missing.join(', ')}`);
 
-const guidePhoto = (g: typeof guide) => g.data.photos[0] ?? (g.data.sites.map((s) => bySlug.get(s)).find((s) => s && firstPhoto(s)) ? firstPhoto(g.data.sites.map((s) => bySlug.get(s)).find((s) => s && firstPhoto(s))!) : null);
+const dayTrips = (await getHandbook()).dayTrips;
+const guidePhoto = (g: typeof guide) => photoOfGuide(g, [...bySlug.values()], dayTrips);
 const photo = guidePhoto(guide);
 
 // "Do it in Explore": the first Site of this guide that is on an Explore walk.

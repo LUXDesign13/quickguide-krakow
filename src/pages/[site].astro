@@ -10,6 +10,7 @@ import CardSquare from '../components/k/CardSquare.astro';
 import SectionHead from '../components/k/SectionHead.astro';
 import RowPlace from '../components/RowPlace.astro';
 import AudioPlayer from '../components/AudioPlayer.astro';
+import { guidePhoto } from '../lib/photos';
 import { GUIDE_TYPE, LICENSE_INFO, PLACE_KIND, VISIT_LABEL, factLabel, getCityGuides, getHandbook, getInspirationCards, getPlacesNear, firstPhoto, formatDate, getCity, getExploreVariants, getSites, url } from '../lib/data';
 
 export async function getStaticPaths() {
@@ -86,10 +87,11 @@ const nearby = route
 const along = await getPlacesNear(cityId, d.slug);
 
 // District of this Site (handbook.yaml) for the breadcrumb.
-const district = (await getHandbook()).districts.find((x) => x.status === 'live' && x.sites.includes(d.slug));
+const hb = await getHandbook();
+const district = hb.districts.find((x) => x.status === 'live' && x.sites.includes(d.slug));
 // Related reading: guides and Inspirations that name this Site.
 const related = [
-  ...(await getCityGuides(cityId)).filter((g) => g.data.sites.includes(d.slug)).map((g) => ({ href: url.guide(g.data.slug), title: g.data.title, overline: `Guide · ${GUIDE_TYPE[g.data.type]}`, meta: g.data.teaser, photo: g.data.photos[0] ?? null })),
+  ...(await getCityGuides(cityId)).filter((g) => g.data.sites.includes(d.slug)).map((g) => ({ href: url.guide(g.data.slug), title: g.data.title, overline: `Guide · ${GUIDE_TYPE[g.data.type]}`, meta: g.data.teaser, photo: guidePhoto(g, citySites, hb.dayTrips) })),
   ...(await getInspirationCards(cityId)).filter((i) => i.href && (i.audio?.siteHref === url.site(d.slug) || (i.photo && firstPhoto(site)?.file === i.photo.file))).map((i) => ({ href: i.href!, title: i.title, overline: i.overline, meta: i.body, photo: i.photo })),
 ].slice(0, 4);
 

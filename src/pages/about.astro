@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
+import { PHOTOS } from '../lib/photos';
 
 const find = [
   { title: 'Sites', text: 'One page per Site: what to see, tickets, hours and a short story.' },
@@ -18,7 +19,7 @@ const find = [
       <h1 class="display-l">The modern Kraków handbook</h1>
       <p class="lead">QuickGuide Kraków is a free handbook to the city, for a weekend or a longer stay. It tells you what is worth seeing, how the districts differ, what to eat, and the practical things that save you time. Explore puts every Site on one map, with a short story and audio at each one.</p>
     </div>
-    <Photo class="split-photo" />
+    <Photo class="split-photo" photo={PHOTOS['royal-route']} eager sizes="(max-width: 1100px) 100vw, 520px" />
   </section>
 
   <section class="container section" aria-labelledby="find-title">
@@ -43,7 +44,7 @@ const find = [
     <h2 id="join-title" class="heading-l block-title">Join in</h2>
     <div class="join">
       <a class="join-card with-photo" href="/write">
-        <Photo class="join-photo" />
+        <Photo class="join-photo" photo={PHOTOS.kazimierz} sizes="280px" />
         <span class="join-text">
           <span class="overline">For writers and locals</span>
           <span class="join-name">Write for QuickGuide</span>

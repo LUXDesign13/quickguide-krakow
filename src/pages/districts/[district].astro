@@ -9,7 +9,7 @@ import PageHero from '../../components/k/PageHero.astro';
 import SectionHead from '../../components/k/SectionHead.astro';
 import CardSquare from '../../components/k/CardSquare.astro';
 import { CITY, GUIDE_TYPE, PLACE_KIND, VISIT_LABEL, firstPhoto, getCityGuides, getExploreVariants, getHandbook, getSites, url } from '../../lib/data';
-import { DISTRICT_MAP, districtPhoto } from '../../lib/photos';
+import { DISTRICT_MAP, districtPhoto, guidePhoto } from '../../lib/photos';
 
 export async function getStaticPaths() {
   const hb = await getHandbook();
@@ -117,7 +117,7 @@ const jsonLd = [
       <section class="container k-section" aria-labelledby="guides-title">
         <SectionHead id="guides-title" title="Guides" link={{ href: url.guides, label: 'All guides' }} />
         <div class="grid-2">
-          {guides.map((g) => <RowPlace href={url.guide(g.data.slug)} photo={g.data.photos[0] ?? null} overline={GUIDE_TYPE[g.data.type]} title={g.data.title} meta={g.data.teaser} />)}
+          {guides.map((g) => <RowPlace href={url.guide(g.data.slug)} photo={guidePhoto(g, all, hb.dayTrips)} overline={GUIDE_TYPE[g.data.type]} title={g.data.title} meta={g.data.teaser} />)}
         </div>
       </section>
     )
@@ -126,7 +126,7 @@ const jsonLd = [
   <section class="container k-section" aria-labelledby="others-title">
     <SectionHead id="others-title" title="Other districts" link={{ href: url.districts, label: 'All districts' }} />
     <div class="grid-4 k-scroll">
-      {others.map((x) => <CardSquare href={x.status === 'live' ? url.district(x.slug) : undefined} photo={districtPhoto(x.slug, all)} title={x.name} body={x.card} meta={x.status === 'live' ? `${x.sites.length} Sites` : 'Guide in progress'} />)}
+      {others.map((x) => <CardSquare href={x.status === 'live' ? url.district(x.slug) : undefined} photo={districtPhoto(x.slug, all)} placeholder="district" title={x.name} body={x.card} meta={x.status === 'live' ? `${x.sites.length} Sites` : 'Guide in progress'} />)}
     </div>
   </section>
 

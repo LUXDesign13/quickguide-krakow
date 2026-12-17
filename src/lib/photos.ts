@@ -64,3 +64,19 @@ export function districtPhoto(slug: string, sites: Site[]): PhotoRef | null {
 
 /** Hero map per district; districts without their own map yet use the city map. */
 export const DISTRICT_MAP: Record<string, string> = { kazimierz: 'kazimierz' };
+
+type GuideLike = { data: { slug: string; photos: { file: string; alt: string; credit: string; creditUrl?: string }[]; sites: string[] } };
+/** Photo for a guide card: its own photo, else the photo of the day trip it plans, else the first linked Site photo. */
+export function guidePhoto(g: GuideLike, sites: Site[], dayTrips: { guide?: string; photo: string }[] = []): PhotoRef | null {
+  if (g.data.photos[0]) return g.data.photos[0];
+  const trip = dayTrips.find((t) => t.guide === g.data.slug);
+  if (trip) return photoFor(trip.photo, sites);
+  for (const s of g.data.sites) {
+    const p = photoFor(s, sites);
+    if (p) return p;
+  }
+  return null;
+}
+
+/** Kinds of the branded photo placeholder (Figma Photo / Placeholder 41:2558). */
+export type Placeholder = 'site' | 'food' | 'district' | 'trip' | 'event';

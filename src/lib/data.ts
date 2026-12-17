@@ -1,4 +1,5 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { guidePhoto } from './photos';
 
 /** The one city of this site. All pages are Kraków pages; URLs have no /krakow prefix. */
 export const CITY = 'krakow';
@@ -134,13 +135,12 @@ export async function getGuideCards(cityId?: string): Promise<GuideCard[]> {
     mine.sort((a, b) => rank(a.data.slug) - rank(b.data.slug));
     for (const g of mine) {
       const linked = g.data.sites.map((s) => sites.find((x) => x.data.city.id === c.id && x.data.slug === s)).filter((s): s is Site => !!s);
-      const sitePhoto = linked.find((s) => firstPhoto(s));
       out.push({
         id: g.id, slug: g.data.slug, type: g.data.type, href: url.guide(g.data.slug),
         cityId: c.id, cityName: c.data.name, country: c.data.country,
         title: g.data.title, teaser: g.data.teaser, lead: firstSentences(g.data.shortAnswer, 60),
         readMinutes: g.data.readMinutes, area: linked[0]?.data.area,
-        photo: g.data.photos[0] ?? (sitePhoto ? firstPhoto(sitePhoto) : null),
+        photo: guidePhoto(g, sites.filter((s) => s.data.city.id === c.id), (await getEntry('handbook', c.id))?.data.dayTrips ?? []),
       });
     }
   }

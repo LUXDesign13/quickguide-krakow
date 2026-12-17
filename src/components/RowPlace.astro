@@ -2,6 +2,7 @@
 // Figma "Row / Place": square photo, overline, title, meta, chevron. Used for guides, Along the Way, food rows.
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
+import type { Placeholder } from '../lib/photos';
 
 interface Props {
   href?: string;
@@ -12,14 +13,16 @@ interface Props {
   kind?: string;
   meta?: string;
   number?: number;
+  /** Branded placeholder kind when there is no photo. */
+  placeholder?: Placeholder;
 }
-const { href, photo, kind, overline, title, meta, number } = Astro.props;
+const { href, photo, kind, overline, title, meta, number, placeholder } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 
 <Tag class="row" href={href}>
   <span class="row-photo">
-    <Photo photo={photo} kind={kind} credit={false} sizes="112px" />
+    <Photo photo={photo} placeholder={placeholder} kind={kind} credit={false} sizes="112px" />
     {number !== undefined && <span class="row-num">{number}</span>}
   </span>
   <span class="row-text">

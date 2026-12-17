@@ -2,6 +2,7 @@
 // Card / Square (Figma 18:255): photo with square corners of radius 20, overline (patina), title in the heading
 // font, one or two lines, and a brick meta line. The photo is shown whole at its card ratio (never a tight crop).
 import Photo from '../Photo.astro';
+import type { Placeholder } from '../../lib/photos';
 import type { PhotoRef } from '../../lib/photos';
 
 interface Props {
@@ -13,13 +14,15 @@ interface Props {
   meta?: string;
   ratio?: 'square' | 'tall' | 'wide';
   as?: 'h2' | 'h3';
+  /** Branded placeholder kind when there is no photo. */
+  placeholder?: Placeholder;
 }
-const { href, photo, overline, title, body, meta, ratio = 'square', as: H = 'h3' } = Astro.props;
+const { href, photo, overline, title, body, meta, ratio = 'square', as: H = 'h3', placeholder } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 
 <Tag class:list={['sq', `sq-${ratio}`]} href={href}>
-  <span class="sq-photo"><Photo photo={photo} creditAt="bottom" sizes="(max-width: 720px) 70vw, 320px" /></span>
+  <span class="sq-photo"><Photo photo={photo} placeholder={placeholder} creditAt="bottom" sizes="(max-width: 720px) 70vw, 320px" /></span>
   <span class="sq-text">
     {overline && <span class="overline patina">{overline}</span>}
     <H class="sq-title">{title}</H>

@@ -34,7 +34,7 @@ const jsonLd = {
             ratio="wide"
             as="h2"
             href={d.status === 'live' ? url.district(d.slug) : undefined}
-            photo={districtPhoto(d.slug, sites)}
+            photo={districtPhoto(d.slug, sites)} placeholder="district"
             overline={d.localName !== d.name ? d.localName : undefined}
             title={d.name}
             body={d.card}

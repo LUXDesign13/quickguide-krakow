@@ -2,6 +2,7 @@
 // Card / Trip compare (Figma 41:7679): photo on top, overline, title, rows with brick icons, link.
 import Icon from '../Icon.astro';
 import Photo from '../Photo.astro';
+import type { Placeholder } from '../../lib/photos';
 import type { PhotoRef } from '../../lib/photos';
 
 interface Props {
@@ -11,12 +12,14 @@ interface Props {
   rows: { icon: string; label: string; value: string }[];
   link?: { href: string; label: string };
   empty?: string;
+  /** Branded placeholder kind when there is no photo. */
+  placeholder?: Placeholder;
 }
-const { photo, overline, title, rows, link, empty } = Astro.props;
+const { photo, overline, title, rows, link, empty, placeholder = 'trip' } = Astro.props;
 ---
 
 <article class="trip">
-  <span class="trip-photo"><Photo photo={photo} creditAt="bottom" sizes="(max-width: 720px) 90vw, 320px" /></span>
+  <span class="trip-photo"><Photo photo={photo} placeholder={placeholder} creditAt="bottom" sizes="(max-width: 720px) 90vw, 320px" /></span>
   <div class="trip-body">
     <p class="overline">{overline}</p>
     <h3 class="trip-title">{link ? <a href={link.href}>{title}</a> : title}</h3>

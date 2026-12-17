@@ -75,7 +75,7 @@ const jsonLd = {
     <div class="grid-4 k-scroll">
       {
         hb.districts.filter((d) => d.status === 'live').map((d) => (
-          <CardSquare href={url.district(d.slug)} photo={districtPhoto(d.slug, sites)} overline={`${d.sites.length} Sites`} title={d.name} body={d.card} />
+          <CardSquare href={url.district(d.slug)} photo={districtPhoto(d.slug, sites)} placeholder="district" overline={`${d.sites.length} Sites`} title={d.name} body={d.card} />
         ))
       }
     </div>

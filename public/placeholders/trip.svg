@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Photo / Placeholder">
+<rect width="400" height="300" fill="#DFEDE9"/>
+<circle id="Icon disc" opacity="0.9" cx="200" cy="150" r="64" fill="white"/>
+<g id="Icon / train">
+<path id="Vector" d="M189.333 126.267V136.667C189.333 139.496 190.457 142.209 192.458 144.209C194.458 146.21 197.171 147.333 200 147.333C202.829 147.333 205.542 146.21 207.542 144.209C209.543 142.209 210.667 139.496 210.667 136.667V126.267" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#255A50"/>
+<path id="Vector_2" d="M192 158L189.333 155.333" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#255A50"/>
+<path id="Vector_3" d="M208 158L210.667 155.333" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#255A50"/>
+<path id="Vector_4" d="M192 168.667C184.533 168.667 178.667 162.8 178.667 155.333V144.667C178.667 139.009 180.914 133.583 184.915 129.582C188.916 125.581 194.342 123.333 200 123.333C205.658 123.333 211.084 125.581 215.085 129.582C219.086 133.583 221.333 139.009 221.333 144.667V155.333C221.333 162.8 215.467 168.667 208 168.667H192Z" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#255A50"/>
+<path id="Vector_5" d="M189.333 168.667L184 176.667" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#255A50"/>
+<path id="Vector_6" d="M210.667 168.667L216 176.667" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#255A50"/>
+</g>
+</g>
+</svg>
