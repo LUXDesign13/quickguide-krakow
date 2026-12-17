@@ -45,3 +45,4 @@ Royal route (Barbican → Wawel; partly in `one-day`) · Jewish Kazimierz · War
 ## Written from this map
 
 - Dec 17, 2026: `guides/krakow-christmas-market-and-szopki.md` (calendar), `guides/krakow-obwarzanek-ring-bread.md` (eat and drink).
+- Dec 17, 2026 (trend-picked from news and searches): `guides/krakow-tourist-tax-2027.md` (practical), `guides/krakow-new-years-eve.md` (calendar). Recheck NYE program and fireworks status by Dec 30.
