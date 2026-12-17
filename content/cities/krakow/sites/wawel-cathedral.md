@@ -175,7 +175,7 @@ faq:
   - q: "When is Wawel Cathedral open?"
     a: "Wawel Cathedral opens to visitors at 9:00 Monday to Saturday and at 12:30 on Sunday. From November to March, the last tickets are sold at 15:30. It is closed to visitors on Good Friday, Holy Saturday, Easter Sunday, Christmas Eve and Christmas Day. Two cathedral pages give different closing times."
   - q: "Can you visit Wawel Cathedral on a Sunday?"
-    a: "Yes, but only from 12:30, which is after this walk has left Wawel Hill. On a Sunday, see the cathedral from outside and visit the castle, open from 9:00 (closed Nov 1). To go inside, walk this route on a day from Monday to Saturday."
+    a: "Yes, but only from 12:30. That is after this walk has left Wawel Hill. On a Sunday, see the cathedral from outside and visit the castle, open from 9:00. To go inside, walk this route on a day from Monday to Saturday."
   - q: "Who is buried in Wawel Cathedral?"
     a: "Polish kings lie in the royal tombs, including the last Jagiellonian kings in the Sigismund Chapel. The Crypt of the Bards holds two poets. They are Adam Mickiewicz and Juliusz Słowacki. Marshal Józef Piłsudski, General Władysław Sikorski and Tadeusz Kościuszko are also buried in the cathedral."
   - q: "How long do you need in Wawel Cathedral?"

@@ -245,7 +245,7 @@ alongTheWay:
 # Day switch on the same page. Hours checked 2026-10-31 on official pages (research/krakow-facts.json):
 # St Mary's visiting hours (mariacki.com/en/tours-of-the-basilica/: Mon-Sat 11:30-18:00, Sun 14:00-18:00, altarpiece 14:10 on Sundays),
 # Wawel Cathedral (katedra-wawelska.pl/en/?p=30: opens Mon-Sat 9:00, Sun 12:30; closing times conflict between pages), Wawel exhibitions (wawel.krakow.pl/en/what-to-see:
-# Tue-Sun 9:00-17:00, Mon 10:00-16:00, Nov 2026 Monday exhibitions), Schindler's Factory (muzeumkrakowa.pl branch page: Mon 10:00-15:00,
+# Tue-Sun 9:00-17:00, Mon 10:00-16:00, Monday list changes by month; re-checked 2026-12-17), Schindler's Factory (muzeumkrakowa.pl branch page: Mon 10:00-15:00,
 # Tue-Sun 9:00-20:00, last entry 1.5 h before closing), Remuh cemetery (gwzkrakow.pl/en/cemeteries/: Sun-Fri 9:00-16:00, closed Saturdays),
 # Old Synagogue (muzeumkrakowa.pl/en/opening-hours-and-ticket-prices: Tue-Sun 9:00-17:00).
 dayVariants:
@@ -256,7 +256,7 @@ dayVariants:
   - id: monday
     label: "Monday"
     skip: [st-francis-basilica, schindlers-factory]
-    note: "Schindler's Factory is open on Mondays only 10:00–15:00, and its last entry is 13:30. The walk ends at Ghetto Heroes Square at ≈ 15:25 instead. Wawel's exhibitions open at 10:00 on Mondays. In November the Monday exhibitions are the Royal Private Apartments, Wawel Recovered and Between the Walls. The State Rooms are not among them. Skipping St Francis gives back ≈ 10 minutes, so you still reach St Mary's before the altarpiece opens at 11:50."
+    note: "Schindler's Factory is open on Mondays only 10:00–15:00, and its last entry is 13:30. The walk ends at Ghetto Heroes Square at ≈ 15:25 instead. Wawel's exhibitions open at 10:00 on Mondays, and only selected ones open, free. The list changes by month. Check the month's list for the State Rooms. Skipping St Francis gives back ≈ 10 minutes, so you still reach St Mary's before the altarpiece opens at 11:50."
   - id: saturday
     label: "Saturday"
     skip: [remuh-synagogue]

@@ -5,11 +5,11 @@ name: "Wawel Royal Castle"
 officialName: "Zamek Królewski na Wawelu"
 status: reviewed
 title: "Wawel Royal Castle: State Rooms, 57 PLN, hours"
-description: "Wawel Royal Castle: State Rooms 57 PLN, open Tue–Sun 9:00–17:00, free with a pass in November 2026. Book online. Allow ≈ 60 minutes."
+description: "Wawel Royal Castle: State Rooms 57 PLN, open Tue–Sun 9:00–17:00. On Mondays selected exhibitions are free. Book online. Allow ≈ 60 minutes."
 hook: "Two kings rebuilt this hilltop castle in Renaissance style, from about 1504 to about 1540."
 visit: inside
 area: "Wawel Hill"
-shortAnswer: "Go in for the State Rooms: a ticket is 57 PLN (43 PLN reduced), Tuesday to Sunday. Exhibitions open at 9:00, and tickets go on sale online up to a month ahead. In November 2026 the State Rooms are free with a pass."
+shortAnswer: "Go in for the State Rooms: a ticket is 57 PLN (43 PLN reduced), Tuesday to Sunday. Exhibitions open at 9:00, and tickets go on sale online up to 60 days ahead. On Mondays only selected exhibitions open, and they are free."
 timeToAllow: "≈ 60 min inside"
 lookFor:
   - "Walk into the Arcaded Courtyard and look up at the columned arcades."
@@ -43,9 +43,9 @@ practical:
     label: "Exhibition hours"
     value: "Tuesday to Sunday 9:00–17:00; Monday 10:00–16:00 (selected exhibitions, free). Last admission to the State Rooms (Castle Second Floor) is 50 minutes before closing."
     source: "https://wawel.krakow.pl/en/what-to-see"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "Listed for October and December 2026; no separate winter timetable. During Free November the State Rooms have last admission at 16:00."
+    note: "Re-opened 2026-12-17: the Monday 10:00–16:00 hours are listed under 'Visits in October and December'. No January–March 2027 timetable is on the page yet."
   hill:
     label: "Wawel Hill grounds"
     value: "Open until 18:00; November to March until 17:30."
@@ -54,11 +54,12 @@ practical:
     status: verified-online
     note: "The opening time is not on the page. Whether the courtyard is free to enter is not stated on an official page opened today (visitkrakow.com says the grounds are generally free), so prose does not say it."
   closed:
-    value: "Nov 1: the castle is closed. Nov 11, 2026: only the State Rooms (9:00–17:00, last admission 16:00) and the Armoury are open; the ticket offices are closed and free tickets are online only."
-    source: "https://wawel.krakow.pl/en/what-to-see"
-    checked: 2026-10-31
-    status: verified-online
-    note: "Other holidays (Jan 1, Easter, Dec 24–25) are listed for the Reservations Office on the hours-tickets-reservations-luggage page, not confirmed for the exhibitions."
+    label: "Holiday closures"
+    value: "Holiday closures for the exhibitions (Dec 24–26, Dec 31, Jan 1, Jan 6) are not listed on the official exhibitions page."
+    source: "https://wawel.krakow.pl/en/hours-tickets-reservations-luggage"
+    checked: 2026-12-17
+    status: to-recheck
+    note: "Opened 2026-12-17. This page lists closures for the Reservations Office only: Jan 1, Easter Saturday to Easter Monday, Nov 1, Nov 11, Dec 24 and Dec 25 (no Dec 26, Dec 31 or Jan 6). https://wawel.krakow.pl/en/what-to-see says nothing about Dec 24 to Jan 6. The route page for Castle First Floor showed Dec 24–26 and Dec 31 as closed on 2026-11-02, but no dates on 2026-12-17. Not confirmed, so not in prose."
   tickets:
     label: "Tickets (regular / reduced)"
     value: "State Rooms (Castle Second Floor) 57 / 43 PLN. Royal Private Apartments (Castle First Floor) 57 / 43 PLN. Both floors 95 / 71 PLN."
@@ -67,24 +68,31 @@ practical:
     status: verified-online
   secondFloorTicket:
     label: "What the State Rooms ticket covers"
-    value: "The Castle Second Floor ticket covers the State Rooms, the Ottoman tents and, in season, the Royal Gardens (listed until Oct 4). An audio guide for the State Rooms costs 14 PLN extra."
-    source: "https://wawel.krakow.pl/en/common-questions"
-    checked: 2026-10-31
+    value: "The Castle Second Floor ticket covers the State Rooms, the halls with the Ottoman tents, selected temporary exhibitions and, in summer, the Royal Gardens (Apr 24 to Sep 30)."
+    source: "https://wawel.krakow.pl/en/route/castle-second-floor"
+    checked: 2026-12-17
     status: verified-online
-    note: "The tents are shown only from time to time."
+    note: "Re-opened 2026-12-17. The route page also says 'the halls of the third floor', which conflicts with its own 'Second Floor' heading. The tents are shown only from time to time. On 2026-10-31 this page also gave an audio guide for the State Rooms at 14 PLN extra; on 2026-12-17 it gives no audio guide price (only 'Audio guides are available in several languages for selected exhibitions'). 14 PLN is to-recheck and is not in prose or audio."
+  freeMonday:
+    label: "Free Mondays"
+    value: "Monday 10:00–16:00: selected exhibitions are free. Free tickets are limited and collected at the ticket office on the day, with no online booking; one person may collect them for up to 5 visitors."
+    source: "https://wawel.krakow.pl/en/common-questions"
+    checked: 2026-12-17
+    status: verified-online
+    note: "The list of free Monday exhibitions changes by month (https://wawel.krakow.pl/en/what-to-see). December 2026 list: Castle Second Floor (State Rooms, last admission 15:10) and the Crown Treasury (last admission 15:20). In November 2026 it was the Castle First Floor instead. The Free November 2026 programme ended on Nov 30."
   freeNovember:
-    label: "Free November 2026"
-    value: "State Rooms free Tuesday to Sunday 9:00–17:00. Royal Private Apartments free on Monday 10:00–16:00. Free passes: at the ticket offices on the day (8:45–16:00) or online from one week before; on Mondays at the ticket offices only. One person may collect up to 5. Supply is limited."
-    source: "https://wawel.krakow.pl/en/what-to-see"
-    checked: 2026-10-31
-    status: verified-online
-    note: "Paid in November: Castle First Floor Tuesday to Sunday, Crown Treasury, Armoury."
-  booking:
-    value: "Online at bilety.wawel.krakow.pl up to a month ahead."
+    label: "Free November"
+    value: "During the annual Free November programme, selected exhibitions are open free of charge."
     source: "https://wawel.krakow.pl/en/common-questions"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "The 'number of tickets is limited' line on the official pages is about guided tours, not individual tickets. Guide reservations: at least 14 days ahead by email to rezerwacja@wawelzamek.pl."
+    note: "Under 'Does the Castle offer free admission days?'. No 2027 dates on the page; prose gives no dates. The Free November rules may change by year: in November 2026 passes could also be booked online a week ahead, which the common-questions page does not say."
+  booking:
+    value: "Online at bilety.wawel.krakow.pl, up to 60 days before the planned visit."
+    source: "https://wawel.krakow.pl/en/common-questions"
+    checked: 2026-12-17
+    status: verified-online
+    note: "Re-opened 2026-12-17: 'Online, up to 60 days before your planned visit' (on 2026-10-31 the page said a month ahead). The 'number of tickets is limited' line on the official pages is about guided tours, not individual tickets. Guide reservations: at least 14 days ahead by email to rezerwacja@wawelzamek.pl."
   luggage:
     label: "Bags and security"
     value: "Backpacks, large bags, strollers and umbrellas are not allowed in the exhibitions. The Checkroom in the Arcaded Courtyard takes nothing larger than hand luggage and is open only during castle hours. Security screening at the entrance."
@@ -96,7 +104,7 @@ practical:
     source: null
     checked: 2026-10-31
     status: estimate
-    note: "Editorial estimate for the courtyard plus the State Rooms (Explore plan 9:50–10:50). The official figure for the State Rooms alone is about 50 minutes (see facts.stateRoomsDuration)."
+    note: "Editorial estimate for the courtyard plus the State Rooms (Explore plan 9:50–10:50). The official page no longer gives a State Rooms-only time (see facts.stateRoomsDuration)."
   walkToDragon:
     label: "Walk to the Wawel Dragon"
     value: "≈ 13 min on foot (≈ 960 m): down the ramp to the river, then west along the riverside path"
@@ -150,23 +158,22 @@ facts:
   stateRoomsDuration:
     value: "The Castle Second Floor (State Rooms) takes about 50 minutes."
     source: "https://wawel.krakow.pl/en/common-questions"
-    checked: 2026-10-31
-    status: verified-online
+    checked: 2026-12-17
+    status: to-recheck
+    note: "Read on 2026-10-31. On 2026-12-17 the page gives only 2 hours for the Castle (1st and 2nd floors) together, no per-floor time. Not in prose."
 faq:
   - q: "Which Wawel exhibition should you choose?"
-    a: "The State Rooms and the Royal Private Apartments each cost 57 PLN (43 PLN reduced). This walk uses the State Rooms on the second floor. Allow about 50 minutes. Choose the apartments on the first floor if you cannot get a State Rooms ticket."
+    a: "The State Rooms and the Royal Private Apartments each cost 57 PLN (43 PLN reduced). This walk uses the State Rooms on the second floor. Plan ≈ 60 minutes. Choose the apartments on the first floor if you cannot get a State Rooms ticket."
   - q: "Can you visit Wawel Castle on a Monday?"
-    a: "Yes, but only selected exhibitions are open, and they are free. On Monday the castle opens 10:00–16:00; in November 2026 the open floor is the Royal Private Apartments. That month, free passes are given out at the ticket offices only, from 8:45, until they run out. The walk reaches the castle before 10:00, so wait for the doors."
-  - q: "Is Wawel Castle free in November?"
-    a: "Several exhibitions are free in November 2026, including the State Rooms Tuesday to Sunday, but you need a free pass. Passes are collected at the ticket offices (8:45–16:00) on the day or booked online from one week ahead. One person can take up to 5 passes, and the supply is limited."
-  - q: "Is Wawel Castle open on Nov 1 and Nov 11?"
-    a: "The castle is closed on Nov 1, and only two exhibitions open on Nov 11, 2026. On Nov 11 the State Rooms are open 9:00–17:00, with last admission at 16:00, and so is the Armoury. The ticket offices are closed that day, so free tickets are online only."
+    a: "Yes, from 10:00 to 16:00, but only selected exhibitions open. The list changes by month, and the State Rooms are not always on it. Check the Wawel exhibitions page before you plan a Monday. The walk reaches the castle before 10:00, so you may wait for the doors."
+  - q: "When is Wawel Castle free?"
+    a: "On Mondays, and during the annual Free November programme. Each time, only selected exhibitions are free. On Mondays they open 10:00–16:00. Free tickets are limited. You collect them at the ticket office on the day; they cannot be booked online. One person may collect free tickets for up to 5 visitors."
   - q: "Where can you leave a backpack at Wawel Castle?"
     a: "Leave it at the Checkroom in the Arcaded Courtyard. Backpacks, large bags and strollers must stay out of the exhibitions, along with umbrellas. The Checkroom takes nothing larger than hand luggage, and it is open only during the castle's opening hours. Security screening is at the entrance."
 audio:
   - track: "4"
     title: "Wawel Royal Castle"
-    minutes: 2.2
+    minutes: 2.1
     voice: ai
     script: |
       You have crossed the hilltop to the castle gate. Walk through into the arcaded courtyard. Stop and look at the columned arcades around you.
@@ -177,13 +184,13 @@ audio:
 
       Berrecci, who designed the Sigismund Chapel, led the work until his death. The Austrians made it a garrison in seventeen ninety six.
 
-      The State Rooms are upstairs. A ticket costs fifty seven zloty. An audio guide for the State Rooms costs fourteen zloty extra.
+      The State Rooms are upstairs. A ticket costs fifty seven zloty.
 
-      In November twenty twenty six, the State Rooms are free with a pass.
+      On Mondays the castle opens at ten, and selected exhibitions are free.
 
-      Exhibitions open at nine, Tuesday to Sunday. Book online, up to a month ahead.
+      Exhibitions open at nine, Tuesday to Sunday. Book online, up to sixty days ahead.
 
-      Leave backpacks and umbrellas in the checkroom here in the courtyard. Security screening is at the entrance. Allow about fifty minutes for the State Rooms.
+      Leave backpacks and umbrellas in the checkroom here in the courtyard. Security screening is at the entrance. Plan about an hour inside.
 
       Inside the State Rooms, look up in the Envoys Hall. Thirty carved heads look down. They are all that survive of the original set. Sebastian Tauerbach and Hans the Woodcarver made them around fifteen forty.
 
