@@ -51,15 +51,15 @@ practical:
   hours:
     value: "Monday 10:00–15:00; Tuesday to Sunday 9:00–20:00. Last entry 1.5 hours before closing."
     source: "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "Branch page re-opened 2026-10-31. Last entry is 18:30 Tuesday to Sunday and 13:30 on Monday (derived). Dec 18 open until 14:00; Dec 26 10:00–18:00; Dec 31 10:00–15:00 (year not shown, read as 2026). No separate winter timetable."
+    note: "Branch page re-opened 2026-12-17. Last entry is 18:30 Tuesday to Sunday and 13:30 on Monday (derived). Dec 18 open until 14:00; Dec 26 10:00–18:00; Dec 31 10:00–15:00 (year not shown, read as 2026 from a news item dated 24.11.2026); Mar 27 9:00–14:00; Mar 29 10:00–15:00 (read as 2027). No separate winter timetable."
   closed:
-    value: "The first Tuesday of each month. Closed days listed: Nov 1, Nov 3 and Nov 11; Dec 1, 24 and 25."
+    value: "The first Tuesday of each month. Closed days listed: Dec 24 and 25; Jan 1, 5 and 6; Feb 2; Mar 2 and 28."
     source: "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "Nov 3 and Dec 1, 2026 are the first Tuesdays. The year of the list is not stated, read as 2026."
+    note: "Listed as 'in the near future', no year shown; read as Dec 2026 to Mar 2027. Jan 5, Feb 2 and Mar 2, 2027 are the first Tuesdays. Same list on https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices."
   tickets:
     value: "Normal 60 PLN, reduced 45 PLN, family (up to 4) 120 PLN. Free on Monday. English guided tour 90 PLN normal, 75 PLN reduced. A ticket also admits you to the Eagle Pharmacy and Pomorska Street within 7 days of the date on the ticket, during opening hours."
     source: "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
@@ -134,8 +134,8 @@ faq:
     a: "Tickets have a set entry time. Enter within 15 minutes of the time on the ticket. Online sales open 90 days ahead and close 6 hours before the visit. Personal online tickets need an original ID. The box office sells tickets for the next available date only, up to 5 per person."
   - q: "Can you visit Schindler's Factory on a Monday?"
     a: "On a Monday, go in by 13:30 at the latest. The museum is open 10:00–15:00 on Monday, and entry is free. Free tickets cannot be booked ahead and are limited. This walk reaches the factory later, so on a Monday end it at Ghetto Heroes Square."
-  - q: "Is Schindler's Factory closed on the first Tuesday, Nov 1 or Nov 11?"
-    a: "Yes. The museum is closed on the first Tuesday of each month. It is also closed on Nov 1, Nov 3 and Nov 11, and on Dec 1, 24 and 25. On those days, end the walk at Ghetto Heroes Square."
+  - q: "Is Schindler's Factory closed on the first Tuesday or on holidays?"
+    a: "Yes, it is closed on the first Tuesday of each month. Around Christmas, New Year and Epiphany (Jan 6) it closes on some days and shortens its hours on others. The museum's branch page lists the dates. On a closed day, end the walk at Ghetto Heroes Square."
   - q: "How long does a visit to Schindler's Factory take?"
     a: "Plan ≈ 1 h 45 min inside; that is an estimate for this walk. The museum is open Tuesday to Sunday 9:00–20:00, and last entry is 1.5 hours before closing, at 18:30. This walk plans the 15:45 slot. Book it online; sales close 6 hours before the visit."
 audio:

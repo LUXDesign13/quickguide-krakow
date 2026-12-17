@@ -48,11 +48,11 @@ practical:
     note: "Postcode from the Eagle Pharmacy address (plac Bohaterów Getta 18)."
   eaglePharmacy:
     label: "Eagle Pharmacy museum"
-    value: "Wednesday to Sunday 9:00–17:00. Closed Monday, Tuesday, Nov 1 and Nov 11. A ticket to Oskar Schindler's Enamel Factory admits you within 7 days of the date on the ticket, during opening hours."
+    value: "Wednesday to Sunday 9:00–17:00. Closed Monday and Tuesday, and on the holidays listed on the branch page. A ticket to Oskar Schindler's Enamel Factory admits you within 7 days of the date on the ticket, during opening hours."
     source: "https://www.muzeumkrakowa.pl/en/branches/eagle-pharmacy"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "Branch page re-opened 2026-10-31: hours, and closed days 'in the near future' (Monday, Tuesday, Nov 1, Nov 11, Dec 24, 25, 26 and 31). Dec 18 open until 14:00. The 7-day rule is from the Schindler's Factory branch page."
+    note: "Branch page re-opened 2026-12-17: closed days 'in the near future' are Monday, Tuesday, Dec 24, 25, 26 and 31, Jan 1 and 6, Mar 28 and 29 (no year shown; read as Dec 2026 to Mar 2027). Dec 18 open until 14:00; Mar 27 10:00–14:00. The 7-day rule is on both branch pages."
   timeToAllow:
     value: "≈ 10 min outside"
     source: null
@@ -110,20 +110,20 @@ facts:
     status: to-recheck
     note: "TVN24 only; the Karnet and Eagle Pharmacy pages opened on 2026-10-31 do not state it. Not used in prose. Casualty numbers in the TVN24 article are inconsistent; not used."
   schindlerClosures:
-    value: "Oskar Schindler's Enamel Factory is closed on the first Tuesday of each month and on Nov 1, Nov 3 and Nov 11. On Monday it is open 10:00–15:00, with last entry 1.5 hours before closing (13:30)."
+    value: "Oskar Schindler's Enamel Factory is closed on the first Tuesday of each month. Listed closed days: Dec 24 and 25; Jan 1, 5 and 6; Feb 2; Mar 2 and 28. On Monday it is open 10:00–15:00, with last entry 1.5 hours before closing (13:30)."
     source: "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "Nov 3 and Dec 1, 2026 are the first Tuesdays."
+    note: "No year shown on the page; read as Dec 2026 to Mar 2027. Jan 5, Feb 2 and Mar 2, 2027 are the first Tuesdays."
 faq:
   - q: "What is Ghetto Heroes Square?"
     a: "Ghetto Heroes Square (Plac Bohaterów Getta) is a square in Podgórze. During the war it was called Plac Zgody. The Germans set up the ghetto in Podgórze in March 1941 and liquidated it in March 1943. In 2005 the square received a memorial of chair sculptures designed by Piotr Lewicki and Kazimierz Łatak."
   - q: "How long do you need at Ghetto Heroes Square?"
     a: "Allow ≈ 10 minutes at the chairs. That is an estimate. The Eagle Pharmacy museum on the square adds ≈ 25 minutes. Schindler's Factory, the next Site, is ≈ 8 minutes on foot. Walk east under the railway bridge along Kącik Street and turn into Lipowa Street."
   - q: "Is the Eagle Pharmacy museum open?"
-    a: "The Eagle Pharmacy museum, on the square, is open Wednesday to Sunday 9:00–17:00 and closed on Monday and Tuesday. It is also closed on Nov 1 and Nov 11. A Schindler's Factory ticket also admits you to the pharmacy within 7 days."
+    a: "The Eagle Pharmacy museum, on the square, is open Wednesday to Sunday 9:00–17:00 and closed on Monday and Tuesday. It also closes on some holidays, so check the branch page around Christmas and New Year. A Schindler's Factory ticket also admits you to the pharmacy within 7 days."
   - q: "When should you end the walk at Ghetto Heroes Square?"
-    a: "End the walk here on a Monday, on a first Tuesday, or on Nov 1 or Nov 11. Schindler's Factory closes at 15:00 on Monday, with last entry at 13:30. It is closed on the first Tuesday of each month, and on Nov 1 and Nov 11."
+    a: "End the walk here on a Monday, on a first Tuesday, or on a holiday when Schindler's Factory is closed. On Monday the factory closes at 15:00, with last entry at 13:30. It is closed on the first Tuesday of each month. Its branch page lists the holiday closures."
 audio:
   - track: "14"
     title: "Ghetto Heroes Square"

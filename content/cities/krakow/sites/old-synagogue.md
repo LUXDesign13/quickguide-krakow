@@ -47,15 +47,15 @@ practical:
   hours:
     value: "Monday 10:00–15:00; Tuesday to Sunday 9:00–17:00. Last entry 30 minutes before closing (groups 60 minutes)."
     source: "https://www.muzeumkrakowa.pl/en/branches/old-synagogue"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "Branch page re-opened 2026-10-31. Dec 18 closes at 14:00; Dec 26 open 10:00–17:00 (year not shown, read as 2026). On Monday the last entry is 14:30 (15:00 minus 30 minutes)."
+    note: "Branch page re-opened 2026-12-17. Dec 18 closes at 14:00; Dec 26 open 10:00–17:00; Mar 27 9:00–14:00; Mar 29 10:00–15:00 (year not shown; read as Dec 2026 to Mar 2027). On Monday the last entry is 14:30 (15:00 minus 30 minutes)."
   closed:
-    value: "Nov 1, Nov 11 and Nov 12; Dec 10, 24, 25 and 31."
+    value: "Dec 24, 25 and 31; Jan 1, 6 and 14; Feb 11; Mar 11 and 28."
     source: "https://www.muzeumkrakowa.pl/en/branches/old-synagogue"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "Listed as 'in the near future'; the year is not stated, read as 2026. All Museum of Krakow branches close on Nov 1."
+    note: "Listed as 'in the near future'; no year shown, read as Dec 2026 to Mar 2027 (a news item on holiday hours is dated 24.11.2026). Same list on https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices."
   tickets:
     value: "Normal 22 PLN, reduced 16 PLN, family (up to 4) 44 PLN. Free on Monday; free tickets can be reserved in advance. Audio guide 15 PLN."
     source: "https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices"
@@ -131,10 +131,11 @@ facts:
     status: verified-online
     note: "dzieje.pl (PAP dispatch, Mar 10, 2024); TVN24 (Mar 12, 2023) gives the same dates."
   schindlerClosures:
-    value: "Oskar Schindler's Enamel Factory is closed on Nov 1, Nov 3 and Nov 11 (and the first Tuesday of each month)."
+    value: "Oskar Schindler's Enamel Factory is closed on the first Tuesday of each month. Listed closed days: Dec 24 and 25; Jan 1, 5 and 6; Feb 2; Mar 2 and 28."
     source: "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
+    note: "No year shown; read as Dec 2026 to Mar 2027."
 faq:
   - q: "Is it worth going inside the Old Synagogue?"
     a: "The outside is free to see, and this walk spends ≈ 20 minutes on it with Szeroka Street. Go inside for the exhibition on the history and culture of Jews in Kraków: allow ≈ 30 minutes and 22 PLN. Skip the inside if you want your time for Schindler's Factory later."
@@ -142,8 +143,8 @@ faq:
     a: "A ticket is 22 PLN, reduced 16 PLN, family 44 PLN. It is open Tuesday to Sunday 9:00–17:00 and Monday 10:00–15:00; last entry is 30 minutes before closing. Monday entry is free, and free tickets can be reserved ahead. An audio guide is 15 PLN."
   - q: "Can you visit the Old Synagogue on a Monday?"
     a: "Yes, but only until 15:00. On Monday the museum is open 10:00–15:00, with last entry at 14:30, and entry is free. To go inside, arrive before 14:30. This walk reaches the Old Synagogue at ≈ 14:40, so on a Monday see the building from the street."
-  - q: "Is the Old Synagogue closed on Nov 1 or Nov 11?"
-    a: "The Museum of Kraków lists the Old Synagogue as closed on Nov 1, Nov 11 and Nov 12. It also lists Dec 10, 24, 25 and 31. You can still see the building from the street. Schindler's Factory, the last Site, is closed on Nov 1, Nov 3 and Nov 11."
+  - q: "When is the Old Synagogue closed?"
+    a: "The Museum of Kraków closes it around Christmas, New Year and Epiphany (Jan 6). It also closes on a few other dates, listed on its branch page. You can still see the building from the street. Schindler's Factory, the last Site, closes on the first Tuesday of each month."
   - q: "How do you get from the Old Synagogue to Ghetto Heroes Square?"
     a: "Walk to the river and cross the Father Bernatek footbridge, which links Kazimierz and Podgórze. The walk is ≈ 13 minutes on foot. On the far bank, follow the street east to the square with the chair sculptures. The footbridge opened on Sept 30, 2010."
 audio:

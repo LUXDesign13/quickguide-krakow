@@ -6,10 +6,10 @@ city: krakow
 title: "Kraków city guide: what to see in one day"
 description: "Free Kraków guide: top sights and a self-guided one-day walk with audio and a map, Barbican to Schindler's Factory. No app, no sign-up."
 shortAnswer: "Plan ≈ 9 h for 15 Sites on foot, ≈ 8.9 km from the Barbican to Schindler's Factory. Book the Wawel exhibition and your Schindler's Factory time slot ahead. Tickets: Wawel Cathedral 25 PLN, State Rooms 57 PLN, St Mary's 20 PLN, Schindler's Factory 60 PLN."
-updated: 2026-10-31
+updated: 2026-12-17
 atAGlance:
   - { label: "Emergency", value: "112" }
-  - { label: "Wawel State Rooms", value: "57 PLN; free in November 2026" }
+  - { label: "Wawel State Rooms", value: "57 PLN" }
   - { label: "St Mary's inside", value: "20 PLN" }
   - { label: "Schindler's Factory", value: "60 PLN, timed ticket" }
   - { label: "Closed", value: "Schindler's, first Tuesday" }
@@ -43,16 +43,16 @@ tips:
     body: "The walk needs no rides between Sites (≈ 8.9 km). It starts at the Barbican, ≈ 8 min on foot from Kraków Główny station. It ends at Schindler's Factory in Podgórze."
   - icon: ticket
     title: "Tickets to book"
-    body: "Book the Wawel State Rooms online (57 PLN); sales open a month ahead. Book a Schindler's Factory time slot (60 PLN) up to 90 days ahead. Enter within 15 minutes of it. St Mary's sells tickets at its visitor desk (20 PLN)."
+    body: "Book the Wawel State Rooms online (57 PLN); sales open 60 days ahead. Book a Schindler's Factory time slot (60 PLN) up to 90 days ahead. Enter within 15 minutes of it. St Mary's sells tickets at its visitor desk (20 PLN)."
   - icon: ticket
-    title: "Wawel in November"
-    body: "In November 2026 the State Rooms are free from Tuesday to Sunday, with a free ticket. Get it at the ticket offices on the day, or online up to a week ahead. Free tickets are limited."
+    title: "Free Mondays at Wawel"
+    body: "On Mondays Wawel opens only selected exhibitions, 10:00–16:00, and they are free. The list changes by month. Free tickets are limited, and you collect them at the ticket office on the day."
   - icon: clock
     title: "Sundays and Mondays"
-    body: "On Sundays Wawel Cathedral takes visitors from 12:30 and St Mary's from 14:00. On Mondays Schindler's Factory closes at 15:00, and Wawel's exhibitions open at 10:00. The Explore page has a day switch for both."
+    body: "On Sundays Wawel Cathedral takes visitors from 12:30 and St Mary's from 14:00. On Mondays Schindler's Factory closes at 15:00. The Explore page has a day switch for both."
   - icon: calendar
     title: "First Tuesday and holidays"
-    body: "Schindler's Factory is closed on the first Tuesday of each month (Nov 3 and Dec 1, 2026). It is also closed on Nov 1 and Nov 11. Wawel Castle is closed on Nov 1. On Nov 11 only the State Rooms and the Armoury are open."
+    body: "Schindler's Factory is closed on the first Tuesday of each month. Around Christmas, New Year and Epiphany (Jan 6), the Museum of Kraków closes some days and shortens others. Check the branch page for your date."
   - icon: bell
     title: "Noon bugle call"
     body: "A firefighter-trumpeter plays the hejnał from St Mary's taller tower every hour, also at night. Polish Radio has marked noon with it since 1927. The walk puts you on the Main Market Square at 12:00."
@@ -72,33 +72,34 @@ facts:
     note: "City of Kraków tourism page. It does not say whether calls are free or whether operators speak English, so neither is in the text."
   stateRoomsTicket:
     value: "Castle Second Floor (State Rooms): regular 57 PLN, reduced 43 PLN"
-    source: "https://wawel.krakow.pl/en/common-questions"
-    checked: 2026-10-31
+    source: "https://wawel.krakow.pl/en/what-to-see"
+    checked: 2026-12-17
     status: verified-online
-    note: "Same price for the Castle First Floor (Royal Private Apartments). Tickets are sold by the castle; the cathedral is separate."
+    note: "Re-sourced 2026-12-17: the common-questions page no longer lists prices and points to the ticket shop. Same price for the Castle First Floor (Royal Private Apartments). Tickets are sold by the castle; the cathedral is separate."
   wawelBooking:
-    value: "Tickets can be bought online, available a month in advance (bilety.wawel.krakow.pl)"
+    value: "Tickets can be bought online, up to 60 days before the planned visit (bilety.wawel.krakow.pl)"
     source: "https://wawel.krakow.pl/en/common-questions"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "The page warns that free passes may run out. Whether paid tickets sell out is not on the pages opened, so the text does not say it."
+    note: "Re-opened 2026-12-17: 'Online, up to 60 days before your planned visit' (on 2026-10-31: a month in advance). The page warns that free passes may run out. Whether paid tickets sell out is not on the pages opened, so the text does not say it."
   wawelHours:
     value: "Exhibitions Tue–Sun 9:00–17:00; Mon 10:00–16:00 (selected exhibitions, free)"
     source: "https://wawel.krakow.pl/en/what-to-see"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "In November 2026 the Monday exhibitions are the Royal Private Apartments, Wawel Recovered and Between the Walls. Last entry varies by exhibition (Castle Second Floor 16:00 in November)."
-  wawelFreeNovember:
-    value: "November 2026: Castle Second Floor (State Rooms), Castle Underground and Between the Walls are free Tue–Sun with a free ticket; tickets from the ticket offices on the day (8:45–16:00) or online up to one week ahead; up to 5 tickets per person; limited"
-    source: "https://wawel.krakow.pl/en/what-to-see"
-    checked: 2026-10-31
+    note: "Re-opened 2026-12-17: the Monday hours are listed under 'Visits in October and December'; no January–March 2027 timetable yet. The December 2026 Monday list is Castle Second Floor (State Rooms, last admission 15:10) and the Crown Treasury (last admission 15:20). The list changes by month: in November 2026 it was the Castle First Floor."
+  wawelFreeMonday:
+    value: "Every Monday selected exhibitions are free; free tickets are collected at the ticket office on the day, with no advance or online booking; one person may collect them for up to 5 visitors; numbers are limited"
+    source: "https://wawel.krakow.pl/en/common-questions"
+    checked: 2026-12-17
     status: verified-online
-    note: "On Mondays free tickets are sold only at the ticket offices. Offer subject to availability."
+    note: "Replaces the Free November 2026 fact; that programme ran in November only and is over."
   wawelClosures:
-    value: "Nov 1, 2026: the castle is closed. Nov 11, 2026: only Castle Second Floor (9:00–17:00, last admission 16:00) and the Armoury are open; ticket offices closed, free tickets online only"
-    source: "https://wawel.krakow.pl/en/what-to-see"
-    checked: 2026-10-31
-    status: verified-online
+    value: "Holiday closures of the exhibitions for Dec 24–26, Dec 31, Jan 1 and Jan 6 are not listed on the exhibitions page"
+    source: "https://wawel.krakow.pl/en/hours-tickets-reservations-luggage"
+    checked: 2026-12-17
+    status: to-recheck
+    note: "Opened 2026-12-17. The page lists closures of the Reservations Office only: Jan 1, Easter Saturday to Monday, Nov 1, Nov 11, Dec 24 and Dec 25. https://wawel.krakow.pl/en/what-to-see has no holiday list. Not in prose until confirmed."
   cathedralHours:
     value: "Opens Mon–Sat 9:00, Sunday 12:30; from November to March the last tickets are sold at 15:30"
     source: "https://www.katedra-wawelska.pl/en/?p=30"
@@ -135,11 +136,11 @@ facts:
     status: verified-online
     note: "Same hours on https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices. Last entrance is 13:30 on Mondays and 18:30 Tue–Sun."
   schindlersClosed:
-    value: "Closed Nov 1, Nov 3, Nov 11, Dec 1, Dec 24 and Dec 25 (2026)"
+    value: "Closed on the first Tuesday of the month. Listed closed days: Dec 24 and 25, 2026; Jan 1, 5 and 6, Feb 2, Mar 2 and Mar 28, 2027. Shorter hours: Dec 18 until 14:00; Dec 26 10:00–18:00; Dec 31 10:00–15:00; Mar 27, 2027 9:00–14:00; Mar 29, 2027 10:00–15:00"
     source: "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "Nov 3 and Dec 1 are the first Tuesdays. The page gives no year; read as 2026."
+    note: "Same list on https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices. The page gives no year; read from a news item dated 24.11.2026 on holiday hours. Jan 5, Feb 2 and Mar 2, 2027 are first Tuesdays."
   schindlersTicket:
     value: "Normal 60 PLN, reduced 45 PLN"
     source: "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"

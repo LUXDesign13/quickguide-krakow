@@ -56,7 +56,7 @@ practical:
     source: "https://wawel.krakow.pl/en/what-to-see/dragons-den"
     checked: 2026-10-31
     status: verified-online
-    note: "Karnet (city culture portal, outdated prices) gives the season as Apr 23 to Oct 31, daily 10:00–17:30, closed Nov 1 to Apr 22. Background only. The Den is not part of Free November 2026."
+    note: "Karnet (city culture portal, outdated prices) gives the season as Apr 23 to Oct 31, daily 10:00–17:30, closed Nov 1 to Apr 22. Background only."
   denTickets:
     label: "Dragon's Den ticket"
     value: "15 PLN regular, 10 PLN reduced."
