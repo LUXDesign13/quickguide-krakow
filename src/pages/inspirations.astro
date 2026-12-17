@@ -32,7 +32,7 @@ const HEAD: Record<InspirationType, { title: string; sub: string; all: string }>
 const warm = (n: number) => (n <= 1 ? ['step-1'] : n === 2 ? ['step-1', 'step-4'] : n === 3 ? ['step-1', 'step-2', 'step-4'] : ['step-1', 'step-2', 'step-3', 'step-4']);
 const stories = rest('story');
 const title = 'Inspirations';
-const lead = 'Stories, lists, quick tips and audio from European cities, to help you decide what to see first.';
+const lead = 'Stories, lists, quick tips and audio about Kraków, to help you decide what to see first.';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -41,13 +41,13 @@ const jsonLd = {
 };
 ---
 
-<Base title="Inspirations: city stories, lists, tips and audio" description="Stories, lists, quick tips and audio from European cities, to help you decide what to see first. Free, no app, no sign-up." jsonLd={jsonLd}>
+<Base title="Kraków inspirations: stories, lists, tips and audio" description="Stories, lists, quick tips and audio about Kraków, to help you decide what to see first. Free, no app, no sign-up." jsonLd={jsonLd}>
   <div class="ins" data-ins data-type="" data-city="" data-title={title} data-lead={lead}>
     <header class="container head">
       <h1 class="display" data-h1 tabindex="-1">{title}</h1>
       <p class="lead" data-lead>{lead}</p>
       <div class="filters">
-        <label class="select">
+        <label class="select" hidden>
           <Icon name="map-pin" size={18} />
           <span class="visually-hidden">City</span>
           <select data-city-select>
@@ -56,7 +56,7 @@ const jsonLd = {
           </select>
           <Icon name="chevron-down" size={16} />
         </label>
-        <span class="divider" aria-hidden="true"></span>
+        <span class="divider" aria-hidden="true" hidden></span>
         <ul class="chips-row" aria-label="Inspiration types">
           <li><a class="chip selected" href="/inspirations" data-type="" aria-current="true">All</a></li>
           {types.map((t) => <li><a class="chip" href={`/inspirations?type=${t}`} data-type={t}>{INSPIRATION_LABEL[t]}</a></li>)}
@@ -181,7 +181,7 @@ const jsonLd = {
       const label = chips.find((c) => c.dataset.type === type)?.textContent?.trim();
       const where = city ? cityName(city) : '';
       const leadEl = root!.querySelector<HTMLElement>('[data-lead]')!;
-      if (city && !type) { leadEl.textContent = `Stories, lists, quick tips and audio about ${where}. For the full city guide, open `; const a = document.createElement('a'); a.href = `/${city}`; a.textContent = where; leadEl.append(a, '.'); } else leadEl.textContent = root!.dataset.lead!;
+      if (city && !type) { leadEl.textContent = `Stories, lists, quick tips and audio about ${where}. For the full city guide, open `; const a = document.createElement('a'); a.href = '/'; a.textContent = where; leadEl.append(a, '.'); } else leadEl.textContent = root!.dataset.lead!;
       h1.textContent = type ? `${where ? `${where}: ` : ''}${label}` : where ? `${where} inspirations` : root!.dataset.title!;
       document.title = type || city ? `${h1.textContent} | QuickGuide` : docTitle;
       if (push) {

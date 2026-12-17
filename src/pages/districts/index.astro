@@ -1,0 +1,47 @@
+---
+// Districts index (IA approved 2026-12-17): one card per district, live districts link to their page.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/k/PageHero.astro';
+import CardSquare from '../../components/k/CardSquare.astro';
+import { CITY, getHandbook, getSites, url } from '../../lib/data';
+import { districtPhoto } from '../../lib/photos';
+
+const hb = await getHandbook();
+const sites = await getSites(CITY);
+const live = hb.districts.filter((d) => d.status === 'live');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Districts of Kraków',
+  itemListElement: live.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name, url: `https://quickguide.app${url.district(d.slug)}` })),
+};
+---
+
+<Base title="Kraków districts: Old Town, Wawel, Kazimierz, Podgórze" description="Kraków by district: the Old Town, Wawel Hill, Kazimierz and Podgórze. What each part of the city is like and which Sites it holds." jsonLd={jsonLd} back={{ href: '/', label: 'Kraków', title: 'Districts' }}>
+  <PageHero
+    crumbs={[{ href: '/', label: 'Kraków' }, { label: 'Districts' }]}
+    title="Kraków districts"
+    lead="The Old Town, Wawel Hill, Kazimierz and Podgórze sit close together along the Vistula. Each one has its own story and its own Sites."
+    glance={[{ value: String(live.length), label: 'districts with Sites' }, { value: String(live.reduce((n, d) => n + d.sites.length, 0)), label: 'Sites' }]}
+    map="home"
+    mapAlt="Illustrated map of Kraków with the Old Town, Wawel and Kazimierz"
+  />
+  <section class="container k-section" aria-label="Districts">
+    <div class="grid-3">
+      {
+        hb.districts.map((d) => (
+          <CardSquare
+            ratio="wide"
+            as="h2"
+            href={d.status === 'live' ? url.district(d.slug) : undefined}
+            photo={districtPhoto(d.slug, sites)}
+            overline={d.localName !== d.name ? d.localName : undefined}
+            title={d.name}
+            body={d.card}
+            meta={d.status === 'live' ? `${d.sites.length} Sites: ${d.sites.map((x) => sites.find((y) => y.data.slug === x)?.data.name).filter(Boolean).join(', ')}` : 'Guide in progress'}
+          />
+        ))
+      }
+    </div>
+  </section>
+</Base>

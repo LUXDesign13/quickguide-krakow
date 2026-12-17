@@ -1,0 +1,232 @@
+# Kraków handbook sections (single-city redesign, Figma j8iifitHBQPFGrSHbx649x, approved IA of 2026-12-17).
+# Feeds the section pages: /districts, /districts/<slug>, /food-and-drink, /day-trips, /events, /plan.
+# Every number comes from a fact here or from a Site, Guide or city.yaml fact. Copy is a draft until reviewed.
+city: krakow
+updated: 2026-12-17
+
+districts:
+  - slug: old-town
+    name: "Old Town"
+    localName: "Stare Miasto"
+    status: live
+    card: "The walled center: the Main Market Square, St Mary's, the Cloth Hall and the university."
+    lead: "The Old Town is the walled center inside the Planty ring. The Main Market Square sits in the middle, with St Mary's and the Cloth Hall. The Royal Route runs through it from Florian Gate down to Wawel."
+    areas: ["Old Town", "Main Market Square"]
+    sites: [florian-gate-and-barbican, main-market-square, st-marys-basilica, cloth-hall, collegium-maius, st-francis-basilica, kanonicza-street]
+  - slug: wawel-hill
+    name: "Wawel Hill"
+    localName: "Wzgórze Wawelskie"
+    status: live
+    card: "The royal castle and the cathedral on a rock above the Vistula."
+    lead: "Wawel Hill holds the royal castle and the cathedral, on a rock above the Vistula. The dragon's cave opens at its foot, on the river bank."
+    areas: ["Wawel Hill", "Vistula bank"]
+    sites: [wawel-castle, wawel-cathedral, wawel-dragon]
+  - slug: kazimierz
+    name: "Kazimierz"
+    localName: "Kazimierz"
+    status: live
+    card: "The old Jewish quarter: synagogues, Szeroka Street and the Plac Nowy market hall."
+    lead: "In 1335 King Casimir the Great founded a town bearing his name near Wawel. For centuries Kazimierz was the center of Jewish life in Kraków. Today it has seven synagogues, Szeroka Street and the round market hall on Plac Nowy."
+    areas: ["Kazimierz"]
+    sites: [old-synagogue, remuh-synagogue, plac-nowy]
+    facts:
+      kazimierz1335:
+        value: "In 1335 King Casimir the Great founded a town bearing his name near Wawel."
+        source: "https://visitmalopolska.pl/en/obiekt/-/poi/kazimierz-dzielnica-zydowska"
+        checked: 2026-10-31
+        status: verified-online
+      sevenSynagogues:
+        value: "Kazimierz has seven synagogues. Jewish Kazimierz flourished until World War II. The Jewish Culture Festival is held here every year."
+        source: "https://visitmalopolska.pl/en/obiekt/-/poi/kazimierz-dzielnica-zydowska"
+        checked: 2026-10-31
+        status: verified-online
+  - slug: podgorze
+    name: "Podgórze"
+    localName: "Podgórze"
+    status: live
+    card: "Across the river: the wartime ghetto and Schindler's Factory."
+    lead: "Podgórze lies across the Vistula from Kazimierz. The Germans set up the ghetto here in March 1941. Ghetto Heroes Square and Schindler's Factory tell that story."
+    areas: ["Podgórze", "Zabłocie"]
+    sites: [ghetto-heroes-square, schindlers-factory]
+  - slug: nowa-huta
+    name: "Nowa Huta"
+    localName: "Nowa Huta"
+    status: in-progress
+    card: "A planned town east of the center, built after the war."
+    areas: []
+    sites: []
+
+dayTrips:
+  - slug: wieliczka
+    name: "Wieliczka Salt Mine"
+    overline: "Salt mine"
+    guide: krakow-wieliczka-salt-mine-visit
+    photo: wieliczka
+    rows:
+      - { icon: clock, label: "Time to allow", value: "2–3 h underground, plus travel" }
+      - { icon: train, label: "Getting there", value: "Suburban train from Kraków Główny, or bus 304" }
+      - { icon: ticket, label: "Booking", value: "Timed ticket, from 131 PLN" }
+  - slug: auschwitz
+    name: "Auschwitz-Birkenau"
+    overline: "Memorial"
+    guide: krakow-auschwitz-day-trip
+    photo: auschwitz
+    rows:
+      - { icon: clock, label: "Time to allow", value: "At least ≈ 3 h for the two sites, plus the bus" }
+      - { icon: train, label: "Getting there", value: "Lajkonik bus to the Museum car park" }
+      - { icon: ticket, label: "Booking", value: "Personal entry pass, booked online only" }
+  - slug: zakopane
+    name: "Zakopane"
+    overline: "Tatra Mountains"
+    photo: zakopane
+    rows: []
+  - slug: ojcow
+    name: "Ojców"
+    overline: "National park"
+    photo: ojcow
+    rows: []
+
+dishes:
+  - name: "Obwarzanek"
+    overline: "Street snack"
+    body: "A ring of bread that is boiled first and then baked. Most come topped with poppy seeds or salt."
+    where: "Carts across the Old Town"
+    photo: food-obwarzanek
+  - name: "Pierogi"
+    overline: "Dumplings"
+    body: "Filled with potato and cheese, meat or fruit. Order them boiled or fried."
+    where: "Milk bars and restaurants"
+    photo: food-pierogi
+  - name: "Oscypek"
+    overline: "Mountain cheese"
+    body: "Smoked sheep cheese from the Tatra highlands, often grilled and served with cranberry."
+    where: "Market stalls"
+    photo: food-oscypek
+  - name: "Zapiekanka"
+    overline: "Street food"
+    body: "An open baguette with mushrooms and cheese, sold from the windows of the Plac Nowy hall."
+    where: "Kazimierz, Plac Nowy"
+    photo: food-street-food
+
+events:
+  - slug: christmas-market
+    name: "Christmas market"
+    area: "Main Market Square"
+    season: december
+    when: "Late November to January 1"
+    body: "Stalls fill the Main Market Square through the holidays."
+    photo: us-christmas-market
+    fact:
+      value: "The 2025–26 market ran from November 28, 2025, to January 1, 2026."
+      source: "https://convention.krakow.pl/english/news_from_krakow/301316,251,komunikat,christmas_market_at_the_main_square_starting_friday.html"
+      checked: 2026-12-17
+      status: to-recheck
+      note: "City page for the 2025–26 season. The 2026–27 dates are not confirmed here yet, so the page shows only the pattern."
+  - slug: szopka-contest
+    name: "Szopka contest: the cribs come to the square"
+    area: "Main Market Square"
+    season: december
+    when: "Early December, on the steps of the Adam Mickiewicz Monument"
+    body: "Makers carry their nativity scenes to the monument steps, as they have since 1937."
+    photo: us-st-marys-christmas
+    fact:
+      value: "The 83rd contest presentation was on Thursday, December 4, 2025, on the Main Market Square. The exhibition at Krzysztofory Palace ran until March 1, 2026."
+      source: "https://karnet.krakowculture.pl/en/61927-krakow-83-konkurs-szopek-krakowskich"
+      checked: 2026-12-17
+      status: to-recheck
+  - slug: szopka-exhibition
+    name: "Szopka exhibition"
+    area: "Krzysztofory Palace"
+    season: december
+    when: "After the contest, into the new year"
+    body: "The winning nativity scenes go on show at the Museum of Kraków."
+    photo: cloth-hall
+    fact:
+      value: "The 2025 exhibition opened after the winners were announced and ran until March 1, 2026."
+      source: "https://karnet.krakowculture.pl/en/61927-krakow-83-konkurs-szopek-krakowskich"
+      checked: 2026-12-17
+      status: to-recheck
+  - slug: lajkonik
+    name: "Lajkonik"
+    area: "Zwierzyniec to the Main Market Square"
+    season: every-year
+    when: "The first Thursday after Corpus Christi"
+    body: "A rider in a wooden horse costume leads a parade from Senatorska Street to the Main Market Square."
+    photo: royal-route
+    fact:
+      value: "The march takes place on the first Thursday after Corpus Christi. It leaves from Senatorska 1 and ends in the evening at the Main Market Square. The 2026 date was June 11."
+      source: "https://www.muzeumkrakowa.pl/en/calendarium/the-lajkonik-march"
+      checked: 2026-12-17
+      status: verified-online
+  - slug: jewish-culture-festival
+    name: "Jewish Culture Festival"
+    area: "Kazimierz"
+    season: every-year
+    when: "Every year, dates to be confirmed"
+    body: "Concerts, talks and workshops across Kazimierz."
+    photo: kazimierz
+    fact:
+      value: "The Jewish Culture Festival is held in Kazimierz every year."
+      source: "https://visitmalopolska.pl/en/obiekt/-/poi/kazimierz-dzielnica-zydowska"
+      checked: 2026-10-31
+      status: verified-online
+  - slug: fat-thursday
+    name: "Fat Thursday: pączki everywhere"
+    area: "Bakeries across the city"
+    season: every-year
+    when: "The Thursday before Ash Wednesday"
+    body: "Bakeries sell filled doughnuts by the tray, and the queues start early."
+    photo: us-paczki
+
+plan:
+  days:
+    - overline: "Day 1 · The city"
+      title: "Old Town, Wawel and Kazimierz"
+      link: { label: "Open the walk", href: "/explore/one-day" }
+      photo: main-market-square
+      rows:
+        - { icon: clock, label: "Time to allow", value: "≈ 9 h with visits" }
+        - { icon: navigation, label: "Getting there", value: "On foot from Florian Gate" }
+        - { icon: ticket, label: "Booking", value: "Wawel State Rooms and Schindler's Factory: timed tickets" }
+    - overline: "Day 2 · Underground"
+      title: "Wieliczka Salt Mine"
+      link: { label: "Plan Wieliczka", href: "/guides/krakow-wieliczka-salt-mine-visit" }
+      photo: wieliczka
+      rows:
+        - { icon: clock, label: "Time to allow", value: "2–3 h underground, plus travel" }
+        - { icon: train, label: "Getting there", value: "Train or bus from the center" }
+        - { icon: ticket, label: "Booking", value: "Guided route, book a time slot" }
+    - overline: "Day 3 · Memory"
+      title: "Auschwitz-Birkenau"
+      link: { label: "Compare day trips", href: "/day-trips" }
+      photo: auschwitz
+      rows:
+        - { icon: clock, label: "Time to allow", value: "A full day" }
+        - { icon: train, label: "Getting there", value: "Bus from Kraków" }
+        - { icon: ticket, label: "Booking", value: "Book an entry pass early" }
+  around:
+    - icon: train
+      overline: "Getting there"
+      title: "By rail from the airport"
+      body: "A train runs from Kraków Airport to Kraków Główny, the main station next to the Old Town."
+    - icon: navigation
+      overline: "Getting around"
+      title: "On foot"
+      body: "The Old Town, Wawel Hill and Kazimierz are close together. The one-day walk needs no rides."
+    - icon: ticket
+      overline: "Tickets"
+      title: "Book the big Sites ahead"
+      body: "Wawel, Schindler's Factory, Wieliczka and Auschwitz-Birkenau sell timed entries. Book a few days before."
+  when:
+    - icon: calendar
+      overline: "December"
+      title: "Christmas market and szopki"
+      body: "Stalls fill the Main Market Square, and the nativity-scene contest comes to the square. See Events."
+    - icon: clock
+      overline: "Mondays"
+      title: "Check opening hours"
+      body: "Some museums close or change hours on Mondays. Each Site page lists its hours."
+    - icon: bell
+      overline: "Every hour"
+      title: "The bugle call"
+      body: "A trumpeter plays the hejnał from St Mary's taller tower every hour, also at night."

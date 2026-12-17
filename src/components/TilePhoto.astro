@@ -45,15 +45,15 @@ const Tag = href ? 'a' : 'div';
   .tile :global(.tile-photo) { position: absolute; inset: 0; z-index: -2; }
   .scrim {
     position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgba(8, 13, 26, 0) 30%, rgba(8, 13, 26, 0.55) 70%, rgba(8, 13, 26, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(35, 28, 24, 0) 35%, rgba(35, 28, 24, 0.55) 70%, rgba(35, 28, 24, 0.9) 100%);
   }
   .tile-content { display: flex; flex-direction: column; }
   .tile-L .tile-content { gap: var(--qg-spacing-12); padding: var(--qg-spacing-32); }
   .tile-M .tile-content { gap: var(--qg-spacing-4); padding: var(--qg-spacing-20); }
-  .tile-overline { color: var(--qg-color-accent-sun); }
+  .tile-overline { color: var(--qg-color-text-accent-on-inverse); }
   .tile-title { color: var(--qg-color-text-inverse); font-family: var(--qg-font-heading); font-weight: 700; margin: 0; }
-  .tile-L .tile-title { font-size: 34px; line-height: 1.05; letter-spacing: -0.02em; }
-  .tile-M .tile-title { font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; }
+  .tile-L .tile-title { font-size: 34px; line-height: 1.05; letter-spacing: -0.01em; }
+  .tile-M .tile-title { font-size: 22px; line-height: 1.15; letter-spacing: -0.01em; }
   .tile-body { font-size: 15px; line-height: 1.5; color: var(--qg-color-text-inverse-muted); }
   .tile-meta { font-size: 12px; line-height: 1.3; color: var(--qg-color-text-inverse-muted); }
   .tile-link { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); font-weight: 700; font-size: 16px; line-height: 1.25; }

@@ -1,0 +1,20 @@
+---
+// Section head (Figma "Head"): H2, one line under it, optional "All …" link on the right.
+import Icon from '../Icon.astro';
+interface Props {
+  title: string;
+  sub?: string;
+  link?: { href: string; label: string };
+  id?: string;
+  as?: 'h2' | 'h3';
+}
+const { title, sub, link, id, as: H = 'h2' } = Astro.props;
+---
+
+<div class="section-head">
+  <div>
+    <H class="heading-m" id={id}>{title}</H>
+    {sub && <p class="sub">{sub}</p>}
+  </div>
+  {link && <a class="more-link" href={link.href}>{link.label}<Icon name="arrow-right" size={18} /></a>}
+</div>

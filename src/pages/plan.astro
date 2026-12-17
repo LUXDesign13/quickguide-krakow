@@ -1,0 +1,60 @@
+---
+// Plan your trip (Figma 04 Desktop 52:10208, 05 Mobile 55:3734): hero with the plan map, a few days in Kraków
+// (Card / Trip compare), getting there and around (Card / Info), when to go (Card / Info), practical tips.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/k/PageHero.astro';
+import SectionHead from '../components/k/SectionHead.astro';
+import CardTrip from '../components/k/CardTrip.astro';
+import CardInfo from '../components/k/CardInfo.astro';
+import { CITY, getHandbook, getSites, url } from '../lib/data';
+import { photoFor } from '../lib/photos';
+
+const hb = await getHandbook();
+const sites = await getSites(CITY);
+const g = (await getCollection('cityGuides')).find((x) => x.data.city.id === CITY)!.data;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'A few days in Kraków',
+  itemListElement: hb.plan.days.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.title, url: `https://quickguide.app${d.link.href}` })),
+};
+---
+
+<Base title="Plan a Kraków trip: days, tickets and getting around" description="Plan a Kraków trip: the city on foot, Wieliczka and Auschwitz-Birkenau on other days, timed tickets to book ahead, and how to get from the airport." jsonLd={jsonLd} back={{ href: '/', label: 'Kraków', title: 'Plan your trip' }}>
+  <PageHero
+    crumbs={[{ href: '/', label: 'Kraków' }, { label: 'Plan your trip' }]}
+    title="Plan your trip"
+    lead="For a weekend or a longer stay: how to split the days, what to book ahead and how to get around."
+    updated={hb.updated}
+    glance={[{ value: String(hb.plan.days.length), label: 'days, one idea each' }, { value: '112', label: 'emergency number' }]}
+    map="plan"
+    mapAlt="Illustrated map of Kraków with photo cards for travel, tickets and the seasons"
+  />
+
+  <section class="container k-section" aria-labelledby="days-title">
+    <SectionHead id="days-title" title="A few days in Kraków" sub="The city on foot first, then one trip out per day." />
+    <div class="grid-3">
+      {hb.plan.days.map((d) => <CardTrip photo={photoFor(d.photo, sites)} overline={d.overline} title={d.title} rows={d.rows} link={d.link} />)}
+    </div>
+  </section>
+
+  <section class="container k-section" aria-labelledby="around-title">
+    <div class="panel panel-sky">
+      <SectionHead id="around-title" title="Getting there and around" />
+      <div class="grid-3">{hb.plan.around.map((c) => <CardInfo icon={c.icon} overline={c.overline} title={c.title} body={c.body} />)}</div>
+    </div>
+  </section>
+
+  <section class="container k-section" aria-labelledby="when-title">
+    <SectionHead id="when-title" title="When to go" />
+    <div class="grid-3">{hb.plan.when.map((c) => <CardInfo icon={c.icon} overline={c.overline} title={c.title} body={c.body} link={c.overline === 'December' ? { href: url.events, label: 'Events' } : undefined} />)}</div>
+  </section>
+
+  <section class="container k-section" aria-labelledby="tips-title">
+    <div class="panel">
+      <SectionHead id="tips-title" title="Practical tips" sub="Tickets, closing days and the small things that save time." />
+      <div class="grid-3">{g.tips.map((t) => <CardInfo icon={t.icon} title={t.title} body={t.body} />)}</div>
+    </div>
+  </section>
+</Base>

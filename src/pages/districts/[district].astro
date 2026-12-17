@@ -1,0 +1,158 @@
+---
+// District (Figma 04 Desktop · District Kazimierz 19:483, 05 Mobile 54:3857): hero with the district map,
+// Sites, the part of the walk that passes here, food nearby, guides about its Sites, other districts.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import RowPlace from '../../components/RowPlace.astro';
+import PageHero from '../../components/k/PageHero.astro';
+import SectionHead from '../../components/k/SectionHead.astro';
+import CardSquare from '../../components/k/CardSquare.astro';
+import { CITY, GUIDE_TYPE, PLACE_KIND, VISIT_LABEL, firstPhoto, getCityGuides, getExploreVariants, getHandbook, getSites, url } from '../../lib/data';
+import { DISTRICT_MAP, districtPhoto } from '../../lib/photos';
+
+export async function getStaticPaths() {
+  const hb = await getHandbook();
+  return hb.districts.filter((d) => d.status === 'live').map((d) => ({ params: { district: d.slug }, props: { slug: d.slug } }));
+}
+
+const hb = await getHandbook();
+const d = hb.districts.find((x) => x.slug === Astro.props.slug)!;
+const all = await getSites(CITY);
+const sites = d.sites.map((s) => all.find((x) => x.data.slug === s)).filter((s): s is NonNullable<typeof s> => s !== undefined && s.data.status !== 'stub');
+const walk = (await getExploreVariants(CITY))[0];
+const stopIndex = walk ? walk.data.parts.flatMap((p) => p.stops.map((s) => s.site)) : [];
+const parts = walk ? walk.data.parts.filter((p) => p.stops.some((s) => d.sites.includes(s.site))) : [];
+const places = (await getCollection('places')).filter((p) => p.data.city.id === CITY && p.data.status === 'reviewed' && !!p.data.near && d.sites.includes(p.data.near));
+const guides = (await getCityGuides(CITY)).filter((g) => g.data.sites.some((s) => d.sites.includes(s)));
+const others = hb.districts.filter((x) => x.slug !== d.slug);
+const facts = Object.values(d.facts ?? {});
+const sources = [...new Set(facts.map((f) => f.source).filter((x): x is string => !!x))];
+const sourceLabel = (u: string) => { const x = new URL(u); const full = x.hostname.replace(/^www\./, '') + decodeURI(x.pathname).replace(/\/$/, ''); return full.length > 64 ? `${full.slice(0, 63)}…` : full; };
+const map = DISTRICT_MAP[d.slug] ?? 'home';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristDestination',
+    name: `${d.name}, Kraków`,
+    description: d.lead ?? d.card,
+    includesAttraction: sites.map((s) => ({ '@type': 'TouristAttraction', name: s.data.name, url: `https://quickguide.app${url.site(s.data.slug)}` })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Kraków', item: 'https://quickguide.app/' },
+      { '@type': 'ListItem', position: 2, name: 'Districts', item: 'https://quickguide.app/districts' },
+      { '@type': 'ListItem', position: 3, name: d.name, item: `https://quickguide.app${url.district(d.slug)}` },
+    ],
+  },
+];
+---
+
+<Base title={`${d.name}, Kraków: Sites, food and walks`} description={`${d.name}, Kraków: ${d.card} Its Sites, its place on the one-day walk, and food nearby.`.length <= 155 ? `${d.name}, Kraków: ${d.card} Its Sites, its place on the one-day walk, and food nearby.` : `${d.name}, Kraków: ${d.card} Its Sites and food nearby.`} jsonLd={jsonLd} back={{ href: url.districts, label: 'Districts', title: d.name }}>
+  <PageHero
+    crumbs={[{ href: '/', label: 'Kraków' }, { href: url.districts, label: 'Districts' }, { label: d.name }]}
+    title={d.name}
+    lead={d.lead ?? d.card}
+    updated={hb.updated}
+    glance={[
+      { value: String(sites.length), label: 'Sites' },
+      ...(d.localName !== d.name ? [{ value: d.localName, label: 'in Polish' }] : []),
+      ...(parts.length ? [{ value: parts[0].window, label: 'on the one-day walk' }] : []),
+    ]}
+    map={map}
+    mapAlt={map === 'home' ? 'Illustrated map of Kraków with the Old Town, Wawel and Kazimierz' : `Illustrated map of ${d.name} with photo cards of its Sites`}
+  />
+
+  <section class="container k-section" aria-labelledby="sites-title">
+    <SectionHead id="sites-title" title={`Sites in ${d.name}`} sub="Each one has tickets, hours and a short story." />
+    <div class="grid-4">
+      {sites.map((s) => <CardSquare href={url.site(s.data.slug)} photo={firstPhoto(s)} overline={s.data.area} title={s.data.name} body={s.data.hook} meta={[VISIT_LABEL[s.data.visit], s.data.timeToAllow].filter(Boolean).join(' · ')} />)}
+    </div>
+  </section>
+
+  {
+    walk && parts.length > 0 && (
+      <section class="container k-section" aria-labelledby="walk-title">
+        <div class="panel panel-sky walk">
+          <div class="walk-text">
+            <p class="overline on-tint">On the one-day walk</p>
+            <h2 id="walk-title" class="heading-m">{parts.map((p) => p.name.split(' · ')[1] ?? p.name).join(', ')}</h2>
+            <p class="body-m">The one-day walk passes here at {parts.map((p) => p.window).join(' and ')}. A short audio story plays at each Site.</p>
+          </div>
+          <ol class="stops">
+            {parts.flatMap((p) => p.stops).map((s) => {
+              const site = all.find((x) => x.data.slug === s.site);
+              return (
+                <li>
+                  <span class="num" aria-hidden="true">{stopIndex.indexOf(s.site) + 1}</span>
+                  {site ? <a href={url.site(s.site)}>{site.data.name}</a> : s.site}
+                </li>
+              );
+            })}
+          </ol>
+          <p><a class="btn btn-primary" href={url.explore(walk.data.variant)}><Icon name="map" size={18} />Start the walk</a></p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    places.length > 0 && (
+      <section class="container k-section" aria-labelledby="food-title">
+        <div class="panel panel-warm">
+          <SectionHead id="food-title" title={`Eat and drink in ${d.name}`} link={{ href: url.food, label: 'Food & drink' }} />
+          <div class="grid-2">
+            {places.map((p) => <RowPlace photo={firstPhoto(p)} kind={p.data.kind} overline={PLACE_KIND[p.data.kind] ?? p.data.kind} title={p.data.name} meta={p.data.why} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    guides.length > 0 && (
+      <section class="container k-section" aria-labelledby="guides-title">
+        <SectionHead id="guides-title" title="Guides" link={{ href: url.guides, label: 'All guides' }} />
+        <div class="grid-2">
+          {guides.map((g) => <RowPlace href={url.guide(g.data.slug)} photo={g.data.photos[0] ?? null} overline={GUIDE_TYPE[g.data.type]} title={g.data.title} meta={g.data.teaser} />)}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="container k-section" aria-labelledby="others-title">
+    <SectionHead id="others-title" title="Other districts" link={{ href: url.districts, label: 'All districts' }} />
+    <div class="grid-4 k-scroll">
+      {others.map((x) => <CardSquare href={x.status === 'live' ? url.district(x.slug) : undefined} photo={districtPhoto(x.slug, all)} title={x.name} body={x.card} meta={x.status === 'live' ? `${x.sites.length} Sites` : 'Guide in progress'} />)}
+    </div>
+  </section>
+
+  {
+    sources.length > 0 && (
+      <section class="container k-section" aria-labelledby="sources-title"><div class="sources">
+        <h2 id="sources-title" class="title-m">Sources</h2>
+        <ul>{sources.map((u) => <li><a href={u} rel="noopener">{sourceLabel(u)}</a></li>)}</ul></div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .walk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--qg-spacing-16) var(--qg-spacing-40); align-items: start; }
+  .walk-text { display: grid; gap: var(--qg-spacing-10); }
+  .walk > p { grid-column: 1; }
+  .stops { grid-column: 2; grid-row: 1 / span 2; list-style: none; display: grid; gap: var(--qg-spacing-8); }
+  .stops li { display: flex; align-items: center; gap: var(--qg-spacing-12); padding: var(--qg-spacing-10) var(--qg-spacing-14); border-radius: var(--qg-radius-sm); background: var(--qg-color-bg-page); font-weight: 700; }
+  .stops a { color: inherit; }
+  .num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--qg-color-accent-sun); color: var(--qg-color-text-inverse); font-size: 13px; flex-shrink: 0; }
+  .sources { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--qg-spacing-8); max-width: 720px; }
+  .sources a { overflow-wrap: anywhere; }
+  .sources ul { padding-left: var(--qg-spacing-20); display: grid; gap: var(--qg-spacing-4); font-size: 14px; }
+  @media (max-width: 900px) {
+    .walk { grid-template-columns: minmax(0, 1fr); }
+    .stops { grid-column: 1; grid-row: auto; }
+  }
+</style>

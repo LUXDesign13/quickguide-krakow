@@ -1,0 +1,101 @@
+---
+// Explore index (Figma 04 Desktop 52:3441, 05 Mobile 55:2727): hero with the Explore map, the one-day walk
+// as Card / Walk feature (52:11431) on a warm panel with its route legs, then the districts to explore on foot.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import PageHero from '../../components/k/PageHero.astro';
+import SectionHead from '../../components/k/SectionHead.astro';
+import CardSquare from '../../components/k/CardSquare.astro';
+import { CITY, getExploreVariants, getHandbook, getSites, url } from '../../lib/data';
+import { districtPhoto, photoFor } from '../../lib/photos';
+
+const variants = await getExploreVariants(CITY);
+const sites = await getSites(CITY);
+const hb = await getHandbook();
+const name = (slug: string) => sites.find((s) => s.data.slug === slug)?.data.name ?? slug;
+const walk = variants[0];
+const km = walk?.data.totals.distance.match(/^(≈\s*)?[\d.,]+\s*km/)?.[0];
+const audioMin = walk?.data.totals.audio?.match(/^(≈\s*)?\d+\s*min/)?.[0];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Explore Kraków',
+  itemListElement: variants.map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: v.data.title, url: `https://quickguide.app${url.explore(v.data.variant)}` })),
+};
+---
+
+<Base title="Explore Kraków: a self-guided walk with audio and a map" description="Explore Kraków on foot: a one-day walk from the Barbican to Schindler's Factory, with every Site on one map and audio at each one." jsonLd={jsonLd} back={{ href: '/', label: 'Kraków', title: 'Explore' }}>
+  <PageHero
+    crumbs={[{ href: '/', label: 'Kraków' }, { label: 'Explore' }]}
+    title="Explore Kraków"
+    lead="Walk the city at your own pace. Every Site sits on one map, with a short story and audio at each one."
+    glance={[
+      ...(walk ? [{ value: String(walk.data.totals.sites), label: 'Sites on the walk' }] : []),
+      ...(km ? [{ value: km, label: 'on foot' }] : []),
+      ...(audioMin ? [{ value: audioMin, label: 'of audio' }] : []),
+    ]}
+    cta={walk ? { href: url.explore(walk.data.variant), label: 'Start the walk', icon: 'map' } : undefined}
+    map="explore"
+    mapAlt="Illustrated map of Kraków with the walking route and photo cards along it"
+  />
+
+  {
+    variants.map((v) => (
+      <section class="container k-section" aria-labelledby={`walk-${v.data.variant}`}>
+        <div class="panel panel-warm walk">
+          <a class="walk-photo" href={url.explore(v.data.variant)} tabindex="-1" aria-hidden="true">
+            <Photo photo={photoFor('royal-route', sites)} sizes="(max-width: 1100px) 100vw, 480px" />
+          </a>
+          <div class="walk-text">
+            <p class="overline on-tint">Walk · {v.data.totals.duration}</p>
+            <h2 id={`walk-${v.data.variant}`} class="heading-l"><a href={url.explore(v.data.variant)}>{v.data.title}</a></h2>
+            <p class="body-m">{v.data.summary}</p>
+            <ol class="legs">
+              {v.data.parts.map((p) => (
+                <li>
+                  <span class="leg-time">{p.window}</span>
+                  <span class="leg-text">
+                    <span class="title-s">{p.name.split(' · ')[1] ?? p.name}</span>
+                    <span class="caption">{p.stops.map((s) => name(s.site)).join(', ')}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p><a class="btn btn-primary" href={url.explore(v.data.variant)}><Icon name="map" size={18} />Start the walk</a></p>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="container k-section" aria-labelledby="districts-title">
+    <SectionHead id="districts-title" title="Explore by district" sub="Each district on foot, with its Sites, food and stories." link={{ href: url.districts, label: 'All districts' }} />
+    <div class="grid-4 k-scroll">
+      {
+        hb.districts.filter((d) => d.status === 'live').map((d) => (
+          <CardSquare href={url.district(d.slug)} photo={districtPhoto(d.slug, sites)} overline={`${d.sites.length} Sites`} title={d.name} body={d.card} />
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .walk { display: grid; grid-template-columns: 480px minmax(0, 1fr); gap: var(--qg-spacing-40); align-items: start; }
+  .walk-photo { display: block; aspect-ratio: 4 / 5; border-radius: var(--qg-radius-xl); overflow: hidden; }
+  .walk-text { display: grid; gap: var(--qg-spacing-14); justify-items: start; }
+  .walk-text h2 a { color: inherit; text-decoration: none; }
+  .walk-text h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .legs { list-style: none; display: grid; width: 100%; margin: var(--qg-spacing-8) 0; }
+  .legs li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--qg-spacing-16); padding: var(--qg-spacing-12) 0; border-top: 1px solid var(--qg-color-border-strong); }
+  .leg-time { font-weight: 700; font-size: 13px; color: var(--qg-text-accent-strong); }
+  .leg-text { display: grid; gap: var(--qg-spacing-2); }
+  .leg-text .caption { color: var(--qg-color-text-primary); }
+  @media (max-width: 1100px) {
+    .walk { grid-template-columns: minmax(0, 1fr); }
+    .walk-photo { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 720px) { .legs li { grid-template-columns: 1fr; gap: var(--qg-spacing-4); } }
+</style>

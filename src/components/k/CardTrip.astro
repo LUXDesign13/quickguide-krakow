@@ -1,0 +1,52 @@
+---
+// Card / Trip compare (Figma 41:7679): photo on top, overline, title, rows with brick icons, link.
+import Icon from '../Icon.astro';
+import Photo from '../Photo.astro';
+import type { PhotoRef } from '../../lib/photos';
+
+interface Props {
+  photo?: PhotoRef | null;
+  overline: string;
+  title: string;
+  rows: { icon: string; label: string; value: string }[];
+  link?: { href: string; label: string };
+  empty?: string;
+}
+const { photo, overline, title, rows, link, empty } = Astro.props;
+---
+
+<article class="trip">
+  <span class="trip-photo"><Photo photo={photo} creditAt="bottom" sizes="(max-width: 720px) 90vw, 320px" /></span>
+  <div class="trip-body">
+    <p class="overline">{overline}</p>
+    <h3 class="trip-title">{link ? <a href={link.href}>{title}</a> : title}</h3>
+    <ul class="trip-rows">
+      {
+        rows.length
+          ? rows.map((r) => (
+              <li>
+                <span class="trip-icon" aria-hidden="true"><Icon name={r.icon as any} size={18} /></span>
+                <span><span class="trip-label">{r.label}</span><span class="trip-value">{r.value}</span></span>
+              </li>
+            ))
+          : empty && <li class="trip-empty">{empty}</li>
+      }
+    </ul>
+    {link && <a class="more-link" href={link.href} aria-hidden="true" tabindex="-1">{link.label}<Icon name="arrow-right" size={18} /></a>}
+  </div>
+</article>
+
+<style>
+  .trip { display: flex; flex-direction: column; border: 1px solid var(--qg-color-border-default); border-radius: var(--qg-radius-xl); overflow: hidden; background: var(--qg-color-bg-page); }
+  .trip-photo { display: block; aspect-ratio: 5 / 3; }
+  .trip-body { display: grid; gap: var(--qg-spacing-6); padding: var(--qg-spacing-20) var(--qg-spacing-20) var(--qg-spacing-24); align-content: start; }
+  .trip-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 var(--qg-spacing-10); padding-bottom: var(--qg-spacing-14); border-bottom: 1px solid var(--qg-color-border-default); }
+  .trip-title a { text-decoration: none; }
+  .trip-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .trip-rows { list-style: none; display: grid; gap: var(--qg-spacing-14); margin-bottom: var(--qg-spacing-8); }
+  .trip-rows li { display: flex; gap: var(--qg-spacing-12); align-items: flex-start; }
+  .trip-icon { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--qg-radius-xs); background: var(--qg-color-bg-warm-2); color: var(--qg-color-accent-sun); }
+  .trip-label { display: block; font-size: 12px; font-weight: 700; line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: var(--qg-color-text-secondary); }
+  .trip-value { display: block; font-size: 13px; line-height: 1.4; }
+  .trip-empty { font-size: 13px; color: var(--qg-color-text-secondary); }
+</style>

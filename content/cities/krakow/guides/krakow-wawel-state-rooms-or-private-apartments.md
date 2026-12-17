@@ -278,4 +278,4 @@ Wawel suggests 4–5 hours for most of its exhibitions. That fills a day, so wit
 
 The one-day Explore reaches Wawel Cathedral at 9:05 and walks ≈ 1 minute to the castle gate. It plans the State Rooms for 9:50, with ≈ 60 minutes inside. On a Sunday it moves the State Rooms to ≈ 9:00, because the cathedral opens only at 12:30. On a Monday the exhibitions open at 10:00, and only the ones on that month's free list. Seeing both floors takes about 2 hours, longer than the plan allows.
 
-Open the [one-day Explore](/krakow/explore/one-day) for the full order. [Wawel Cathedral](/krakow/wawel-cathedral) comes before the castle, and the [Wawel Dragon](/krakow/wawel-dragon) after it. The [Wawel Royal Castle](/krakow/wawel-castle) Site has the audio and the hours.
+Open the [one-day Explore](/explore/one-day) for the full order. [Wawel Cathedral](/wawel-cathedral) comes before the castle, and the [Wawel Dragon](/wawel-dragon) after it. The [Wawel Royal Castle](/wawel-castle) Site has the audio and the hours.

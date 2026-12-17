@@ -1,0 +1,68 @@
+---
+// Day trips (Figma 04 Desktop 27:1175, 05 Mobile 54:4650): hero with the region map, "Choose and compare"
+// with Card / Trip compare (41:7679), then the guides that plan each trip. Rows come from guide facts only.
+import Base from '../layouts/Base.astro';
+import RowPlace from '../components/RowPlace.astro';
+import PageHero from '../components/k/PageHero.astro';
+import SectionHead from '../components/k/SectionHead.astro';
+import CardTrip from '../components/k/CardTrip.astro';
+import { CITY, GUIDE_TYPE, getCityGuides, getHandbook, getSites, url } from '../lib/data';
+import { photoFor } from '../lib/photos';
+
+const hb = await getHandbook();
+const sites = await getSites(CITY);
+const guides = await getCityGuides(CITY);
+const tripGuides = hb.dayTrips.map((t) => guides.find((g) => g.data.slug === t.guide)).filter((g) => g !== undefined);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Day trips from Kraków',
+  itemListElement: hb.dayTrips.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, ...(t.guide ? { url: `https://quickguide.app${url.guide(t.guide)}` } : {}) })),
+};
+---
+
+<Base title="Day trips from Kraków: Wieliczka, Auschwitz and more" description="Day trips from Kraków compared: the Wieliczka Salt Mine, Auschwitz-Birkenau, Zakopane and Ojców. Time to allow, getting there and booking." jsonLd={jsonLd} back={{ href: '/', label: 'Kraków', title: 'Day trips' }}>
+  <PageHero
+    crumbs={[{ href: '/', label: 'Kraków' }, { label: 'Day trips' }]}
+    title="Day trips from Kraków"
+    lead="A salt mine, a memorial, the Tatra Mountains and a castle valley. Compare the time, the travel and the booking before you choose."
+    updated={hb.updated}
+    glance={[{ value: String(hb.dayTrips.length), label: 'day trips' }, { value: String(tripGuides.length), label: 'with a full guide' }]}
+    map="day-trips"
+    mapAlt="Illustrated map of the region around Kraków with photo cards of Wieliczka, Auschwitz-Birkenau, Zakopane and Ojców"
+  />
+
+  <section class="container k-section" aria-labelledby="compare-title">
+    <SectionHead id="compare-title" title="Choose and compare" sub="Time to allow, getting there and booking, side by side." />
+    <div class="grid-4 trips">
+      {
+        hb.dayTrips.map((t) => (
+          <CardTrip
+            photo={photoFor(t.photo, sites)}
+            overline={t.overline}
+            title={t.name}
+            rows={t.rows}
+            empty="Guide in progress. Times and tickets come once they are checked."
+            link={t.guide ? { href: url.guide(t.guide), label: 'Read the guide' } : undefined}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    tripGuides.length > 0 && (
+      <section class="container k-section" aria-labelledby="plan-title">
+        <SectionHead id="plan-title" title="Plan the trip" link={{ href: url.guides, label: 'All guides' }} />
+        <div class="grid-2">
+          {tripGuides.map((g) => <RowPlace href={url.guide(g.data.slug)} photo={photoFor(hb.dayTrips.find((t) => t.guide === g.data.slug)?.photo, sites)} overline={`${GUIDE_TYPE[g.data.type]}${g.data.readMinutes ? ` · ${g.data.readMinutes} min` : ''}`} title={g.data.title} meta={g.data.teaser} />)}
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  @media (max-width: 1100px) { .trips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .trips { grid-template-columns: minmax(0, 1fr); } }
+</style>

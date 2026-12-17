@@ -1,0 +1,75 @@
+---
+// Food & drink (Figma 04 Desktop 52:9879, 05 Mobile 55:3221): hero with the food map, what to try (Card / Square),
+// then reviewed places near the Sites on a warm panel. Places come only from reviewed place files (scout agent).
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import RowPlace from '../components/RowPlace.astro';
+import PageHero from '../components/k/PageHero.astro';
+import SectionHead from '../components/k/SectionHead.astro';
+import CardSquare from '../components/k/CardSquare.astro';
+import CardInfo from '../components/k/CardInfo.astro';
+import { CITY, PLACE_KIND, firstPhoto, getHandbook, getSites, url } from '../lib/data';
+import { photoFor } from '../lib/photos';
+
+const hb = await getHandbook();
+const sites = await getSites(CITY);
+const places = (await getCollection('places')).filter((p) => p.data.city.id === CITY && p.data.status === 'reviewed');
+const nearName = (slug: string) => sites.find((s) => s.data.slug === slug)?.data.name;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'What to eat in Kraków',
+  itemListElement: hb.dishes.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name })),
+};
+---
+
+<Base title="Food and drink in Kraków: what to try and where" description="What to eat in Kraków: obwarzanek, pierogi, oscypek and zapiekanka, and where to find them. Places near the Sites, checked one by one." jsonLd={jsonLd} back={{ href: '/', label: 'Kraków', title: 'Food & drink' }}>
+  <PageHero
+    crumbs={[{ href: '/', label: 'Kraków' }, { label: 'Food & drink' }]}
+    title="Food & drink in Kraków"
+    lead="Bread rings from a street cart, dumplings in a milk bar, smoked cheese from the mountains. What to try, and where."
+    updated={hb.updated}
+    glance={[{ value: String(hb.dishes.length), label: 'things to try' }, ...(places.length ? [{ value: String(places.length), label: places.length === 1 ? 'place near a Site' : 'places near the Sites' }] : [])]}
+    map="food"
+    mapAlt="Illustrated map of Kraków with photo cards of food and cafés"
+  />
+
+  <section class="container k-section" aria-labelledby="try-title">
+    <SectionHead id="try-title" title="What to try" sub="Four things people eat in Kraków." />
+    <div class="grid-4 k-scroll" role="region" aria-label="What to try" tabindex="0">
+      {hb.dishes.map((d) => <CardSquare photo={photoFor(d.photo, sites)} overline={d.overline} title={d.name} body={d.body} meta={d.where} />)}
+    </div>
+  </section>
+
+  {
+    places.length > 0 && (
+      <section class="container k-section" aria-labelledby="where-title">
+        <div class="panel panel-warm">
+          <SectionHead id="where-title" title="Where to eat near the Sites" sub="Each place is checked before it is listed." />
+          <div class="grid-2">
+            {places.map((p) => (
+              <RowPlace
+                href={p.data.near ? url.site(p.data.near) : undefined}
+                photo={firstPhoto(p)}
+                kind={p.data.kind}
+                overline={`${PLACE_KIND[p.data.kind] ?? p.data.kind} · ${p.data.area}`}
+                title={p.data.name}
+                meta={[p.data.why, p.data.near && `Near ${nearName(p.data.near) ?? p.data.near}.`].filter(Boolean).join(' ')}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="container k-section" aria-labelledby="tips-title">
+    <SectionHead id="tips-title" title="Good to know" />
+    <div class="grid-3">
+      <CardInfo icon="clock" overline="On the walk" title="Lunch at Plac Nowy" body="The one-day walk stops for lunch at Plac Nowy in Kazimierz. Allow ≈ 45 min." link={{ href: url.explore('one-day'), label: 'The one-day walk' }} />
+      <CardInfo icon="map-pin" overline="Kazimierz" title="Plac Nowy" body="The round market hall sells zapiekanka from its windows. The square fills with cafés and bars." link={{ href: url.site('plac-nowy'), label: 'Plac Nowy' }} />
+      <CardInfo icon="calendar" overline="Every year" title="Fat Thursday" body="On the Thursday before Lent, bakeries sell pączki by the tray. See Events." link={{ href: url.events, label: 'Events' }} />
+    </div>
+  </section>
+</Base>

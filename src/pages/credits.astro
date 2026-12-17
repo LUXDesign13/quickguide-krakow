@@ -16,7 +16,7 @@ const credits = await getPhotoCredits();
       ) : (
         <ul class="list">
           {credits.map(({ used, href, photo }) => {
-            const lic = LICENSE_INFO[photo.license];
+            const lic = photo.license ? LICENSE_INFO[photo.license] : undefined;
             return (
               <li class="item">
                 <a class="used" href={href}>{used}</a>

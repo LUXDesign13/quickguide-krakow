@@ -305,4 +305,4 @@ Give Auschwitz its own day. The one-day Explore takes ≈ 9 h on foot. The Memor
 
 Kraków's own wartime history is on the Explore, in Podgórze. The Germans set up the ghetto there in March 1941, and Jews were forced to live inside it. The Germans liquidated it in March 1943.
 
-[Ghetto Heroes Square](/krakow/ghetto-heroes-square) has chair sculptures from 2005. They commemorate the liquidation. [Schindler's Factory](/krakow/schindlers-factory) holds the exhibition Kraków under Nazi Occupation 1939–1945. Both are in the [one-day Explore](/krakow/explore/one-day).
+[Ghetto Heroes Square](/ghetto-heroes-square) has chair sculptures from 2005. They commemorate the liquidation. [Schindler's Factory](/schindlers-factory) holds the exhibition Kraków under Nazi Occupation 1939–1945. Both are in the [one-day Explore](/explore/one-day).

@@ -1,115 +1,114 @@
 {
-  "_comment": "Figma frames for each site page (file eN2SC6FMcOq0wcnm994AYA, desktop page 10 'v2 · Desktop', mobile page 11 'v2 · Mobile'). The qa-ui agent compares qa-report screenshots with these. Pages without a frame are checked against the rules only.",
-  "fileKey": "eN2SC6FMcOq0wcnm994AYA",
+  "_comment": "Figma frames for each page of the single-city Kraków site (file j8iifitHBQPFGrSHbx649x QuickGuide-Krakow: desktop page '04 Desktop', mobile page '05 Mobile'). The qa-ui agent compares qa-report screenshots with these. Pages without a frame are checked against the rules only.",
+  "fileKey": "j8iifitHBQPFGrSHbx649x",
   "pages": {
     "/": {
-      "desktop": "296:2120",
-      "mobile": "297:2905",
-      "name": "Home (Inspiration bento from content, Figma 297:2075)"
+      "desktop": "17:2",
+      "mobile": "21:2",
+      "name": "Home"
     },
-    "/barcelona": {
-      "desktop": "288:137",
-      "mobile": "290:170",
-      "name": "City Guide"
+    "/sites": {
+      "desktop": "48:1723",
+      "mobile": "55:2197",
+      "name": "Sites index"
     },
-    "/barcelona/la-pedrera": {
-      "desktop": "320:2244",
-      "mobile": "326:914",
-      "name": "Site (any Site page uses this layout)"
+    "/st-marys-basilica": {
+      "desktop": "26:747",
+      "mobile": "54:4302",
+      "name": "Site, long layout (any Site page uses it)"
     },
-    "/barcelona/explore/one-day": {
-      "desktop": "710:7965",
-      "desktopPhotos": "715:9326",
-      "desktopFolded": "715:9915",
-      "mobile": "634:4819",
-      "name": "Explore, site 1 selected (mobile V2.1 · 03; reading 03b 634:5100, end of Site 03b-2 641:5184, gallery 03c 646:5095)"
+    "/explore": {
+      "desktop": "52:3441",
+      "mobile": "55:2727",
+      "name": "Explore index"
     },
-    "/barcelona/explore/one-day#site-2": {
-      "desktop": "710:7965",
-      "name": "Explore, site 2 (site 1 visited); desktop V2.2 layout, the selected site at the top of the list"
+    "/explore/one-day": {
+      "name": "Explore walk: frames 61:11867 / mobile 61:12491 (the walk tool keeps the parent Explore layout in brand colors)"
     },
-    "/barcelona/explore/one-day#site-3": {
-      "desktop": "710:7965",
-      "name": "Explore, site 3; desktop V2.2 layout"
+    "/districts/kazimierz": {
+      "desktop": "19:483",
+      "mobile": "54:3857",
+      "name": "District (any district page uses it; only Kazimierz has its own map)"
     },
-    "/cities": {
-      "desktop": "324:2977",
-      "mobile": "328:1400",
-      "name": "Cities"
+    "/food-and-drink": {
+      "desktop": "52:9879",
+      "mobile": "55:3221",
+      "name": "Food & drink"
     },
-    "/ask": {
-      "desktop": "324:3193",
-      "mobile": "328:1498",
-      "name": "Ask for a new city (modal in Figma, a page on the site)"
+    "/day-trips": {
+      "desktop": "27:1175",
+      "mobile": "54:4650",
+      "name": "Day trips"
+    },
+    "/events": {
+      "desktop": "28:1034",
+      "mobile": "55:1764",
+      "name": "Events"
+    },
+    "/plan": {
+      "desktop": "52:10208",
+      "mobile": "55:3734",
+      "name": "Plan your trip"
+    },
+    "/guides": {
+      "desktop": "52:10680",
+      "mobile": "55:4115",
+      "name": "Guides"
+    },
+    "/guides/krakow-wawel-state-rooms-or-private-apartments": {
+      "desktop": "61:12656",
+      "mobile": "63:5844",
+      "name": "Guide"
+    },
+    "/inspirations": {
+      "desktop": "52:10975",
+      "mobile": "55:4342",
+      "name": "Inspirations"
+    },
+    "/inspirations/krakow-jewish-krakow-site-by-site": {
+      "desktop": "63:12744",
+      "mobile": "65:2861",
+      "name": "Inspiration"
     },
     "/about": {
-      "desktop": "325:3277",
-      "mobile": "329:1477",
+      "desktop": "65:6452",
+      "mobile": "67:2928",
       "name": "About"
     },
+    "/search?q=wawel": {
+      "desktop": "65:6653",
+      "mobile": "67:3278",
+      "name": "Search results"
+    },
+    "/search?q=zzzz": {
+      "desktop": "65:6883",
+      "mobile": "67:3591",
+      "name": "No results"
+    },
+    "/404": {
+      "desktop": "65:7096",
+      "mobile": "67:3780",
+      "name": "404"
+    },
+    "/how-it-works": {
+      "desktop": "69:10335",
+      "mobile": "70:3300",
+      "name": "How it works"
+    },
     "/privacy": {
-      "desktop": "340:3741",
-      "mobile": "341:1683",
+      "desktop": "69:10474",
+      "mobile": "70:3525",
       "name": "Privacy"
     },
     "/write": {
-      "desktop": "340:3817",
-      "mobile": "341:1712",
-      "name": "Write for QuickGuide"
-    },
-    "/404": {
-      "desktop": "340:3632",
-      "mobile": "341:1644",
-      "name": "404"
-    },
-    "/guides": {
-      "desktop": "371:4334",
-      "mobile": "374:2192",
-      "name": "Guides, all cities: featured, one section per type with 'All … guides', Guides by city"
-    },
-    "/inspirations": {
-      "desktop": "322:2663",
-      "mobile": "328:1132",
-      "name": "Inspirations: bento-4a featured, Stories, Lists, Tips, Audio stories"
-    },
-    "/guides?type=decide": {
-      "desktop": "372:4578",
-      "mobile": "374:2368",
-      "name": "Guides of one type (all cities). D22 is drawn for one city; the all-cities variant uses the same layout"
-    },
-    "/barcelona/guides": {
-      "desktop": "321:2412",
-      "mobile": "326:1078",
-      "name": "Barcelona guides hub (same component as /guides)"
-    },
-    "/barcelona/guides?type=plan-for": {
-      "desktop": "372:4578",
-      "mobile": "374:2368",
-      "name": "Barcelona guides of one type (Figma D22 template)"
-    },
-    "/inspirations?city=barcelona": {
-      "desktop": "372:4803",
-      "mobile": "373:2242",
-      "name": "Inspirations for one city (filter on /inspirations)"
-    },
-    "/inspirations/gaudi-building-by-building": {
-      "desktop": "322:2911",
-      "mobile": "328:1279",
-      "name": "One Inspiration (story or list)"
+      "desktop": "69:10623",
+      "mobile": "70:3689",
+      "name": "Write"
     }
   },
   "knownDifferences": [
-    "Photos are placeholders where a Site, city or City Guide has no licensed photo yet.",
-    "Sections without content are hidden on purpose: City Guide Activities, Food & drink, Overview, Practical tips cards, Barcelona guides, Shopping, Inspiration; Site short answer, Along the Way, Related reading; audio player.",
-    "Ask and Write forms are not connected: the submit button is disabled with a note.",
-    "Explore map is a schematic picture with the Figma pin positions until MapLibre.",
-    "Cities: cities without a guide show 'Guide in progress' and no params line (user decision 2026-10-30).",
-    "Privacy text: only statements true today (no analytics, no location).",
-    "Text strings come from content files, so they may differ from the Figma sample copy.",
-    "Guides: only types that have guides show (today Decide and Plan for), so the Eat & shop, Get there and Story layouts of D21 are not on the site yet. The type view's note tile has no 'QuickGuide team' line (no authorship claims).",
-    "Guides /guides (all cities): the Plan for row has no Quick tip tile, because a tip belongs to one City Guide; on /<city>/guides the city's tip shows. Card / Place on guides pages uses the Figma 3:2 photo; other pages keep 4:3 until checked.",
-    "Inspirations: sections show only items not already in the featured collage, and a section with no such items is hidden (its chip still opens the full list). Tips have no 'QuickGuide team' line; the tip names its place instead.",
-    "Audio tiles: the 'Audio · N min' chip sits above the title, not top-left, because the photo credit (licence requirement) takes the top-right corner. Photo credit pills on photo tiles are not in Figma.",
-    "Mobile filter chips and city select are 44 px tall (Figma 35) for touch targets, the same on /guides and /inspirations. Mobile gutter stays the site-wide 20 px (Figma 16)."
+    "Hero maps are exported images of the Figma Map / Kraków stylized instances (public/maps/*.webp), not live vectors.",
+    "District pages other than Kazimierz use the city map until each district gets its own map.",
+    "Design copy in Figma that is not sourced (dates, prices, Barcelona placeholders) is replaced by content data; sections without data are not rendered."
   ]
 }

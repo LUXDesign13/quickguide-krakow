@@ -39,7 +39,7 @@ for (const p of d.places) {
     name: p.name ?? site?.data.name ?? place?.data.name ?? '',
     area: p.area ?? site?.data.area ?? place?.data.area,
     line: p.line,
-    href: site && (site.data.status === 'reviewed' || site.data.status === 'published') ? `/${cityId}/${site.data.slug}` : undefined,
+    href: site && (site.data.status === 'reviewed' || site.data.status === 'published') ? `/${site.data.slug}` : undefined,
     photo: site ? firstPhoto(site) : place ? firstPhoto(place) : null,
     kind: place?.data.kind,
     site: p.site,
@@ -77,8 +77,7 @@ const jsonLd = [
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Inspirations', item: 'https://quickguide.app/inspirations' },
-      { '@type': 'ListItem', position: 2, name: city.data.name, item: `https://quickguide.app/inspirations?city=${cityId}` },
-      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+      { '@type': 'ListItem', position: 2, name: d.title, item: url },
     ],
   },
   ...(places.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d.title, itemListElement: places.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, ...(p.href ? { url: `https://quickguide.app${p.href}` } : {}) })) }] : []),
@@ -88,7 +87,7 @@ const jsonLd = [
 <Base title={d.title} description={d.description!} jsonLd={jsonLd} back={{ href: '/inspirations', label: 'Inspirations', title: 'Inspiration' }}>
   <div class="ip">
     <nav class="container crumbs" aria-label="Breadcrumb">
-      <a href="/inspirations">Inspirations</a><span aria-hidden="true">/</span><a href={`/inspirations?city=${cityId}`}>{city.data.name}</a><span aria-hidden="true">/</span><span aria-current="page">{d.title}</span>
+      <a href="/inspirations">Inspirations</a><span aria-hidden="true">/</span><span aria-current="page">{d.title}</span>
     </nav>
 
     <div class="container hero-wrap">
@@ -124,7 +123,7 @@ const jsonLd = [
                 <p class="overline band-over">See them on the map</p>
                 <p class="band-title">{onWalk === places.length ? `All ${places.length} are sites in Explore · ${exploreTitle}.` : `${onWalk} of the ${places.length} are sites in Explore · ${exploreTitle}.`}</p>
               </div>
-              <a class="btn btn-inverse band-btn" href={`/${cityId}/explore/${v.data.variant}`}><Icon name="map" size={18} />Open Explore</a>
+              <a class="btn btn-inverse band-btn" href={`/explore/${v.data.variant}`}><Icon name="map" size={18} />Open Explore</a>
             </div>
           )
         }
@@ -191,7 +190,7 @@ const jsonLd = [
   .listen :global(.audio) { min-height: 272px; }
   .band { display: flex; align-items: center; gap: var(--qg-spacing-24); padding: var(--qg-spacing-24) var(--qg-spacing-28); border-radius: var(--qg-radius-2xl); background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); }
   .band-text { flex: 1; min-width: 0; display: grid; gap: var(--qg-spacing-6); }
-  .band-over { color: var(--qg-color-accent-sun); }
+  .band-over { color: var(--qg-color-text-accent-on-inverse); }
   .band-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
   .band-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: var(--qg-spacing-8); }
   .sources { display: grid; gap: var(--qg-spacing-8); }

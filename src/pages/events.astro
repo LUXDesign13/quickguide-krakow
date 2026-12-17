@@ -1,0 +1,80 @@
+---
+// Events (Figma 04 Desktop 28:1034, 05 Mobile 55:1764): hero with the events map, this month on a warm panel
+// (Row / Event), then what happens every year. Not a calendar: dates that are not confirmed stay as a pattern.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/k/PageHero.astro';
+import SectionHead from '../components/k/SectionHead.astro';
+import RowEvent from '../components/k/RowEvent.astro';
+import CardSquare from '../components/k/CardSquare.astro';
+import { CITY, getHandbook, getSites } from '../lib/data';
+import { photoFor } from '../lib/photos';
+
+const hb = await getHandbook();
+const sites = await getSites(CITY);
+const december = hb.events.filter((e) => e.season === 'december');
+const yearly = hb.events.filter((e) => e.season === 'every-year');
+const facts = hb.events.flatMap((e) => (e.fact ? [e.fact] : []));
+const sources = [...new Set(facts.map((f) => f.source).filter((x): x is string => !!x))];
+const sourceLabel = (u: string) => { const x = new URL(u); const full = x.hostname.replace(/^www\./, '') + decodeURI(x.pathname).replace(/\/$/, ''); return full.length > 64 ? `${full.slice(0, 63)}…` : full; };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Events in Kraków',
+  itemListElement: hb.events.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.name })),
+};
+---
+
+<Base title="Events in Kraków: this month and every year" description="What is on in Kraków: the Christmas market and the szopka contest in December, and the events that come back every year, from Lajkonik to Fat Thursday." jsonLd={jsonLd} back={{ href: '/', label: 'Kraków', title: 'Events' }}>
+  <PageHero
+    crumbs={[{ href: '/', label: 'Kraków' }, { label: 'Events' }]}
+    title="Events in Kraków"
+    lead="Markets, parades and festivals that shape the city's year. Check the official page for this year's dates before you go."
+    updated={hb.updated}
+    glance={[{ value: String(december.length), label: 'this December' }, { value: String(yearly.length), label: 'every year' }]}
+    map="events"
+    mapAlt="Illustrated map of Kraków with date badges and photo cards of events"
+  />
+
+  {
+    december.length > 0 && (
+      <section class="container k-section" aria-labelledby="dec-title">
+        <div class="panel panel-warm">
+          <SectionHead id="dec-title" title="This December" sub="On the Main Market Square and around it." />
+          <div class="rows">
+            {december.map((e) => (
+              <div id={e.slug} class="ev-item">
+                <RowEvent photo={photoFor(e.photo, sites)} overline={e.area} title={e.name} meta={e.when} />
+                <p class="body-s">{e.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="container k-section" aria-labelledby="year-title">
+    <SectionHead id="year-title" title="Every year" sub="Dates move each year. The pattern stays the same." />
+    <div class="grid-3">
+      {yearly.map((e) => <div id={e.slug}><CardSquare ratio="wide" photo={photoFor(e.photo, sites)} overline={e.area} title={e.name} body={e.body} meta={e.when} /></div>)}
+    </div>
+  </section>
+
+  {
+    sources.length > 0 && (
+      <section class="container k-section" aria-labelledby="sources-title"><div class="sources">
+        <h2 id="sources-title" class="title-m">Sources</h2>
+        <ul>{sources.map((u) => <li><a href={u} rel="noopener">{sourceLabel(u)}</a></li>)}</ul></div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .rows { display: grid; gap: var(--qg-spacing-16); }
+  .ev-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--qg-spacing-24); align-items: center; scroll-margin-top: var(--qg-spacing-24); }
+  .sources { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--qg-spacing-8); max-width: 720px; }
+  .sources a { overflow-wrap: anywhere; }
+  .sources ul { padding-left: var(--qg-spacing-20); display: grid; gap: var(--qg-spacing-4); font-size: 14px; }
+  @media (max-width: 900px) { .ev-item { grid-template-columns: minmax(0, 1fr); gap: var(--qg-spacing-8); } }
+</style>
