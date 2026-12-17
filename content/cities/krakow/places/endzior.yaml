@@ -1,0 +1,34 @@
+# STUB: no official site or official social page could be opened. The only sources are In Your Pocket (venue page, no date)
+# and a city-run e-scooter site (page last modified 2026-05-10, no hours). Neither is a major source under the agent rules,
+# so address and hours stay to-recheck. Stall names conflict across sources (Endzior, Zapiekanki u Endziora, Bar Okragiak): confirm which stall.
+# Only one source type, so tier is niche by default; it is also the best-known zapiekanka stall, so the Reviewer may want popular once a second major source is found.
+city: krakow
+slug: endzior
+name: "Mini-Bar Endzior"
+kind: market
+tier: niche
+area: "Kazimierz"
+near: plac-nowy
+status: stub
+origin: scout
+why: "Zapiekanka stall at the Okrąglak market hall on Plac Nowy."
+practical:
+  address:
+    value: "Plac Nowy 4b/14, Kraków"
+    source: "https://www.inyourpocket.com/poland/krakow/venues/mini-bar-endzior"
+    checked: 2026-12-17
+    status: to-recheck
+    note: "In Your Pocket, undated page. Not a source type allowed for verified-online."
+  hours:
+    value: "10:00–02:00, closed Sundays"
+    source: "https://www.inyourpocket.com/poland/krakow/venues/mini-bar-endzior"
+    checked: 2026-12-17
+    status: to-recheck
+    note: "Undated page; zapiekanka stalls at the Okrąglak have varying hours."
+facts:
+  zapiekanka:
+    value: "In Your Pocket says its reputation rests partly on its zapiekanka and large cutlets."
+    source: "https://www.inyourpocket.com/poland/krakow/venues/mini-bar-endzior"
+    checked: 2026-12-17
+    status: to-recheck
+photos: []
