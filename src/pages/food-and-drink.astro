@@ -38,7 +38,7 @@ const jsonLd = {
   <section class="container k-section" aria-labelledby="try-title">
     <SectionHead id="try-title" title="What to try" sub="Four things people eat in Kraków." />
     <div class="grid-4 k-scroll" role="region" aria-label="What to try" tabindex="0">
-      {hb.dishes.map((d) => <CardSquare photo={photoFor(d.photo, sites)} overline={d.overline} title={d.name} body={d.body} meta={d.where} />)}
+      {hb.dishes.map((d) => <CardSquare placeholder="food" photo={photoFor(d.photo, sites)} overline={d.overline} title={d.name} body={d.body} meta={d.where} />)}
     </div>
   </section>
 

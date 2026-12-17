@@ -3,6 +3,7 @@
 // L = feature (top site, story, food feature); M = secondary tiles.
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
+import type { Placeholder } from '../lib/photos';
 
 interface Props {
   size?: 'L' | 'M';
@@ -18,13 +19,15 @@ interface Props {
   /** Heading level for the title; tiles inside a section use h3. */
   as?: 'h1' | 'h2' | 'h3' | 'p';
   class?: string;
+  /** Branded placeholder kind when there is no photo. */
+  placeholder?: Placeholder;
 }
-const { size = 'M', href, photo, tag, tagIcon, overline, title, body, meta, linkLabel, as: Heading = 'h3', class: className } = Astro.props;
+const { size = 'M', href, photo, tag, tagIcon, overline, title, body, meta, linkLabel, as: Heading = 'h3', class: className, placeholder } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 
 <Tag class:list={['tile', `tile-${size}`, className]} href={href}>
-  <Photo photo={photo} tone="dark" class="tile-photo" />
+  <Photo photo={photo} placeholder={placeholder} tone="dark" class="tile-photo" />
   <span class="scrim" aria-hidden="true"></span>
   <span class="tile-content">
     {tag && <span class="tag">{tagIcon && <Icon name={tagIcon} size={14} />}{tag}</span>}

@@ -2,14 +2,15 @@
 // Row / Event (Figma 18:256): photo flush to the left edge at full height, overline, title, date line, chevron.
 import Icon from '../Icon.astro';
 import Photo from '../Photo.astro';
+import type { Placeholder } from '../../lib/photos';
 import type { PhotoRef } from '../../lib/photos';
-interface Props { photo?: PhotoRef | null; overline: string; title: string; meta: string; href?: string; compact?: boolean }
-const { photo, overline, title, meta, href, compact = false } = Astro.props;
+interface Props { photo?: PhotoRef | null; overline: string; title: string; meta: string; href?: string; compact?: boolean; placeholder?: Placeholder }
+const { photo, overline, title, meta, href, compact = false, placeholder = 'event' } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 
 <Tag class:list={['ev', { compact }]} href={href}>
-  <span class="ev-photo"><Photo photo={photo} credit={false} sizes="120px" /></span>
+  <span class="ev-photo"><Photo photo={photo} placeholder={placeholder} credit={false} sizes="120px" /></span>
   <span class="ev-text">
     <span class="overline">{overline}</span>
     <span class="ev-title">{title}</span>

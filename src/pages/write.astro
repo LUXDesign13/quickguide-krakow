@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
+import { PHOTOS } from '../lib/photos';
 
 const tasks = [
   { title: 'Suggest places', text: 'Sites, food and shops worth a stop, with why.' },
@@ -20,7 +21,7 @@ const tasks = [
       <h1 class="display-l">Write for QuickGuide</h1>
       <p class="lead">Know Kraków well? Help us keep the handbook useful: new places, better tips, fresher facts.</p>
     </div>
-    <Photo class="split-photo" />
+    <Photo class="split-photo" photo={PHOTOS.kazimierz} eager sizes="(max-width: 1100px) 100vw, 520px" />
   </section>
 
   <section class="container section" aria-labelledby="do-title">

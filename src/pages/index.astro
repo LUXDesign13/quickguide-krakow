@@ -16,7 +16,7 @@ import CardSquare from '../components/k/CardSquare.astro';
 import CardInfo from '../components/k/CardInfo.astro';
 import RowEvent from '../components/k/RowEvent.astro';
 import { CITY, GUIDE_TYPE, VISIT_LABEL, firstPhoto, formatDate, getCity, getCityGuides, getExploreVariants, getHandbook, getInspirationCards, getSites, url } from '../lib/data';
-import { districtPhoto, photoFor } from '../lib/photos';
+import { districtPhoto, guidePhoto, photoFor } from '../lib/photos';
 
 const guide = (await getCollection('cityGuides')).find((g) => g.data.city.id === CITY)!;
 const g = guide.data;
@@ -46,10 +46,6 @@ const pins = stops
 const districts = hb.districts;
 const december = hb.events.filter((e) => e.season === 'december');
 const guides = await getCityGuides(CITY);
-const guidePhoto = (slugs: string[]) => {
-  const s = slugs.map((x) => bySlug.get(x)).find((x) => x && firstPhoto(x));
-  return s ? firstPhoto(s) : null;
-};
 const inspirations = await getInspirationCards(CITY);
 
 const cgFacts = Object.values(g.facts);
@@ -175,7 +171,7 @@ const jsonLd = [
         districts.map((d) => (
           <CardSquare
             href={d.status === 'live' ? url.district(d.slug) : undefined}
-            photo={districtPhoto(d.slug, sites)}
+            photo={districtPhoto(d.slug, sites)} placeholder="district"
             overline={d.status === 'live' ? `${d.sites.length} Sites` : 'Guide in progress'}
             title={d.name}
             body={d.card}
@@ -191,7 +187,7 @@ const jsonLd = [
       <div class="food">
         <TilePhoto size="L" class="food-feature" href={url.food} photo={photoFor('food-pierogi', sites)} tag="What to try" tagIcon="utensils" title="Pierogi, obwarzanek and oscypek" body="Four things to eat in Kraków, and where to find them." />
         <div class="food-list">
-          {hb.dishes.map((d) => <RowPlace href={url.food} photo={photoFor(d.photo, sites)} overline={d.overline} title={d.name} meta={d.where} />)}
+          {hb.dishes.map((d) => <RowPlace href={url.food} placeholder="food" photo={photoFor(d.photo, sites)} overline={d.overline} title={d.name} meta={d.where} />)}
         </div>
       </div>
     </div>
@@ -244,7 +240,7 @@ const jsonLd = [
           {guides.map((x) => (
             <RowPlace
               href={url.guide(x.data.slug)}
-              photo={x.data.photos[0] ?? guidePhoto(x.data.sites)}
+              photo={guidePhoto(x, sites, hb.dayTrips)}
               overline={`${GUIDE_TYPE[x.data.type]}${x.data.readMinutes ? ` · ${x.data.readMinutes} min` : ''}`}
               title={x.data.title}
               meta={x.data.teaser}

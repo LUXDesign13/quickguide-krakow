@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Photo / Placeholder">
+<rect width="400" height="300" fill="#F8E7DF"/>
+<circle id="Icon disc" opacity="0.9" cx="200" cy="150" r="64" fill="white"/>
+<g id="Icon / calendar">
+<path id="Vector" d="M178.667 134H221.333V174H178.667V134Z" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#9E3524"/>
+<path id="Vector_2" d="M178.667 144.667H221.333" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#9E3524"/>
+<path id="Vector_3" d="M189.333 126V136.667" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#9E3524"/>
+<path id="Vector_4" d="M210.667 126V136.667" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round" stroke="#9E3524"/>
+</g>
+</g>
+</svg>

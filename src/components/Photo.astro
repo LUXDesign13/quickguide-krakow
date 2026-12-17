@@ -1,6 +1,7 @@
 ---
 // A photo slot from the Figma layouts. With a licensed photo (Site/place `photos`) it renders the image
-// with its credit in the corner; without one it renders a neutral placeholder of the same size.
+// with its credit in the corner; without one it renders the branded Photo / Placeholder (Figma 41:2558): category
+// tint and a white icon disc. The 4:3 art fills the height, centered; the same tint fills any extra width.
 // Never an AI image of a real place (CLAUDE.md), so the Figma placeholder photos are not shipped.
 // The credit here is plain text (photos often sit inside links); the linked credit with the licence is on
 // the page's Sources block and on /credits.
@@ -16,13 +17,20 @@ interface Props {
   creditAt?: 'top' | 'bottom';
   /** How wide the photo is drawn, for srcset (e.g. "56px", "(max-width: 720px) 50vw, 25vw"). */
   sizes?: string;
-  /** Place kind (cafe, tapas, market…): without a photo, a drawn cover for that kind instead of the gray box. */
+  /** Place kind (cafe, tapas, market…): without a photo, the food or site placeholder. */
   kind?: string;
+  /** Which branded placeholder to show without a photo (Figma Photo / Placeholder 41:2558). */
+  placeholder?: Placeholder;
 }
-import Cover from './Cover.astro';
+import type { Placeholder } from '../lib/photos';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-const { photo, tone = 'light', class: className, eager = false, credit = true, sizes = '100vw', creditAt = 'top', kind } = Astro.props;
+const { photo, tone = 'light', class: className, eager = false, credit = true, sizes = '100vw', creditAt = 'top', kind, placeholder } = Astro.props;
+// Place kinds that are about eating or drinking get the food placeholder; shops, parks and viewpoints the site one.
+const FOOD_KINDS = new Set(['tapas', 'restaurant', 'cava', 'wine', 'cocktails', 'rooftop', 'cafe', 'bakery', 'market', 'club']);
+const ph: Placeholder = placeholder ?? (kind && FOOD_KINDS.has(kind) ? 'food' : 'site');
+// Category tints from the Figma component (rect fill of each variant).
+const PH_BG: Record<Placeholder, string> = { site: '#E9DFD1', food: '#F4DDD3', district: '#EFE7DC', trip: '#DFEDE9', event: '#F8E7DF' };
 
 // Smaller copies made by `npm run photos:variants` (name-480w.jpg, name-960w.jpg next to the original).
 let srcset: string | undefined;
@@ -41,10 +49,8 @@ if (photo && photo.file.startsWith('/') && /\.jpe?g$/i.test(photo.file)) {
       <img class="photo" src={photo.file} srcset={srcset} sizes={srcset ? sizes : undefined} alt={photo.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
       {credit && <small class:list={['photo-credit', { bottom: creditAt === 'bottom' }]}>{photo.credit}</small>}
     </span>
-  ) : kind ? (
-    <Cover kind={kind} class={className} />
   ) : (
-    <span class:list={['photo', 'placeholder', tone, className]} aria-hidden="true" />
+    <span class:list={['photo', 'placeholder', className]} style={`background: ${PH_BG[ph]} url(/placeholders/${ph}.svg) center / auto 100% no-repeat`} aria-hidden="true" />
   )
 }
 
@@ -57,14 +63,4 @@ if (photo && photo.file.startsWith('/') && /\.jpe?g$/i.test(photo.file)) {
     font-size: 10px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .photo-credit.bottom { top: auto; bottom: 8px; }
-  .placeholder.light {
-    background:
-      radial-gradient(120% 90% at 20% 15%, var(--qg-color-bg-surface) 0%, transparent 60%),
-      linear-gradient(140deg, var(--qg-color-bg-surface-2), var(--qg-color-bg-surface-4));
-  }
-  .placeholder.dark {
-    background:
-      radial-gradient(100% 80% at 80% 10%, #4a3a30 0%, transparent 60%),
-      linear-gradient(160deg, #3a2e27 0%, var(--qg-color-bg-inverse) 70%);
-  }
 </style>
