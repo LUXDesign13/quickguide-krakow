@@ -3,18 +3,18 @@ city: krakow
 slug: krakow-new-years-eve
 type: plan-for
 status: draft
-title: "Kraków New Year's Eve 2026/27: square, fireworks, transport"
-description: "Kraków on New Year's Eve 2026: the square, fireworks after the court ruling, what is open and getting home."
+title: "Kraków New Year's Eve 2026: fireworks, square, trams"
+description: "New Year's Eve 2026 in Kraków: the square, fireworks, what is open, and trams on Dec 31 and Jan 1."
 question: "I'm in Kraków on Dec 31: is there a free party on the Main Market Square, are fireworks allowed, what's open, and how do I get home?"
-shortAnswer: "By Dec 17 the city had published no program for the Main Market Square on Dec 31, 2026. Fireworks are murky: press reports say a court struck down the city ban. Schindler's Factory and the Rynek Underground close at 15:00 on Dec 31 and stay closed on Jan 1."
+shortAnswer: "By Dec 17 the city had published no program for the Main Market Square on Dec 31, 2026. Fireworks are unclear: press reports say a court struck down the city ban. Schindler's Factory and the Rynek Underground close at 15:00 on Dec 31 and stay closed on Jan 1."
 updated: 2026-12-17
-sites: [main-market-square, st-marys-basilica]
+sites: [main-market-square, st-marys-basilica, cloth-hall, schindlers-factory]
 readMinutes: 4
 teaser: "What is confirmed for Dec 31: the square, fireworks, openings, the way home"
 photos: []
 facts:
   officialProgram:
-    value: "Not confirmed. A search of krakow.pl on Dec 17, 2026 found no 2026/27 New Year's Eve program (stage, artists, times) for the Main Market Square."
+    value: "Not confirmed. As of Dec 17, 2026, krakow.pl lists no 2026/27 New Year's Eve program (stage, artists, times) for the Main Market Square."
     source: "https://krakow.pl/aktualnosci/215081,31,komunikat,_sylwester_w_krakowie____cztery_miejsca_i_cztery_sceny.html"
     checked: 2026-12-17
     status: to-recheck
@@ -45,13 +45,18 @@ facts:
     note: "Press only: Notes from Poland (Aug 28, 2026, citing PAP) and RMF24 (Jul 3, 2026: ban not in force until new rules, city then still deciding on appeal). No primary page found (no court judgment, no krakow.pl or BIP notice). escooters.krakow.pl (media) gives Jun 30, 2026 as the ruling date; not used. Nothing found on rules for this New Year specifically. Prose attributes the claim to the press and gives no ruling date."
   mpkAnnouncement:
     value: "MPK Kraków has an announcement 'Funkcjonowanie KMK w okresie świąteczno-noworocznym' for Dec 23, 2026 to Jan 6, 2027."
-    source: "https://www.mpk.krakow.pl/"
+    source: "https://mpk.krakow.pl/announcement/107"
     checked: 2026-12-17
     status: verified-online
-    note: "Seen as a headline on the MPK home page. The full text was not opened."
+    note: "Full text opened 2026-12-17."
+  mpkTimetables:
+    value: "Dec 28–31, 2026: weekday timetables. Jan 1, 2027: holiday timetables; trams 5 and 13 start at about 13:30/14:00; lines 104, 137, 168, 191 and 578 are suspended. The announcement lists no night lines or extra New Year's Eve service."
+    source: "https://mpk.krakow.pl/announcement/107"
+    checked: 2026-12-17
+    status: verified-online
   nightLines:
     value: "Not confirmed. Night lines and timetable for the night of Dec 31 to Jan 1 are not published on the pages opened."
-    source: "https://www.mpk.krakow.pl/"
+    source: "https://mpk.krakow.pl/announcement/107"
     checked: 2026-12-17
     status: to-recheck
     note: "Media (loudavymkrokem.cz) say night trams 62, 64, 69 and bus 604 ran last year; not confirmed for 2026/27, not used."
@@ -80,7 +85,8 @@ facts:
     status: verified-online
     note: "Encyclopedia source. The page does not mention the form 'Sylwester' itself."
   hejnalLegend:
-    value: "A legend says a watchman playing the hejnał was hit by a Tatar arrow and the melody breaks off at that point. The city page links it to the Tatar raid of 1241 and says it is unknown whether it is only a legend."
+    value: "A legend says a watchman playing the hejnał was hit by a Tatar arrow and the melody breaks off at that point. The city page says it is unknown whether it is only a legend."
+    note: "krakow.pl ties it to 1241; mariacki.com gives the 12th century (see sites/main-market-square.md). Conflict: no year in prose."
     source: "https://krakow.pl/miasto-z-kultura/72182,artykul,hejnal.html"
     checked: 2026-12-17
     status: verified-online
@@ -101,13 +107,13 @@ tip:
   about: "St Mary's Basilica"
 faq:
   - q: "Is there a free New Year's Eve concert on the Main Market Square in 2026?"
-    a: "No program is published yet. A search of krakow.pl on Dec 17 found no 2026/27 stage, artists or times for the square. The city ran free events there in 2017/18. Check the city's news page on Dec 31 before you plan around a concert."
+    a: "No program is published yet. As of Dec 17, krakow.pl lists no 2026/27 stage, artists or times for the square. The city ran free events there in 2017/18. Check the city's news page on Dec 31 before you plan around a concert."
   - q: "Are fireworks banned in Kraków on New Year's Eve 2026?"
-    a: "Press reports say the city ban is gone. The 2025 council resolution XLI/846/25 was declared invalid by an administrative court, and the city decided not to appeal. The city's bulletin page still shows the 2025 text, so look for a city notice before you light anything."
+    a: "Press reports say the city ban is gone. Notes from Poland and RMF24 report that a court declared resolution XLI/846/25 invalid. Notes from Poland says the city did not appeal. No city notice for this New Year has been found, so check before you light anything."
   - q: "What is open in Kraków on Jan 1, 2027?"
-    a: "Schindler's Factory and the Rynek Underground are closed on Jan 1, and both close at 15:00 on Dec 31. The Christmas market runs until Jan 1, 2027, but its hours are not published. Wawel's closures for those two days are not confirmed, so check its site."
+    a: "Schindler's Factory and the Rynek Underground are closed on Jan 1, and both close at 15:00 on Dec 31. The Christmas market runs until Jan 1, 2027, but its hours are not published. Check Wawel's site for Dec 31 and Jan 1 before you go up the hill."
   - q: "How do you get home in Kraków after midnight on New Year's Eve?"
-    a: "Check MPK's New Year announcement before you go out. It covers Dec 23, 2026 to Jan 6, 2027. The pages opened on Dec 17 gave no night lines for Dec 31. Plan a backup, such as a taxi or a walk, before midnight."
+    a: "Trams and buses run on weekday timetables on Dec 31. MPK's holiday announcement lists no night lines or extra service for New Year's Eve. On Jan 1, holiday timetables apply, and trams 5 and 13 start only at about 13:30. Plan a taxi or a walk home."
 sources:
   - title: "City of Kraków: Sylwester w Krakowie, four places and four stages (2017/18 edition)"
     url: "https://krakow.pl/aktualnosci/215081,31,komunikat,_sylwester_w_krakowie____cztery_miejsca_i_cztery_sceny.html"
@@ -135,7 +141,7 @@ sources:
 
 ## Is there a city party on the square?
 
-No program for Dec 31, 2026 is published. A search of krakow.pl on Dec 17 found no stage, artists or times for the Main Market Square. None are listed here, so check the city's news page on the day before you head out.
+No program for Dec 31, 2026 is published. As of Dec 17, krakow.pl lists no stage, artists or times for the Main Market Square. Check the city's news page on the day before you head out.
 
 The square is not empty, though. The Christmas market runs until Jan 1, 2027. The city has staged a free night before. In 2017/18 it ran four stages, one on the [Main Market Square](/krakow/main-market-square), and dropped the fireworks show.
 
@@ -149,15 +155,15 @@ The city's bulletin page still shows the 2025 text, with nothing on the ruling o
 
 ## What is open
 
-Schindler's Factory and the Rynek Underground, under the Cloth Hall, share the same days. Both are open 10:00–15:00 on Dec 31. Both are closed on Jan 1, 2027.
+Schindler's Factory and the Rynek Underground, under the [Cloth Hall](/krakow/cloth-hall), have the same hours on these two days. Both are open 10:00–15:00 on Dec 31. Both are closed on Jan 1, 2027.
 
-The Christmas market on the square runs until Jan 1. Its daily hours are not published. Wawel's exhibition closures for Dec 31 and Jan 1 are not confirmed on its pages. Check before you climb the hill.
+The Christmas market on the square runs until Jan 1. Its daily hours are not published. Check Wawel's site for Dec 31 and Jan 1 before you climb the hill.
 
 ## Getting home after midnight
 
-MPK Kraków has one announcement for the holiday season, "Funkcjonowanie KMK w okresie świąteczno-noworocznym". It covers Dec 23, 2026 to Jan 6, 2027. The pages opened on Dec 17 listed no night lines for Dec 31.
+MPK Kraków has one announcement for the holiday season, "Funkcjonowanie KMK w okresie świąteczno-noworocznym". It covers Dec 23, 2026 to Jan 6, 2027. On Dec 31 trams and buses run on weekday timetables, and it lists no night lines or extra service. On Jan 1 holiday timetables apply. Trams 5 and 13 start only at about 13:30, and five bus lines are suspended.
 
-Open that announcement on the day and read the night timetable. Keep a backup, such as a taxi or a walk, in case a line you counted on does not run.
+Plan the way back before midnight. If you stay in the Old Town, you can walk back. For anything farther, book a taxi early.
 
 ## The trumpet at midnight, and a pope's name
 
@@ -165,7 +171,7 @@ The Polish word for the night is Sylwester. Dec 31 is the feast of Pope Sylveste
 
 Near midnight, look up at the taller tower of [St Mary's Basilica](/krakow/st-marys-basilica). The hejnał, a bugle call, sounds from it every hour, day and night.
 
-A legend says a watchman was playing the hejnał from the tower when a Tatar arrow hit him. The melody stops at that moment. The legend is tied to the Tatar raid of 1241. The city says it is unknown whether it is only a legend.
+A legend says a watchman was playing the hejnał from the tower when a Tatar arrow hit him. The melody stops at that moment. The city's page ties it to a Tatar raid on Kraków. The city says it is unknown whether it is only a legend.
 
 The call had a plain job. It first signaled the opening and closing of the city gates. The watch answered: all calm. The trumpeter was also the first to see fire or danger.
 
