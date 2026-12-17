@@ -257,4 +257,4 @@ The route starts at the Regis Shaft building, pl. Kościuszki 9. Lockers there a
 
 ## Do it in Explore
 
-Give Wieliczka its own day. The Tourist Route alone takes 2 to 3 hours, and the one-day Explore takes ≈ 9 h on foot. The bus and the suburban train both leave from the Kraków Główny area. Start there, and keep the Old Town for another day. See the [one-day Explore](/krakow/explore/one-day) for that day.
+Give Wieliczka its own day. The Tourist Route alone takes 2 to 3 hours, and the one-day Explore takes ≈ 9 h on foot. The bus and the suburban train both leave from the Kraków Główny area. Start there, and keep the Old Town for another day. See the [one-day Explore](/explore/one-day) for that day.

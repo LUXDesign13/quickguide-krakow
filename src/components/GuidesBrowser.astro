@@ -25,7 +25,7 @@ interface Props {
   lead: string;
 }
 const { guides, city, cities, tip, title, lead } = Astro.props;
-const base = city ? `/${city.id}/guides` : '/guides';
+const base = '/guides';
 const where = city ? city.name : '';
 
 // Section sublines and type-page leads (Figma D21/D22 copy).
@@ -66,16 +66,6 @@ const steps = (n: number) => (n <= 1 ? ['step-1'] : n === 2 ? ['step-1', 'step-4
     <h1 class="display" data-h1 tabindex="-1">{title}</h1>
     <p class="lead" data-lead>{lead}</p>
     <div class="filters">
-      <label class="select">
-        <Icon name="map-pin" size={18} />
-        <span class="visually-hidden">City</span>
-        <select data-city-select>
-          <option value="/guides" selected={!city}>All cities</option>
-          {cities.map((c) => <option value={`/${c.id}/guides`} selected={city?.id === c.id}>{c.name}</option>)}
-        </select>
-        <Icon name="chevron-down" size={16} />
-      </label>
-      <span class="divider" aria-hidden="true"></span>
       <ul class="chips-row" aria-label="Guide types">
         <li><a class="chip selected" href={base} data-type="" aria-current="true">All types</a></li>
         {sections.map((s) => <li><a class="chip" href={`${base}?type=${s.type}`} data-type={s.type}>{GUIDE_TYPE[s.type]}</a></li>)}
@@ -146,7 +136,7 @@ const steps = (n: number) => (n <= 1 ? ['step-1'] : n === 2 ? ['step-1', 'step-4
               <h2 id="by-city-title" class="heading-l">Guides by city</h2>
               <p class="sub">Each city has its own guides page.</p>
             </div>
-            <a class="more-link strong" href="/cities"><span class="desktop-text">All cities</span><span class="mobile-text">All</span><Icon name="arrow-right" size={18} class="desktop-icon" /></a>
+            <a class="more-link strong" href="/"><span class="desktop-text">All cities</span><span class="mobile-text">All</span><Icon name="arrow-right" size={18} class="desktop-icon" /></a>
           </div>
           <ul class="city-grid">
             {cities.map((c) => (
@@ -239,7 +229,6 @@ const steps = (n: number) => (n <= 1 ? ['step-1'] : n === 2 ? ['step-1', 'step-4
     const h1 = root.querySelector<HTMLElement>('[data-h1]')!;
     const leadEl = root.querySelector<HTMLElement>('[data-lead]')!;
     const count = root.querySelector<HTMLElement>('[data-count]')!;
-    const select = root.querySelector<HTMLSelectElement>('[data-city-select]')!;
     const crumbType = document.querySelector<HTMLElement>('[data-crumb-type]');
     const crumbGuides = document.querySelector<HTMLAnchorElement>('[data-crumb-guides]');
     const LEADS: Record<string, string> = JSON.parse(root.dataset.leads || '{}');
@@ -273,7 +262,6 @@ const steps = (n: number) => (n <= 1 ? ['step-1'] : n === 2 ? ['step-1', 'step-4
       }
       if (crumbType) { crumbType.hidden = !type; crumbType.querySelector('[aria-current]')!.textContent = label; }
       if (crumbGuides) { if (type) crumbGuides.removeAttribute('aria-current'); else crumbGuides.setAttribute('aria-current', 'page'); }
-      for (const o of select.options) o.value = o.value.split('?')[0] + (type ? `?type=${type}` : '');
       if (push) {
         const url = type ? `${base}?type=${type}` : base;
         if (location.pathname + location.search !== url) history.pushState({ type }, '', url);
@@ -289,14 +277,6 @@ const steps = (n: number) => (n <= 1 ? ['step-1'] : n === 2 ? ['step-1', 'step-4
       // The link may sit in a view that is now hidden: keep keyboard focus on the page heading.
       if (!a.closest('.chips-row')) h1.focus({ preventScroll: true });
     });
-    // Navigate on a pointer pick or Enter; arrow keys only move through the options (WCAG 3.2.2).
-    let keyed = false;
-    const go = () => { if (select.selectedOptions[0] && !select.selectedOptions[0].defaultSelected) location.href = select.value; };
-    select.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { e.preventDefault(); go(); }
-      else if (e.key.startsWith('Arrow') || e.key === 'Home' || e.key === 'End' || e.key.length === 1) keyed = true;
-    });
-    select.addEventListener('change', () => { if (!keyed) go(); keyed = false; });
     addEventListener('popstate', () => show(new URLSearchParams(location.search).get('type') || '', false));
     show(new URLSearchParams(location.search).get('type') || '', false);
   });

@@ -12,7 +12,12 @@ import { join, relative } from 'node:path';
 
 const DIST = 'dist';
 const SITE = 'https://quickguide.app';
-const RESERVED = new Set(['explore', 'guides', 'sites', 'activities', 'shopping', 'inspirations']);
+// Site slugs from content/cities/*/sites/*.md (Sites live at /<slug>).
+const SITE_SLUGS = new Set(
+  existsSync('content/cities')
+    ? readdirSync('content/cities').flatMap((c) => (existsSync(`content/cities/${c}/sites`) ? readdirSync(`content/cities/${c}/sites`).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, '')) : []))
+    : [],
+);
 // AI crawlers that must never be blocked (search, answers and training bots that feed answers).
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Googlebot', 'Bingbot', 'Applebot', 'Applebot-Extended', 'CCBot'];
 const MAX_TITLE = 70; // template adds " | QuickGuide" to a ≤ 60-char title
@@ -37,22 +42,25 @@ const pathOf = (file) => {
   return p === '/' ? '/' : p.replace(/\/$/, '');
 };
 
-/** Which template built the page, from its URL. */
-function pageType(path, cities) {
+/** Which template built the page, from its URL. Single-city IA (Kraków at /): /<site>, /explore/<v>,
+ * /guides/<slug>, /districts/<slug>; section pages (/sites, /events …) count as 'section'. */
+const SECTIONS = new Set(['sites', 'explore', 'districts', 'food-and-drink', 'day-trips', 'events', 'plan', 'guides', 'inspirations']);
+function pageType(path) {
   const parts = path.split('/').filter(Boolean);
   if (parts.length === 0) return 'home';
-  if (!cities.has(parts[0])) return 'info';
-  if (parts.length === 1) return 'city';
-  if (parts[1] === 'explore' && parts.length === 3) return 'explore';
-  if (parts[1] === 'guides') return parts.length === 2 ? 'guides-hub' : 'guide';
-  if (parts.length === 2 && !RESERVED.has(parts[1])) return 'site';
+  if (parts[0] === 'explore' && parts.length === 2) return 'explore';
+  if (parts[0] === 'guides') return parts.length === 1 ? 'guides-hub' : 'guide';
+  if (parts[0] === 'districts' && parts.length === 2) return 'district';
+  if (parts.length === 1 && SECTIONS.has(parts[0])) return 'section';
+  if (parts.length === 1 && SITE_SLUGS.has(parts[0])) return 'site';
+  if (parts.length === 1) return 'info';
   return 'other';
 }
 
 // Structured data each page type must carry (seo-geo skill).
 const REQUIRED_SCHEMA = {
   home: ['WebSite'],
-  city: ['BreadcrumbList'],
+  district: ['BreadcrumbList'],
   explore: ['TouristTrip'],
   site: ['TouristAttraction'],
 };
@@ -111,7 +119,7 @@ for (const file of files) {
   const html = readFileSync(file, 'utf8');
   const head = html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? '';
   const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? html;
-  const type = pageType(path, cities);
+  const type = pageType(path);
   const noindex = /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(head);
   const where = path;
 
@@ -192,7 +200,7 @@ for (const file of files) {
     // First real paragraph: skip captions and muted labels (e.g. the official name under the H1).
     const paras = [...afterH1.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/gi)].filter((m) => !/class=["'][^"']*\b(muted|caption|overline)\b/.test(m[1]));
     const firstP = textOf(paras[0]?.[2] ?? '');
-    if (['site', 'city', 'explore', 'guide'].includes(type) && firstP.split(' ').length < 8)
+    if (['site', 'explore', 'guide'].includes(type) && firstP.split(' ').length < 8)
       add('WARN', where, `answer-first: the first paragraph after the H1 is very short ("${firstP.slice(0, 60)}")`);
   }
 }

@@ -1,19 +1,20 @@
 ---
-// Site page: /barcelona/la-pedrera — Figma V2 · D4 (320:2244), mobile V2 · 04 (326:914).
+// Site page: /<site> — long Site, Figma QuickGuide-Krakow 04 Desktop 26:747 (St Mary's), 05 Mobile 54:4302.
+// Along the Way on a warm panel, In Explore on a sky band, related reading, nearby Sites on a sky panel.
 // Blocks without data (short answer, audio player, Along the Way, Related reading) are not rendered.
 import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import CountryCrumb from '../../components/CountryCrumb.astro';
-import Icon from '../../components/Icon.astro';
-import TilePhoto from '../../components/TilePhoto.astro';
-import CardPlace from '../../components/CardPlace.astro';
-import RowPlace from '../../components/RowPlace.astro';
-import AudioPlayer from '../../components/AudioPlayer.astro';
-import { LICENSE_INFO, PLACE_KIND, VISIT_LABEL, factLabel, getPlacesNear, firstPhoto, formatDate, getCity, getExploreVariants, getSites } from '../../lib/data';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import TilePhoto from '../components/TilePhoto.astro';
+import CardSquare from '../components/k/CardSquare.astro';
+import SectionHead from '../components/k/SectionHead.astro';
+import RowPlace from '../components/RowPlace.astro';
+import AudioPlayer from '../components/AudioPlayer.astro';
+import { GUIDE_TYPE, LICENSE_INFO, PLACE_KIND, VISIT_LABEL, factLabel, getCityGuides, getHandbook, getInspirationCards, getPlacesNear, firstPhoto, formatDate, getCity, getExploreVariants, getSites, url } from '../lib/data';
 
 export async function getStaticPaths() {
   const sites = await getCollection('sites');
-  return sites.map((s) => ({ params: { city: s.data.city.id, site: s.data.slug }, props: { site: s } }));
+  return sites.map((s) => ({ params: { site: s.data.slug }, props: { site: s } }));
 }
 
 const { site } = Astro.props;
@@ -84,6 +85,14 @@ const nearby = route
 
 const along = await getPlacesNear(cityId, d.slug);
 
+// District of this Site (handbook.yaml) for the breadcrumb.
+const district = (await getHandbook()).districts.find((x) => x.status === 'live' && x.sites.includes(d.slug));
+// Related reading: guides and Inspirations that name this Site.
+const related = [
+  ...(await getCityGuides(cityId)).filter((g) => g.data.sites.includes(d.slug)).map((g) => ({ href: url.guide(g.data.slug), title: g.data.title, overline: `Guide · ${GUIDE_TYPE[g.data.type]}`, meta: g.data.teaser, photo: g.data.photos[0] ?? null })),
+  ...(await getInspirationCards(cityId)).filter((i) => i.href && (i.audio?.siteHref === url.site(d.slug) || (i.photo && firstPhoto(site)?.file === i.photo.file))).map((i) => ({ href: i.href!, title: i.title, overline: i.overline, meta: i.body, photo: i.photo })),
+].slice(0, 4);
+
 // "Pantheon (Basilica di Santa Maria ad Martyres)"; no brackets when the official name repeats the name.
 const showOfficial = d.officialName && !d.name.toLowerCase().includes(d.officialName.toLowerCase()) && !d.officialName.toLowerCase().includes(d.name.toLowerCase());
 const heading = showOfficial ? `${d.name} (${d.officialName})` : d.name;
@@ -121,9 +130,8 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Cities', item: 'https://quickguide.app/cities' },
-      { '@type': 'ListItem', position: 2, name: city.data.name, item: `https://quickguide.app/${cityId}` },
-      { '@type': 'ListItem', position: 3, name: d.name, item: `https://quickguide.app/${cityId}/${d.slug}` },
+      { '@type': 'ListItem', position: 1, name: city.data.name, item: 'https://quickguide.app/' },
+      { '@type': 'ListItem', position: 2, name: d.name, item: `https://quickguide.app/${d.slug}` },
     ],
   },
   ...(d.faq.length
@@ -149,10 +157,10 @@ const jsonLd = [
 ];
 ---
 
-<Base title={title} description={description} jsonLd={jsonLd} noindex={d.status === 'stub'} back={{ href: `/${cityId}`, label: city.data.name, title: d.name }}>
+<Base title={title} description={description} jsonLd={jsonLd} noindex={d.status === 'stub'} back={{ href: '/', label: city.data.name, title: d.name }}>
   <div class="sp">
     <nav class="container crumbs" aria-label="Breadcrumb">
-      <a href="/cities">Cities</a><span aria-hidden="true">/</span><CountryCrumb country={city.data.country} /><span aria-hidden="true">/</span><a href={`/${cityId}`}>{city.data.name}</a><span aria-hidden="true">/</span><span aria-current="page">{d.name}</span>
+      <a href="/">{city.data.name}</a><span aria-hidden="true">/</span>{district && <><a href={url.district(district.slug)}>{district.name}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{d.name}</span>
     </nav>
 
     <article class="container layout">
@@ -318,13 +326,9 @@ const jsonLd = [
 
     {
       along.length > 0 && (
-        <section class="container section" id="along" aria-labelledby="along-title">
-          <div class="section-head">
-            <div>
-              <h2 id="along-title" class="heading-l">Along the Way</h2>
-              <p class="sub">Worth a stop on your way out.</p>
-            </div>
-          </div>
+        <section class="container k-section" id="along" aria-labelledby="along-title">
+          <div class="panel panel-warm">
+          <SectionHead id="along-title" title="Along the Way" sub="Worth a stop on your way out." />
           <ul class="along">
             {along.map((p) => (
               <li>
@@ -339,16 +343,17 @@ const jsonLd = [
               </li>
             ))}
           </ul>
+          </div>
         </section>
       )
     }
 
     {
       route && (
-        <section class="container section">
-          <div class="band-inverse in-explore">
+        <section class="container k-section">
+          <div class="panel panel-sky in-explore">
             <div class="ie-text">
-              <p class="overline ie-over">In Explore · {route.title}</p>
+              <p class="overline on-tint">In Explore · {route.title}</p>
               <h2 class="heading-m">
                 Site {route.n} of {route.total}
                 {route.nextSlug && ` · next: ${nameOf(route.nextSlug)}`}
@@ -356,8 +361,8 @@ const jsonLd = [
               {route.leg && <p class="body-m muted">{route.leg}</p>}
             </div>
             <div class="ie-actions">
-              <a class="btn btn-inverse" href={`/${cityId}/explore/${route.variant}#site-${route.n}`}><Icon name="map" size={18} />Open in Explore</a>
-              {route.nextSlug && <a class="ie-next" href={`/${cityId}/${route.nextSlug}`}>Next site<Icon name="arrow-right" size={18} /></a>}
+              <a class="btn btn-primary" href={`/explore/${route.variant}#site-${route.n}`}><Icon name="map" size={18} />Open in Explore</a>
+              {route.nextSlug && <a class="ie-next" href={`/${route.nextSlug}`}>Next Site<Icon name="arrow-right" size={18} /></a>}
             </div>
           </div>
         </section>
@@ -365,23 +370,29 @@ const jsonLd = [
     }
 
     {
-      nearby.length > 0 && (
-        <section class="container section" aria-labelledby="nearby-title">
-          <div class="section-head">
-            <h2 id="nearby-title" class="heading-l">Nearby sites</h2>
-            <a class="more-link strong" href={`/${cityId}#top-sites`}>
-              <span class="desktop-text">All {citySites.filter((s) => s.data.status !== 'stub').length} sites</span>
-              <span class="mobile-text">All {citySites.filter((s) => s.data.status !== 'stub').length}</span>
-              <Icon name="arrow-right" size={18} class="desktop-icon" />
-            </a>
+      related.length > 0 && (
+        <section class="container k-section" aria-labelledby="related-title">
+          <SectionHead id="related-title" title="Related reading" />
+          <div class="grid-2">
+            {related.map((r) => <RowPlace href={r.href} photo={r.photo} overline={r.overline} title={r.title} meta={r.meta} />)}
           </div>
-          <ul class="nearby">
-            {nearby.map((s) => (
-              <li>
-                <CardPlace href={`/${cityId}/${s.data.slug}`} photo={firstPhoto(s)} overline={s.data.area} title={s.data.name} meta={VISIT_LABEL[s.data.visit]} />
-              </li>
-            ))}
-          </ul>
+        </section>
+      )
+    }
+
+    {
+      nearby.length > 0 && (
+        <section class="container k-section" aria-labelledby="nearby-title">
+          <div class="panel panel-sky">
+            <SectionHead id="nearby-title" title="Nearby Sites" link={{ href: url.sites, label: `All ${citySites.filter((s) => s.data.status === 'reviewed' || s.data.status === 'published').length} Sites` }} />
+            <ul class="nearby">
+              {nearby.map((s) => (
+                <li>
+                  <CardSquare href={url.site(s.data.slug)} photo={firstPhoto(s)} overline={s.data.area} title={s.data.name} meta={VISIT_LABEL[s.data.visit]} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       )
     }
@@ -467,10 +478,9 @@ const jsonLd = [
 
   .in-explore { display: flex; align-items: center; justify-content: space-between; gap: var(--qg-spacing-32); padding: var(--qg-spacing-32) var(--qg-spacing-40); }
   .ie-text { display: grid; gap: var(--qg-spacing-8); }
-  .ie-over { color: var(--qg-color-accent-sun); }
   .ie-actions { display: flex; align-items: center; gap: var(--qg-spacing-24); flex-shrink: 0; }
   .ie-actions .btn { display: inline-flex; align-items: center; gap: var(--qg-spacing-8); }
-  .ie-next { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); font-weight: 700; font-size: 16px; color: var(--qg-color-accent-sun); text-decoration: none; }
+  .ie-next { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); font-weight: 700; font-size: 16px; color: var(--qg-text-accent-strong); text-decoration: none; }
   .ie-next:hover { text-decoration: underline; }
 
   .mobile-text { display: none; }

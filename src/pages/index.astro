@@ -1,219 +1,319 @@
 ---
-// Home (Choose) — Figma V2 · D1 (296:2120), mobile V2 · 01 (297:2905).
+// Home = Kraków (Figma 04 Desktop · Home 17:2, 05 Mobile · Home 21:2). Single-city IA: the handbook starts here.
+// Sections: hero with the illustrated map, on-this-page chips, short answer, Top Sites, Explore, Districts,
+// Food & drink, Day trips, December events, Plan your trip, guides, Inspirations, sources.
+// Every number shown comes from city.yaml, a Site, the Explore walk or handbook.yaml facts.
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Photo from '../components/Photo.astro';
-import { HOME_HERO } from '../lib/home-hero';
+import TilePhoto from '../components/TilePhoto.astro';
+import RowPlace from '../components/RowPlace.astro';
+import SchematicMap from '../components/SchematicMap.astro';
 import InspirationBento from '../components/InspirationBento.astro';
-import { firstPhoto, getCities, getCitiesWithGuide, getInspirationCards, getSites } from '../lib/data';
+import PageHero from '../components/k/PageHero.astro';
+import SectionHead from '../components/k/SectionHead.astro';
+import CardSquare from '../components/k/CardSquare.astro';
+import CardInfo from '../components/k/CardInfo.astro';
+import RowEvent from '../components/k/RowEvent.astro';
+import { CITY, GUIDE_TYPE, VISIT_LABEL, firstPhoto, formatDate, getCity, getCityGuides, getExploreVariants, getHandbook, getInspirationCards, getSites, url } from '../lib/data';
+import { districtPhoto, photoFor } from '../lib/photos';
 
-const cities = await getCities();
-const withGuide = new Set(await getCitiesWithGuide());
-// Four city cards: cities with a guide first, then the most visited ones (the user's order).
-const cards = [...cities.filter((c) => withGuide.has(c.id)), ...cities.filter((c) => !withGuide.has(c.id))].slice(0, 4);
-const siteCounts = Object.fromEntries(
-  await Promise.all(cards.map(async (c) => [c.id, (await getSites(c.id)).filter((s) => s.data.status !== 'stub').length] as const)),
-);
-const inspirations = await getInspirationCards();
-const askExamples = ['Bologna', 'Naples', 'Athens', 'Valencia', 'Nice', 'Oslo'];
+const guide = (await getCollection('cityGuides')).find((g) => g.data.city.id === CITY)!;
+const g = guide.data;
+const city = (await getCity(CITY))!;
+const sites = (await getSites(CITY)).filter((s) => s.data.status !== 'stub');
+const bySlug = new Map(sites.map((s) => [s.data.slug, s]));
+const hb = await getHandbook();
+const variants = await getExploreVariants(CITY);
+const walk = variants[0];
 
-// Icons: Lucide map, headphones, footprints (same set as the Figma icons).
-const steps = [
-  { title: 'Choose a city', text: 'Pick a city in Europe. Every guide is free and opens without an account.', icon: 'map' as const },
-  { title: 'Discover what’s worth it', text: 'Sites, food, shopping and practical tips for the city, all in one place.', icon: 'headphones' as const },
-  { title: 'Explore at your pace', text: 'See every site on a map, go in any order and listen to a short story at each one.', icon: 'footprints' as const },
+const topSites = g.topSites.map((slug) => bySlug.get(slug)).filter((s) => s !== undefined);
+const [mainSite, ...moreSites] = topSites;
+
+const km = walk?.data.totals.distance.match(/^(≈\s*)?[\d.,]+\s*km/)?.[0];
+const stateRooms = g.atAGlance.find((x) => x.label === 'Wawel State Rooms');
+const glance = [
+  { value: String(walk?.data.totals.sites ?? sites.length), label: 'Sites on the walk' },
+  ...(km ? [{ value: km, label: 'one-day walk' }] : []),
+  ...(stateRooms ? [{ value: stateRooms.value, label: 'Wawel State Rooms' }] : []),
+];
+
+const stops = walk ? walk.data.parts.flatMap((p) => p.stops) : [];
+const pins = stops
+  .map((s, i) => (s.pin ? { n: i + 1, x: s.pin.x, y: s.pin.y, label: bySlug.get(s.site)?.data.name } : null))
+  .filter((p) => p !== null);
+
+const districts = hb.districts;
+const december = hb.events.filter((e) => e.season === 'december');
+const guides = await getCityGuides(CITY);
+const guidePhoto = (slugs: string[]) => {
+  const s = slugs.map((x) => bySlug.get(x)).find((x) => x && firstPhoto(x));
+  return s ? firstPhoto(s) : null;
+};
+const inspirations = await getInspirationCards(CITY);
+
+const cgFacts = Object.values(g.facts);
+const sources = [...new Set(cgFacts.map((f) => f.source).filter((x): x is string => !!x))];
+const sourceLabel = (u: string) => { const x = new URL(u); const full = x.hostname.replace(/^www\./, '') + decodeURI(x.pathname).replace(/\/$/, ''); return full.length > 64 ? `${full.slice(0, 63)}…` : full; };
+
+const nav = [
+  { id: 'top-sites', label: 'Top Sites' },
+  { id: 'explore', label: 'Explore' },
+  { id: 'districts', label: 'Districts' },
+  { id: 'food', label: 'Food & drink' },
+  { id: 'day-trips', label: 'Day trips' },
+  { id: 'events', label: 'Events' },
+  { id: 'plan', label: 'Plan your trip' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'QuickGuide Kraków',
+    url: 'https://quickguide.app/',
+    description: 'The modern Kraków handbook: Sites, walks with audio, districts, food, day trips and events.',
+    potentialAction: { '@type': 'SearchAction', target: 'https://quickguide.app/search?q={query}', 'query-input': 'required name=query' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristDestination',
+    name: 'Kraków',
+    description: city.data.pitch,
+    touristType: 'City visitors',
+  },
 ];
 ---
 
-<Base
-  title="QuickGuide: free city guides for Europe"
-  description="Free travel guides to European cities: things to do, top sights, where to eat and self-guided one-day walks with audio and a map. No app, no sign-up."
-  jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'QuickGuide', url: 'https://quickguide.app' }}
->
-  <section class="container hero-wrap">
-    <div class="hero">
-      <Photo photo={HOME_HERO} tone="dark" class="hero-photo" eager />
-      <span class="hero-scrim" aria-hidden="true"></span>
-      <div class="hero-content">
-        <h1 class="display-xl">Choose Your<br class="desktop-br" /> Destination</h1>
-        <form class="hero-search" action="/cities" role="search" data-city-search>
-          <Icon name="search" size={22} />
-          <label class="visually-hidden" for="hero-search">City or Country</label>
-          <input id="hero-search" name="q" type="search" placeholder="City or Country" list="city-list" autocomplete="off" />
-          <button class="btn btn-primary" type="submit">Let's Go</button>
-        </form>
-        <p class="hero-lead">Free city guides with must-see sights, local food, practical tips, and self-guided walks.</p>
+<Base title="Kraków handbook: Sites, walks, food and day trips" description={g.description} jsonLd={jsonLd}>
+  <PageHero
+    size="home"
+    title="Kraków"
+    lead={city.data.pitch ?? ''}
+    updated={g.updated}
+    cta={walk ? { href: url.explore(walk.data.variant), label: 'Start the one-day walk', icon: 'map' } : undefined}
+    glance={glance}
+    map="home"
+    mapAlt="Illustrated map of Kraków with the Vistula, the Old Town and Wawel, and photo cards of the main Sites"
+  />
+
+  <nav class="chips-bar" aria-label="On this page">
+    <ul class="container chip-row chips-scroll">
+      {nav.map((n) => <li><a class="chip" href={`#${n.id}`}>{n.label}</a></li>)}
+    </ul>
+  </nav>
+
+  {
+    g.shortAnswer && (
+      <section class="container k-section what" aria-labelledby="what-to-see">
+        <h2 id="what-to-see" class="heading-l">What to see in Kraków?</h2>
+        <div class="short-answer">
+          <p class="overline on-tint">Short answer</p>
+          <p class="answer">{g.shortAnswer}</p>
+          <p class="caption">Kraków · updated {formatDate(g.updated)}</p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    mainSite && (
+      <section class="container k-section" id="top-sites" aria-labelledby="top-sites-title">
+        <SectionHead id="top-sites-title" title="Top Sites" sub="The places most people come for." link={{ href: url.sites, label: `All ${sites.length} Sites` }} />
+        <div class="bento">
+          <TilePhoto
+            size="L"
+            class="bento-main"
+            href={url.site(mainSite.data.slug)}
+            photo={firstPhoto(mainSite)}
+            tag={mainSite.data.area}
+            tagIcon="map-pin"
+            title={mainSite.data.name}
+            body={mainSite.data.hook}
+            meta={[VISIT_LABEL[mainSite.data.visit], mainSite.data.timeToAllow].filter(Boolean).join(' · ')}
+          />
+          {moreSites.slice(0, 4).map((s) => (
+            <TilePhoto size="M" href={url.site(s.data.slug)} photo={firstPhoto(s)} overline={s.data.area} title={s.data.name} meta={VISIT_LABEL[s.data.visit]} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    walk && (
+      <section class="container k-section" id="explore" aria-labelledby="explore-title">
+        <div class="panel panel-sky explore">
+          <div class="explore-text">
+            <p class="overline on-tint">Explore Kraków</p>
+            <h2 id="explore-title" class="heading-l">One walk, every Site on one map</h2>
+            <p class="body-m">{walk.data.summary}</p>
+            <ul class="variants">
+              {variants.map((v) => (
+                <li class="variant">
+                  <span class="v-icon" aria-hidden="true"><Icon name="footprints" size={20} /></span>
+                  <span class="v-text">
+                    <a class="v-title" href={url.explore(v.data.variant)}>{v.data.title}</a>
+                    <span class="caption">{v.data.totals.sites} Sites · {v.data.totals.distance} · {v.data.totals.audio}</span>
+                  </span>
+                  <Icon name="chevron-right" size={20} />
+                </li>
+              ))}
+            </ul>
+            <p><a class="btn btn-primary" href={url.explore(walk.data.variant)}><Icon name="map" size={18} />Start the walk</a></p>
+          </div>
+          <SchematicMap class="explore-map" href={url.explore(walk.data.variant)} linkLabel={`Open the map of ${walk.data.title}`} pins={pins} labels={walk.data.schematic?.labels} extras={walk.data.schematic?.extras} />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="container k-section" id="districts" aria-labelledby="districts-title">
+    <SectionHead id="districts-title" title="Districts" sub="Where things are, and what each part of the city is like." link={{ href: url.districts, label: 'All districts' }} />
+    <div class="grid-5 k-scroll">
+      {
+        districts.map((d) => (
+          <CardSquare
+            href={d.status === 'live' ? url.district(d.slug) : undefined}
+            photo={districtPhoto(d.slug, sites)}
+            overline={d.status === 'live' ? `${d.sites.length} Sites` : 'Guide in progress'}
+            title={d.name}
+            body={d.card}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container k-section" id="food" aria-labelledby="food-title">
+    <div class="panel panel-warm">
+      <SectionHead id="food-title" title="Food & drink" sub="What to try, and where locals eat." link={{ href: url.food, label: 'Food & drink' }} />
+      <div class="food">
+        <TilePhoto size="L" class="food-feature" href={url.food} photo={photoFor('food-pierogi', sites)} tag="What to try" tagIcon="utensils" title="Pierogi, obwarzanek and oscypek" body="Four things to eat in Kraków, and where to find them." />
+        <div class="food-list">
+          {hb.dishes.map((d) => <RowPlace href={url.food} photo={photoFor(d.photo, sites)} overline={d.overline} title={d.name} meta={d.where} />)}
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="container section" aria-labelledby="city-guides">
-    <div class="section-head">
-      <div>
-        <h2 id="city-guides" class="heading-xl head-title">City guides</h2>
-        <p class="sub">Europe’s most visited cities. Every guide is free and ready to use.</p>
-      </div>
-      <a class="more-link strong" href="/cities"><span class="desktop-text">All cities</span><span class="mobile-text">All</span><Icon name="arrow-right" size={18} class="desktop-icon" /></a>
-    </div>
-    <ul class="city-cards">
+  <section class="container k-section" id="day-trips" aria-labelledby="trips-title">
+    <SectionHead id="trips-title" title="Day trips" sub="A salt mine, a memorial, mountains and castles." link={{ href: url.dayTrips, label: 'Compare day trips' }} />
+    <div class="grid-4 k-scroll">
       {
-        cards.map((c) => {
-          const live = withGuide.has(c.id);
-          return (
-            <li>
-              <a class="city-card" href={live ? `/${c.id}` : '/cities'}>
-                <span class="city-photo">
-                  <Photo photo={firstPhoto(c)} creditAt="bottom" sizes="(max-width: 1100px) 50vw, 25vw" />
-                </span>
-                <span class="city-name">{c.data.name}</span>
-                {c.data.pitch && <span class="city-pitch">{c.data.pitch}</span>}
-                <span class="city-meta">{live ? `${siteCounts[c.id]} sites · food · shopping · tips` : `${c.data.country} · guide in progress`}</span>
-              </a>
-            </li>
-          );
-        })
+        hb.dayTrips.map((t) => (
+          <CardSquare
+            href={t.guide ? url.guide(t.guide) : url.dayTrips}
+            photo={photoFor(t.photo, sites)}
+            overline={t.overline}
+            title={t.name}
+            meta={t.rows[0]?.value ?? 'Guide in progress'}
+          />
+        ))
       }
-    </ul>
+    </div>
   </section>
 
   {
-    inspirations.length > 0 && (
-      <section class="container section" aria-labelledby="inspiration-title">
-        <div class="section-head">
-          <div>
-            <h2 id="inspiration-title" class="heading-xl head-title">Inspiration</h2>
-            <p class="sub">Stories, lists, tips and audio to help you decide what to see first.</p>
+    december.length > 0 && (
+      <section class="container k-section" id="events" aria-labelledby="events-title">
+        <div class="panel panel-warm">
+          <SectionHead id="events-title" title="This December" sub="What is on in the city this month." link={{ href: url.events, label: 'All events' }} />
+          <div class="grid-3 events">
+            {december.map((e) => <RowEvent href={`${url.events}#${e.slug}`} photo={photoFor(e.photo, sites)} overline={e.area} title={e.name} meta={e.when} />)}
           </div>
-          <a class="more-link strong" href="/inspirations"><span class="desktop-text">All inspirations</span><span class="mobile-text">All</span><Icon name="arrow-right" size={18} class="desktop-icon" /></a>
         </div>
+      </section>
+    )
+  }
+
+  <section class="container k-section" id="plan" aria-labelledby="plan-title">
+    <div class="panel panel-sky">
+      <SectionHead id="plan-title" title="Plan your trip" sub="The short version. Each tip has the details on its Site or guide." link={{ href: url.plan, label: 'Plan your trip' }} />
+      <div class="grid-3">
+        {g.tips.slice(0, 6).map((t) => <CardInfo icon={t.icon} title={t.title} body={t.body} />)}
+      </div>
+    </div>
+  </section>
+
+  {
+    guides.length > 0 && (
+      <section class="container k-section" id="guides" aria-labelledby="guides-title">
+        <SectionHead id="guides-title" title="Kraków guides" sub="Short answers to the questions people ask before they go." link={{ href: url.guides, label: 'All guides' }} />
+        <div class="grid-2">
+          {guides.map((x) => (
+            <RowPlace
+              href={url.guide(x.data.slug)}
+              photo={x.data.photos[0] ?? guidePhoto(x.data.sites)}
+              overline={`${GUIDE_TYPE[x.data.type]}${x.data.readMinutes ? ` · ${x.data.readMinutes} min` : ''}`}
+              title={x.data.title}
+              meta={x.data.teaser}
+            />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    inspirations.length > 0 && (
+      <section class="container k-section" id="inspiration" aria-labelledby="inspiration-title">
+        <SectionHead id="inspiration-title" title="Inspirations" sub="Stories and lists to read before you go." link={{ href: url.inspirations, label: 'All Inspirations' }} />
         <InspirationBento items={inspirations} />
       </section>
     )
   }
 
-  <section class="container section ask-wrap" aria-labelledby="ask-title">
-    <div class="band-inverse ask">
-      <div class="ask-text">
-        <p class="overline ask-over">Your city isn’t here?</p>
-        <h2 id="ask-title" class="heading-xl">Ask for a new city</h2>
-        <p class="body-l">Tell us which city you want next. Every request moves that city up the list.</p>
-        <ul class="ask-chips">
-          {askExamples.map((c) => <li><a class="chip" href={`/ask?city=${encodeURIComponent(c)}`}>{c}</a></li>)}
-          <li><a class="chip" href="/ask">+ more</a></li>
-        </ul>
-      </div>
-      <form class="ask-form" action="/ask" method="get">
-        <label class="field">
-          <span class="label-m">City</span>
-          <input name="city" type="text" placeholder="Bologna" autocomplete="off" />
-        </label>
-        <button class="btn btn-primary btn-block" type="submit"><Icon name="bell" size={18} />Ask for this city</button>
-        <p class="caption">No account needed.</p>
-      </form>
-    </div>
-  </section>
-
-  <!-- "How it works" block from Figma V2 · D1 (node 411:11093). The /how-it-works page is a future section: no link here. -->
-  <section class="container section how-wrap">
-    <div class="how">
-      <h2 class="heading-xl">How it works</h2>
-      <ol class="steps">
-        {
-          steps.map((step) => (
-            <li class="step">
-              <span class="step-icon"><Icon name={step.icon} size={24} /></span>
-              <h3 class="heading-m">{step.title}</h3>
-              <p class="muted">{step.text}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
+  {
+    sources.length > 0 && (
+      <section class="container k-section" aria-labelledby="sources-title"><div class="sources">
+        <h2 id="sources-title" class="title-m">Sources</h2>
+        <ul>{sources.map((u) => <li><a href={u} rel="noopener">{sourceLabel(u)}</a></li>)}</ul></div>
+      </section>
+    )
+  }
 </Base>
 
 <style>
-  .hero-wrap { padding-top: var(--qg-spacing-24); }
-  .hero { position: relative; isolation: isolate; height: 600px; border-radius: 32px; overflow: hidden; color: var(--qg-color-text-inverse); }
-  .hero :global(.hero-photo) { position: absolute; inset: 0; z-index: -2; }
-  .hero-scrim {
-    position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(90deg, rgba(8, 13, 26, 0.72), rgba(8, 13, 26, 0)), linear-gradient(180deg, rgba(8, 13, 26, 0), rgba(8, 13, 26, 0.35));
-  }
-  .hero-content { position: absolute; left: 64px; top: 72px; width: min(640px, calc(100% - 128px)); display: flex; flex-direction: column; gap: var(--qg-spacing-24); }
-  .hero h1 { color: var(--qg-color-text-inverse); }
-  .hero-lead { font-size: 20px; line-height: 1.5; max-width: 440px; }
-  .hero-search {
-    display: flex; align-items: center; gap: var(--qg-spacing-12);
-    padding: var(--qg-spacing-8) var(--qg-spacing-8) var(--qg-spacing-8) var(--qg-spacing-24);
-    border-radius: var(--qg-radius-full); background: var(--qg-color-bg-page); color: var(--qg-color-text-secondary);
-  }
-  .hero-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 18px/1.6 var(--qg-font-body); color: var(--qg-color-text-primary); }
-  .hero-search input::placeholder { color: var(--qg-color-text-secondary); }
-  .hero-search:focus-within { outline: 3px solid var(--qg-color-accent-sun); outline-offset: 2px; }
-  .mobile-text { display: none; }
+  .chips-bar { margin-top: var(--qg-spacing-24); border-top: 1px solid var(--qg-color-border-default); border-bottom: 1px solid var(--qg-color-border-default); }
+  .chips-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-top: var(--qg-spacing-12); padding-bottom: var(--qg-spacing-12); }
+  .chips-scroll li { flex-shrink: 0; }
+  .what { display: grid; gap: var(--qg-spacing-20); }
 
-  .city-cards { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--qg-spacing-20); }
-  .city-card { display: flex; flex-direction: column; gap: var(--qg-spacing-14); text-decoration: none; }
-  .city-photo { position: relative; display: block; height: 380px; border-radius: var(--qg-radius-2xl); overflow: hidden; }
-  .city-name { font-family: var(--qg-font-heading); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; }
-  .city-pitch { font-size: 15px; line-height: 1.5; }
-  .city-meta { font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
-  a.city-card:hover .city-name { text-decoration: underline; text-underline-offset: 4px; }
+  .bento { display: grid; grid-template-columns: 700fr 282fr 282fr; grid-template-rows: 292px 292px; gap: var(--qg-spacing-16); }
+  .bento :global(.bento-main) { grid-row: 1 / span 2; }
 
-  .ask { display: flex; align-items: center; gap: var(--qg-spacing-56); padding: var(--qg-spacing-48) var(--qg-spacing-56); }
-  .ask-text { flex: 1; display: grid; gap: var(--qg-spacing-12); }
-  .ask-over { color: var(--qg-color-text-inverse-muted); }
-  .ask-chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--qg-spacing-8); margin-top: var(--qg-spacing-4); }
-  .ask-form { width: 440px; flex-shrink: 0; display: grid; gap: var(--qg-spacing-14); padding: var(--qg-spacing-24); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-page); color: var(--qg-color-text-primary); }
-  .field { display: grid; gap: var(--qg-spacing-6); }
-  .field input {
-    padding: var(--qg-spacing-14) var(--qg-spacing-16); border: 1.5px solid var(--qg-color-border-strong);
-    border-radius: var(--qg-radius-md); font: 400 15px/1.5 var(--qg-font-body); color: var(--qg-color-text-primary); background: var(--qg-color-bg-page);
-  }
-  .field input::placeholder { color: var(--qg-color-text-secondary); }
+  .explore { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: var(--qg-spacing-48); align-items: center; }
+  .explore-text { display: grid; gap: var(--qg-spacing-14); justify-items: start; }
+  .variants { list-style: none; display: grid; gap: var(--qg-spacing-8); width: 100%; }
+  .variant { position: relative; display: flex; align-items: center; gap: var(--qg-spacing-14); padding: var(--qg-spacing-14) var(--qg-spacing-16); border-radius: var(--qg-radius-sm); background: var(--qg-color-bg-page); }
+  .v-icon { flex-shrink: 0; width: 40px; height: 40px; border-radius: var(--qg-radius-sm); display: grid; place-items: center; background: var(--qg-color-bg-warm-2); color: var(--qg-color-accent-sun); }
+  .v-text { flex: 1; min-width: 0; display: grid; gap: var(--qg-spacing-2); }
+  .v-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; text-decoration: none; color: inherit; }
+  .v-title::after { content: ''; position: absolute; inset: 0; }
+  .variant:hover .v-title { text-decoration: underline; text-underline-offset: 3px; }
+  .explore :global(.explore-map) { width: 100%; height: 420px; }
 
-  .how { background: var(--qg-color-bg-surface); border-radius: 32px; padding: var(--qg-spacing-56); display: grid; gap: var(--qg-spacing-40); }
-  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--qg-spacing-40); }
-  .step { display: grid; gap: var(--qg-spacing-14); align-content: start; }
-  .step-icon { width: 56px; height: 56px; border-radius: var(--qg-radius-full); background: var(--qg-color-bg-sky); display: grid; place-items: center; }
+  .food { display: grid; grid-template-columns: 480px minmax(0, 1fr); gap: var(--qg-spacing-24); }
+  .food :global(.food-feature) { min-height: 440px; }
+  .food-list { display: grid; gap: var(--qg-spacing-12); align-content: start; }
+
+  .events { gap: var(--qg-spacing-16); }
+
+  .sources { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--qg-spacing-8); max-width: 720px; }
+  .sources a { overflow-wrap: anywhere; }
+  .sources ul { padding-left: var(--qg-spacing-20); display: grid; gap: var(--qg-spacing-4); font-size: 14px; }
 
   @media (max-width: 1100px) {
-    .city-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ask { flex-direction: column; align-items: stretch; }
-    .ask-form { width: auto; }
+    .bento { grid-template-columns: 1fr 1fr; grid-template-rows: 400px 240px 240px; }
+    .bento :global(.bento-main) { grid-row: auto; grid-column: 1 / span 2; }
+    .explore, .food { grid-template-columns: minmax(0, 1fr); }
+    .events { grid-template-columns: minmax(0, 1fr); }
   }
-
   @media (max-width: 720px) {
-    .hero-wrap { padding-top: var(--qg-spacing-12); }
-    .hero { height: auto; border-radius: 0; overflow: visible; color: var(--qg-color-text-primary); }
-    .hero :global(.hero-photo), .hero-scrim, .desktop-br { display: none; }
-    .mobile-text { display: inline; }
-    .hero-content { position: static; width: auto; gap: var(--qg-spacing-12); }
-    .hero h1 { color: var(--qg-color-text-primary); }
-    .hero-lead { font-size: 15px; color: var(--qg-color-text-secondary); }
-    .hero-search { border: 1.5px solid var(--qg-color-border-default); background: var(--qg-color-bg-surface); padding: var(--qg-spacing-12) var(--qg-spacing-14) var(--qg-spacing-12) var(--qg-spacing-16); gap: var(--qg-spacing-10); }
-    .hero-search input { font-size: 15px; line-height: 1.5; }
-    .hero-search .btn { display: none; }
-
-    .section-head .head-title { font-family: var(--qg-font-body); font-size: 12px; font-weight: 700; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qg-color-text-secondary); }
-    .section-head .sub, .section-head :global(.desktop-icon) { display: none; }
-    .more-link.strong { font-size: 14px; font-weight: 600; }
-    .city-cards { gap: var(--qg-spacing-20) var(--qg-spacing-12); }
-    .city-card { gap: var(--qg-spacing-6); }
-    .city-photo { height: 200px; border-radius: var(--qg-radius-xl); }
-    .city-name { font-size: 22px; line-height: 1.15; }
-    .city-pitch { display: none; }
-    /* Ask and How it works stay on mobile (the Figma mobile frame left them out; the page looked empty without them). */
-    .ask-wrap, .how-wrap { padding-top: var(--qg-spacing-32); }
-    .ask { padding: var(--qg-spacing-24) var(--qg-spacing-20); gap: var(--qg-spacing-20); border-radius: var(--qg-radius-2xl); }
-    .ask :global(.heading-xl), .how :global(.heading-xl) { font-size: 28px; line-height: 1.1; }
-    .ask .body-l { font-size: 15px; line-height: 1.5; }
-    .ask-form { padding: var(--qg-spacing-16); }
-    .how { padding: var(--qg-spacing-24) var(--qg-spacing-20); gap: var(--qg-spacing-24); border-radius: var(--qg-radius-2xl); }
-    .steps { grid-template-columns: 1fr; gap: var(--qg-spacing-20); }
-    .step { grid-template-columns: 48px minmax(0, 1fr); column-gap: var(--qg-spacing-14); row-gap: var(--qg-spacing-4); }
-    .step-icon { width: 48px; height: 48px; grid-row: span 2; }
-    .step :global(.heading-m) { font-size: 20px; align-self: end; }
+    .chips-bar { margin-top: var(--qg-spacing-16); border: 0; }
+    .bento { grid-template-rows: 360px 200px 200px; gap: var(--qg-spacing-12); }
+    .explore :global(.explore-map) { height: 260px; }
+    .food :global(.food-feature) { min-height: 360px; }
   }
 </style>

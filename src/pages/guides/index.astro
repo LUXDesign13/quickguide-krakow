@@ -1,0 +1,45 @@
+---
+// Kraków guides: /guides — Figma QuickGuide-Krakow 04 Desktop "Guides" (52:10680), mobile 55:4115;
+// one type: /guides?type=decide. Layout and filters: GuidesBrowser.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GuidesBrowser from '../../components/GuidesBrowser.astro';
+import { CITY, firstPhoto, getCities, getCity, getGuideCards, getSites } from '../../lib/data';
+
+const cityId = CITY;
+const city = await getCity(cityId);
+if (!city) throw new Error(`City ${cityId} is missing from content/cities.yaml`);
+const name = city.data.name;
+const guides = await getGuideCards(cityId);
+const all = await getGuideCards();
+const cityIds = [...new Set(all.map((g) => g.cityId))];
+const cities = [];
+for (const c of (await getCities()).filter((c) => cityIds.includes(c.id))) {
+  const sites = (await getSites(c.id)).filter((s) => s.data.status === 'reviewed' || s.data.status === 'published');
+  cities.push({ id: c.id, name: c.data.name, country: c.data.country, photo: firstPhoto(c), guides: all.filter((g) => g.cityId === c.id).length, sites: sites.length });
+}
+const cg = (await getCollection('cityGuides')).find((x) => x.data.city.id === cityId);
+const tip = cg?.data.inspiration?.tip;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${name} guides`,
+  hasPart: guides.map((g) => ({ '@type': 'Article', headline: g.title, url: `https://quickguide.app${g.href}` })),
+};
+---
+
+<Base title={`${name} guides: answers before you go`} description={`${name} guides: which tickets to choose, how to plan day trips, and what to book ahead. Short answers with prices and times.`} jsonLd={jsonLd} back={{ href: '/', label: name, title: 'Guides' }}>
+  <nav class="container crumbs" aria-label="Breadcrumb">
+    <a href="/">{name}</a><span aria-hidden="true">/</span><a href={'/guides'} data-crumb-guides aria-current="page">Guides</a><span data-crumb-type hidden><span aria-hidden="true">/ </span><span aria-current="page"></span></span>
+  </nav>
+  <GuidesBrowser guides={guides} city={{ id: cityId, name }} cities={cities} tip={tip} title={`${name} guides`} lead="Answers to the questions people ask before they go: which tickets to choose, how to plan a day trip and what to book ahead." />
+</Base>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: var(--qg-spacing-8); padding-top: var(--qg-spacing-48); font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumbs [aria-current] { color: var(--qg-color-text-primary); }
+  @media (max-width: 720px) { .crumbs { display: none; } }
+</style>

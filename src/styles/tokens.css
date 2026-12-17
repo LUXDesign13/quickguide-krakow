@@ -1,33 +1,62 @@
-/* Design tokens from Figma "QuickGuide Portal", Design System v2 (read 2026-10-29).
-   Names match the Figma variables' web syntax var(--qg-…). Change values in Figma first,
-   then here — never type raw colors in components. */
+/* Design tokens from Figma "QuickGuide-Krakow" (j8iifitHBQPFGrSHbx649x), page 02 Design System,
+   brand direction A "Cegła i Wawel" (read 2026-12-17). Names match the Figma variables' web syntax
+   var(--qg-…); semantic names are kept from the parent QuickGuide DS (accent/sun = brick).
+   Change values in Figma first, then here. Never type raw colors in components. */
 :root {
-  /* Color */
-  --qg-color-text-primary: #14213d;
-  --qg-color-text-secondary: #5b6478;
+  /* Primitives (brand) */
+  --qg-ink-900: #231c18;
+  --qg-stone-600: #5f5650;
+  --qg-brick-500: #b5412c;
+  --qg-brick-700: #9e3524;
+  --qg-brick-800: #862b1c;
+  --qg-sand-50: #f6f1ea;
+  --qg-sand-200: #e4dcd1;
+  --qg-sand-300: #d3c8b9;
+  --qg-patina-100: #dfede9;
+  --qg-patina-700: #255a50;
+  --qg-gold-500: #d4a63a;
+
+  /* Color (semantic) */
+  --qg-color-text-primary: var(--qg-ink-900);
+  --qg-color-text-secondary: var(--qg-stone-600);
   --qg-color-text-inverse: #ffffff;
   --qg-color-text-inverse-muted: #ffffffb8;
-  --qg-color-text-accent: #c2410c;
-  --qg-text-accent-strong: #b23a14;
+  --qg-color-text-accent: var(--qg-brick-700);
+  --qg-text-accent-strong: var(--qg-brick-800);
+  --qg-color-text-accent-on-inverse: #edcfc1;
+  --qg-color-text-patina: var(--qg-patina-700);
   --qg-color-bg-page: #ffffff;
-  --qg-color-bg-surface: #f2f4f7;
-  --qg-color-bg-surface-2: #e6eaf1;
-  --qg-color-bg-surface-3: #e0e5ed;
-  --qg-color-bg-surface-4: #dbe1ea;
-  --qg-color-bg-sky: #ddebff;
-  --qg-color-bg-warm: #ffe9e1;
-  --qg-color-bg-warm-2: #ffe1d5;
-  --qg-color-bg-warm-3: #ffddcf;
-  --qg-color-bg-warm-4: #ffd9c9;
-  --qg-color-bg-inverse: #14213d;
-  --qg-color-border-default: #e3e7ee;
-  --qg-color-border-strong: #d5dbe5;
+  --qg-color-bg-surface: var(--qg-sand-50);
+  --qg-color-bg-surface-2: #efe7dc;
+  --qg-color-bg-surface-3: #e9dfd1;
+  --qg-color-bg-surface-4: #e4d8c8;
+  --qg-color-bg-sky: var(--qg-patina-100);
+  --qg-color-bg-warm: #f8e7df;
+  --qg-color-bg-warm-2: #f4ddd3;
+  --qg-color-bg-warm-3: #f0d4c7;
+  --qg-color-bg-warm-4: #ecc9b9;
+  --qg-color-bg-accent-soft: #e3ae98;
+  --qg-color-bg-inverse: var(--qg-ink-900);
+  --qg-color-border-default: var(--qg-sand-200);
+  --qg-color-border-strong: var(--qg-sand-300);
   --qg-color-border-inverse: #ffffff26;
-  --qg-color-accent-sun: #f0592b;
+  --qg-color-accent-sun: var(--qg-brick-500);
+  --qg-color-accent-patina: var(--qg-patina-700);
+  --qg-color-accent-gold: var(--qg-gold-500);
   --qg-color-overlay-glass: #ffffff33;
-  --qg-color-map-land: #eef1f5;
-  --qg-color-map-sea: #cfe3f5;
-  --qg-color-map-park: #dcedd5;
+  --qg-color-overlay-scrim: #231c18;
+
+  /* Illustrated map (map/illustrated/*): outside the brand on purpose, map only. */
+  --qg-map-land: #eedfc2;
+  --qg-map-contour: #ffffff;
+  --qg-map-river: #8db4d8;
+  --qg-map-label: #2b5a8c;
+  --qg-map-ink: #1e2f4d;
+  --qg-map-gold: #d4a63a;
+  /* Schematic Explore map (MapLibre / SchematicMap) */
+  --qg-color-map-land: #f3ede4;
+  --qg-color-map-sea: #cfe0ee;
+  --qg-color-map-park: #dde9d6;
 
   /* Spacing */
   --qg-spacing-2: 2px;
@@ -49,19 +78,25 @@
   --qg-spacing-80: 80px;
   --qg-spacing-96: 96px;
 
-  /* Radius */
-  --qg-radius-xs: 6px;
+  /* Radius: Kraków has no pills and no arches. 20 for blocks and cards, 12 for small elements, 8 for tags.
+     Round shapes only for map pins and radio buttons (--qg-radius-round). */
+  --qg-radius-xs: 8px;
   --qg-radius-sm: 12px;
-  --qg-radius-md: 14px;
-  --qg-radius-lg: 16px;
+  --qg-radius-md: 20px;
+  --qg-radius-lg: 20px;
   --qg-radius-xl: 20px;
-  --qg-radius-2xl: 24px;
-  --qg-radius-3xl: 28px;
-  --qg-radius-full: 999px;
+  --qg-radius-2xl: 20px;
+  --qg-radius-3xl: 20px;
+  --qg-radius-full: 12px;
+  --qg-radius-round: 999px;
+
+  /* Elevation */
+  --qg-shadow-card: 0 7px 12px #14213d29;
+  --qg-shadow-search: 0 18px 40px #0c13221f;
 
   /* Type */
-  --qg-font-heading: 'Bricolage Grotesque', system-ui, sans-serif;
-  --qg-font-body: 'DM Sans', system-ui, sans-serif;
+  --qg-font-heading: 'Poltawski Nowy', Georgia, serif;
+  --qg-font-body: 'Lato', system-ui, sans-serif;
   --qg-reading-width: 720px;
-  --qg-page-width: 1200px;
+  --qg-page-width: 1280px;
 }

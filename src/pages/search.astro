@@ -1,0 +1,100 @@
+---
+// Search (Figma 04 Desktop 65:6653 results, 65:6883 no results; 05 Mobile 67:3278, 67:3591).
+// Reads ?q=, filters /search-index.json in the browser, groups results by type with filter chips.
+// No results: topic chips to the main sections (no ask form).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/data';
+
+const topics = [
+  { href: url.sites, label: 'Sites' },
+  { href: url.explore(), label: 'Explore' },
+  { href: url.districts, label: 'Districts' },
+  { href: url.food, label: 'Food & drink' },
+  { href: url.dayTrips, label: 'Day trips' },
+  { href: url.events, label: 'Events' },
+  { href: url.plan, label: 'Plan your trip' },
+  { href: url.guides, label: 'Guides' },
+];
+const kinds = ['All', 'Site', 'District', 'Guide', 'Explore', 'Day trip', 'Event', 'Food & drink', 'Inspiration'];
+---
+
+<Base title="Search the Kraków handbook" description="Search Sites, districts, guides, day trips and events in the Kraków handbook." noindex back={{ href: '/', label: 'Kraków', title: 'Search' }}>
+  <section class="container page-top srch" data-search>
+    <nav class="crumbs caption" aria-label="Breadcrumb"><a href="/">Kraków</a><span aria-hidden="true"> / </span><span aria-current="page">Search</span></nav>
+    <h1 class="display-l" data-h1>Search</h1>
+    <form class="s-form" action="/search" role="search">
+      <Icon name="search" size={20} />
+      <label class="visually-hidden" for="s-q">Search Sites, districts and guides</label>
+      <input id="s-q" name="q" type="search" placeholder="Search Sites, districts and guides" autocomplete="off" />
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+    <ul class="chip-row s-kinds" aria-label="Filter results" data-kinds hidden>
+      {kinds.map((k, i) => <li><button type="button" class:list={['chip', { selected: i === 0 }]} data-kind={k === 'All' ? '' : k} aria-pressed={i === 0 ? 'true' : 'false'}>{k}</button></li>)}
+    </ul>
+    <p class="caption" data-count aria-live="polite"></p>
+    <ol class="results" data-results></ol>
+    <div class="none" data-none hidden>
+      <h2 class="heading-m">Nothing found</h2>
+      <p class="body-m muted">Try another spelling, or the Polish name. Or start from a section:</p>
+      <ul class="chip-row">{topics.map((t) => <li><a class="chip" href={t.href}>{t.label}</a></li>)}</ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  type Item = { t: string; s: string; d: string; u: string; k?: string };
+  const root = document.querySelector<HTMLElement>('[data-search]')!;
+  const input = root.querySelector<HTMLInputElement>('#s-q')!;
+  const list = root.querySelector<HTMLOListElement>('[data-results]')!;
+  const none = root.querySelector<HTMLElement>('[data-none]')!;
+  const count = root.querySelector<HTMLElement>('[data-count]')!;
+  const kinds = root.querySelector<HTMLElement>('[data-kinds]')!;
+  const fold = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').toLowerCase();
+  const q = new URLSearchParams(location.search).get('q')?.trim() ?? '';
+  input.value = q;
+  let kind = '';
+  let items: Item[] = [];
+
+  function render() {
+    list.replaceChildren();
+    if (!q) { count.textContent = ''; none.hidden = true; kinds.hidden = true; return; }
+    const words = fold(q).split(/\s+/).filter(Boolean);
+    const hits = items.filter((i) => { const hay = fold(`${i.t} ${i.s} ${i.d} ${i.k ?? ''}`); return words.every((w) => hay.includes(w)); });
+    const shown = hits.filter((i) => !kind || i.s === kind || i.s.startsWith(`${kind} ·`));
+    kinds.hidden = hits.length === 0;
+    none.hidden = hits.length > 0;
+    count.textContent = hits.length ? `${shown.length} result${shown.length === 1 ? '' : 's'} for “${q}”` : `No results for “${q}”`;
+    for (const i of shown) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = i.u; a.className = 'result';
+      const o = document.createElement('span'); o.className = 'overline patina'; o.textContent = i.s;
+      const t = document.createElement('span'); t.className = 'r-title'; t.textContent = i.t;
+      const d = document.createElement('span'); d.className = 'body-s muted'; d.textContent = i.d;
+      a.append(o, t, d); li.append(a); list.append(li);
+    }
+  }
+  kinds.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-kind]');
+    if (!b) return;
+    kind = b.dataset.kind!;
+    kinds.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach((x) => { x.classList.toggle('selected', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+    render();
+  });
+  if (q) fetch('/search-index.json').then((r) => r.json()).then((d: Item[]) => { items = d; render(); });
+</script>
+
+<style>
+  .srch { display: grid; gap: var(--qg-spacing-16); justify-items: start; max-width: 960px; }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .s-form { display: flex; align-items: center; gap: var(--qg-spacing-12); width: 100%; max-width: 640px; padding: var(--qg-spacing-6) var(--qg-spacing-6) var(--qg-spacing-6) var(--qg-spacing-16); border: 1.5px solid var(--qg-color-border-strong); border-radius: var(--qg-radius-sm); background: var(--qg-color-bg-page); color: var(--qg-color-text-secondary); }
+  .s-form input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 16px/1.5 var(--qg-font-body); color: var(--qg-color-text-primary); }
+  .s-form:focus-within { outline: 3px solid var(--qg-color-accent-sun); outline-offset: 2px; }
+  .s-kinds button { cursor: pointer; font: inherit; }
+  .results { list-style: none; display: grid; gap: var(--qg-spacing-12); width: 100%; }
+  .results :global(.result) { display: grid; gap: var(--qg-spacing-4); padding: var(--qg-spacing-16) var(--qg-spacing-20); border: 1px solid var(--qg-color-border-default); border-radius: var(--qg-radius-xl); text-decoration: none; color: inherit; }
+  .results :global(.r-title) { font-family: var(--qg-font-heading); font-weight: 700; font-size: 20px; line-height: 1.2; }
+  .results :global(.result:hover .r-title) { text-decoration: underline; text-underline-offset: 3px; }
+  .none { display: grid; gap: var(--qg-spacing-12); padding: var(--qg-spacing-32); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-surface); width: 100%; }
+</style>

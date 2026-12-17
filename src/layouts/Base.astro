@@ -1,15 +1,14 @@
 ---
 // Shared page shell: head (title, meta, canonical, JSON-LD), nav and footer.
-// Nav = Figma "Desktop / Nav" (131:20) and the v2 mobile top bar + "Mobile / Menu" (400:4488).
-// Footer = "Desktop / Footer" (131:45) and "Mobile / Footer" (400:183).
+// Nav = Figma QuickGuide-Krakow "Desktop / Nav" (10:2354) and "Mobile / Header" (19:1391) + menu (21:565).
+// Footer = "Footer / Desktop" (57:5200) and "Mobile / Footer" (3:381).
 // Fonts are self-hosted (no requests to Google = no third-party cookies or IP sharing).
-import '@fontsource/dm-sans/400.css';
-import '@fontsource/dm-sans/600.css';
-import '@fontsource/dm-sans/700.css';
-import '@fontsource/bricolage-grotesque/700.css';
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/700.css';
+import '@fontsource/poltawski-nowy/700.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import { getCities, getCitiesWithGuide } from '../lib/data';
+import { url } from '../lib/data';
 
 interface Props {
   title: string;
@@ -18,7 +17,7 @@ interface Props {
   noindex?: boolean;
   /** Explore is a full-screen tool: no site footer (Figma: footer on every page except Explore, sheets and modals). */
   bare?: boolean;
-  /** Mobile top bar as in Figma V2 · 02 / 04: "← <page>", share, menu (instead of the logo). Desktop is unchanged. */
+  /** Mobile top bar "← <page>", share, menu (instead of the logo). Desktop is unchanged. */
   back?: { href: string; label: string; title: string };
 }
 
@@ -28,16 +27,18 @@ const cleanPath = Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/';
 const canonical = new URL(cleanPath, Astro.site);
 const fullTitle = title.includes('QuickGuide') ? title : `${title} | QuickGuide`;
 
-const cities = await getCities();
-const withGuide = new Set(await getCitiesWithGuide());
-const guideCities = cities.filter((c) => withGuide.has(c.id));
-const topCities = cities.slice(0, 5);
-// Search: the city names, so the field can jump straight to a guide (no search page yet).
-const searchIndex = cities.map((c) => ({ name: c.data.name, id: c.id, live: withGuide.has(c.id) }));
 const nav = [
-  { href: '/cities', label: 'Cities' },
-  { href: '/guides', label: 'Guides' },
-  { href: '/inspirations', label: 'Inspirations' },
+  { href: url.sites, label: 'Sites' },
+  { href: url.explore(), label: 'Explore' },
+  { href: url.districts, label: 'Districts' },
+  { href: url.food, label: 'Food & drink' },
+  { href: url.dayTrips, label: 'Day trips' },
+  { href: url.events, label: 'Events' },
+  { href: url.plan, label: 'Plan your trip' },
+];
+const more = [
+  { href: url.guides, label: 'Guides' },
+  { href: url.inspirations, label: 'Inspirations' },
 ];
 const isCurrent = (href: string) => cleanPath === href || cleanPath.startsWith(`${href}/`);
 ---
@@ -55,7 +56,7 @@ const isCurrent = (href: string) => cleanPath === href || cleanPath.startsWith(`
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#14213d" />
+    <meta name="theme-color" content="#231c18" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
@@ -74,7 +75,7 @@ const isCurrent = (href: string) => cleanPath === href || cleanPath.startsWith(`
           )}
           <div class="container header-row">
             <div class="header-left">
-              <a class="logo" href="/">QuickGuide</a>
+              <a class="logo" href="/">QuickGuide <span class="logo-city">Kraków</span></a>
               <nav aria-label="Main" class="nav-desktop">
                 <ul>
                   {nav.map((n) => (
@@ -84,10 +85,10 @@ const isCurrent = (href: string) => cleanPath === href || cleanPath.startsWith(`
               </nav>
             </div>
             <div class="header-right">
-              <form class="search-pill" action="/cities" role="search" data-city-search>
+              <form class="search-box" action="/search" role="search">
                 <Icon name="search" size={18} />
-                <label class="visually-hidden" for="nav-search">Search a city</label>
-                <input id="nav-search" name="q" type="search" placeholder="Search a city" list="city-list" autocomplete="off" />
+                <label class="visually-hidden" for="nav-search">Search Kraków</label>
+                <input id="nav-search" name="q" type="search" placeholder="Search Kraków" autocomplete="off" />
               </form>
               <span class="lang"><Icon name="globe" size={18} /><span>EN</span></span>
               <button class="menu-btn" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" data-menu-open>
@@ -99,33 +100,26 @@ const isCurrent = (href: string) => cleanPath === href || cleanPath.startsWith(`
       )
     }
 
-    <datalist id="city-list">{searchIndex.map((c) => <option value={c.name} />)}</datalist>
-
     <dialog class="menu" id="site-menu" aria-label="Menu">
       <div class="menu-inner">
         <div class="menu-top">
-          <a class="logo" href="/">QuickGuide</a>
+          <a class="logo" href="/">QuickGuide <span class="logo-city">Kraków</span></a>
           <button type="button" class="menu-close" aria-label="Close menu" data-menu-close><Icon name="x" size={24} /></button>
         </div>
-        <form class="menu-search" action="/cities" role="search" data-city-search>
+        <form class="menu-search" action="/search" role="search">
           <Icon name="search" size={24} />
-          <label class="visually-hidden" for="menu-search">Search a city</label>
-          <input id="menu-search" name="q" type="search" placeholder="Search a city" list="city-list" autocomplete="off" />
+          <label class="visually-hidden" for="menu-search">Search Kraków</label>
+          <input id="menu-search" name="q" type="search" placeholder="Search Kraków" autocomplete="off" />
         </form>
         <ul class="menu-main">
           {nav.map((n) => (
             <li><a href={n.href}>{n.label}<Icon name="chevron-right" size={20} /></a></li>
           ))}
         </ul>
-        <p class="overline muted">Top cities</p>
-        <ul class="menu-chips">
-          {topCities.map((c) => (
-            <li><a class="chip" href={withGuide.has(c.id) ? `/${c.id}` : '/cities'}>{c.data.name}</a></li>
-          ))}
-        </ul>
         <ul class="menu-links">
+          {more.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
           <li><a href="/about">About</a></li>
-          <li><a href="/ask">Ask for a new city</a></li>
+          <li><a href="/how-it-works">How it works</a></li>
           <li><a href="/write">Write for QuickGuide</a></li>
           <li><a href="/privacy">Privacy</a></li>
         </ul>
@@ -141,52 +135,58 @@ const isCurrent = (href: string) => cleanPath === href || cleanPath.startsWith(`
       !bare && (
         <footer class="site-footer">
           <div class="container">
+            <div class="footer-hero">
+              <p class="footer-tagline">The modern Kraków handbook</p>
+              <form class="footer-search" action="/search" role="search">
+                <span class="footer-search-icon" aria-hidden="true"><Icon name="search" size={24} /></span>
+                <label class="visually-hidden" for="footer-search">Search Kraków</label>
+                <input id="footer-search" name="q" type="search" placeholder="Search Kraków" autocomplete="off" />
+                <button class="footer-search-btn" type="submit">Search</button>
+              </form>
+            </div>
             <div class="footer-top">
               <div class="footer-brand">
-                <p class="logo">QuickGuide</p>
+                <p class="footer-logo">QuickGuide <span>Kraków</span></p>
                 <p class="footer-desc">
-                  Free travel guides to European cities: things to do, top sights, where to eat and self-guided
-                  one-day walks with audio and a map. No app, no sign-up.
+                  A free, modern handbook to Kraków: top Sites, districts, where to eat, day trips and a self-guided
+                  one-day walk with audio and a map. No app, no sign-up.
                 </p>
               </div>
               <div class="footer-cols">
-                <nav aria-label="Cities" class="col-cities">
-                  <p class="footer-head">Cities</p>
+                <nav aria-label="Kraków">
+                  <p class="footer-head">Kraków</p>
                   <ul>
-                    {guideCities.map((c) => <li><a href={`/${c.id}`}>{c.data.name}</a></li>)}
-                    <li><a href="/cities">All cities</a></li>
+                    <li><a href={url.sites}>Sites</a></li>
+                    <li><a href={url.explore()}>Explore walks</a></li>
+                    <li><a href={url.districts}>Districts</a></li>
+                    <li><a href={url.food}>Food &amp; drink</a></li>
+                    <li><a href={url.dayTrips}>Day trips</a></li>
+                    <li><a href={url.events}>Events</a></li>
+                    <li><a href={url.plan}>Plan your trip</a></li>
+                    <li><a href={url.guides}>Guides</a></li>
                   </ul>
                 </nav>
-                <nav aria-label="Explore" class="col-explore">
-                  <p class="footer-head">Explore</p>
-                  <ul>
-                    {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-                  </ul>
-                </nav>
-                <nav aria-label="QuickGuide" class="col-qg">
+                <nav aria-label="QuickGuide">
                   <p class="footer-head">QuickGuide</p>
                   <ul>
-                    <li class="desktop-only"><a href="/guides">Guides</a></li>
-                    <li class="desktop-only"><a href="/inspirations">Inspirations</a></li>
-                    <li><a href="/about"><span class="desktop-only">About us</span><span class="mobile-only">About</span></a></li>
-                    <li class="mobile-only"><a href="/ask">Ask for a new city</a></li>
-                    <li class="mobile-only"><a href="/write">Write for QuickGuide</a></li>
-                    <li class="mobile-only"><a href="/privacy">Privacy</a></li>
-                    <li class="mobile-only"><a href="/credits">Photo credits</a></li>
+                    <li><a href={url.inspirations}>Inspirations</a></li>
+                    <li><a href="/how-it-works">How it works</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/credits">Photo credits</a></li>
                   </ul>
                 </nav>
-                <nav aria-label="Join in" class="col-join">
-                  <p class="footer-head">Join in</p>
+                <nav aria-label="More">
+                  <p class="footer-head">More</p>
                   <ul>
+                    <li><a href="https://quickguide.app">QuickGuide for other European cities</a></li>
                     <li><a href="/write">Write for QuickGuide</a></li>
-                    <li><a href="/ask">Ask for a new city</a></li>
                   </ul>
                 </nav>
               </div>
             </div>
             <div class="footer-bottom">
-              <p>© 2026 QuickGuide · quickguide.app</p>
-              <span class="desktop-only footer-legal"><a href="/credits">Photo credits</a><a href="/privacy">Privacy</a></span>
+              <p>© 2026 QuickGuide</p>
+              <span class="footer-legal"><a href="/credits">Photo credits</a><span aria-hidden="true">·</span><a href="/privacy">Privacy</a></span>
             </div>
           </div>
         </footer>
@@ -194,20 +194,6 @@ const isCurrent = (href: string) => cleanPath === href || cleanPath.startsWith(`
     }
 
     <script>
-      // City search: jump to the guide if the name matches a live city, else to the list filtered by the query.
-      const cities: { name: string; id: string; live: boolean }[] = JSON.parse(document.getElementById('city-index')!.textContent!);
-      const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
-      document.querySelectorAll<HTMLFormElement>('[data-city-search]').forEach((form) => {
-        form.addEventListener('submit', (e) => {
-          const q = norm(new FormData(form).get('q')?.toString() ?? '');
-          const hit = cities.find((c) => norm(c.name) === q) ?? cities.find((c) => q && norm(c.name).startsWith(q));
-          if (hit?.live) {
-            e.preventDefault();
-            location.href = `/${hit.id}`;
-          }
-        });
-      });
-      // Mobile menu
       const menu = document.getElementById('site-menu') as HTMLDialogElement;
       // Share: the system share sheet where there is one, otherwise copy the link.
       document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
@@ -227,51 +213,57 @@ const isCurrent = (href: string) => cleanPath === href || cleanPath.startsWith(`
       document.querySelectorAll('[data-menu-open]').forEach((b) => b.addEventListener('click', () => menu.showModal()));
       document.querySelectorAll('[data-menu-close]').forEach((b) => b.addEventListener('click', () => menu.close()));
     </script>
-    <script type="application/json" id="city-index" set:html={JSON.stringify(searchIndex)} />
   </body>
 </html>
 
 <style>
   .site-header { border-bottom: 1px solid var(--qg-color-border-default); background: var(--qg-color-bg-page); }
   .header-row { display: flex; align-items: center; justify-content: space-between; gap: var(--qg-spacing-16); padding-top: var(--qg-spacing-16); padding-bottom: var(--qg-spacing-16); }
-  .header-left { display: flex; align-items: center; gap: var(--qg-spacing-48); }
-  .logo { font-family: var(--qg-font-heading); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; text-decoration: none; margin: 0; white-space: nowrap; }
+  .header-left { display: flex; align-items: center; gap: var(--qg-spacing-48); min-width: 0; }
+  .logo { font-family: var(--qg-font-heading); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.01em; text-decoration: none; margin: 0; white-space: nowrap; color: var(--qg-color-text-primary); }
+  .logo-city { color: var(--qg-color-text-accent); }
   .nav-desktop ul { list-style: none; display: flex; gap: var(--qg-spacing-32); }
-  .nav-desktop a { text-decoration: none; font-weight: 600; font-size: 14px; line-height: 1.2; }
-  .nav-desktop a:hover, .nav-desktop a[aria-current='page'] { text-decoration: underline; text-underline-offset: 4px; }
+  .nav-desktop a { text-decoration: none; font-weight: 700; font-size: 14px; line-height: 1.2; white-space: nowrap; }
+  .nav-desktop a:hover, .nav-desktop a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--qg-color-accent-sun); text-decoration-thickness: 2px; text-underline-offset: 6px; }
   .header-right { display: flex; align-items: center; gap: var(--qg-spacing-12); }
-  .search-pill {
+  .search-box {
     display: flex; align-items: center; gap: var(--qg-spacing-8); width: 260px;
-    padding: var(--qg-spacing-10) var(--qg-spacing-16); border-radius: var(--qg-radius-full);
+    padding: var(--qg-spacing-10) var(--qg-spacing-16); border-radius: var(--qg-radius-sm);
     background: var(--qg-color-bg-surface); color: var(--qg-color-text-secondary);
   }
-  .search-pill input, .menu-search input {
+  .search-box input, .menu-search input, .footer-search input {
     border: 0; background: transparent; outline: 0; min-width: 0; flex: 1;
     font: 400 15px/1.5 var(--qg-font-body); color: var(--qg-color-text-primary);
   }
-  .search-pill input::placeholder, .menu-search input::placeholder { color: var(--qg-color-text-secondary); }
-  .search-pill:focus-within { outline: 3px solid var(--qg-color-accent-sun); outline-offset: 2px; }
+  .search-box input::placeholder, .menu-search input::placeholder, .footer-search input::placeholder { color: var(--qg-color-text-secondary); }
+  .search-box:focus-within, .footer-search:focus-within { outline: 3px solid var(--qg-color-accent-sun); outline-offset: 2px; }
   .lang { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); padding-left: var(--qg-spacing-8); font-weight: 700; font-size: 15px; line-height: 1.3; }
   .menu-btn { display: none; background: none; border: 0; padding: 4px; cursor: pointer; }
   .back-bar { display: none; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1240px) {
+    .nav-desktop ul { gap: var(--qg-spacing-20); }
+    .search-box { width: 200px; }
+    .header-left { gap: var(--qg-spacing-32); }
+  }
+  @media (max-width: 1100px) {
     .header-row { padding-top: var(--qg-spacing-8); padding-bottom: var(--qg-spacing-8); }
     .logo { font-size: 22px; line-height: 1.15; }
-    .nav-desktop, .search-pill { display: none; }
-    .lang { font-weight: 600; font-size: 14px; padding-left: 0; }
+    .nav-desktop, .search-box { display: none; }
+    .lang { font-weight: 700; font-size: 14px; padding-left: 0; }
     .header-right { gap: var(--qg-spacing-6); }
     .menu-btn { display: inline-flex; margin-left: var(--qg-spacing-6); }
-    .site-header { border-bottom: 0; }
+  }
+  @media (max-width: 900px) {
     .has-back .header-row { display: none; }
     .has-back .back-bar { display: flex; align-items: center; gap: var(--qg-spacing-12); height: 48px; }
     .back-link, .icon-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; margin: 0 -4px; padding: 0; border: 0; background: none; color: var(--qg-color-text-primary); cursor: pointer; }
-    .back-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; font-weight: 600; line-height: 1.25; }
+    .back-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; font-weight: 700; line-height: 1.25; }
   }
 
   /* Mobile / Menu */
   .menu { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: var(--qg-color-bg-page); color: var(--qg-color-text-primary); }
-  .menu::backdrop { background: rgba(8, 13, 26, 0.4); }
+  .menu::backdrop { background: rgba(35, 28, 24, 0.4); }
   .menu-inner { padding: var(--qg-spacing-8) var(--qg-gutter) var(--qg-spacing-32); max-width: 560px; }
   .menu-top { display: flex; align-items: center; justify-content: space-between; padding: var(--qg-spacing-8) 0; }
   .menu .logo { font-size: 22px; }
@@ -279,55 +271,68 @@ const isCurrent = (href: string) => cleanPath === href || cleanPath.startsWith(`
   .menu-search {
     display: flex; align-items: center; gap: var(--qg-spacing-10); margin: var(--qg-spacing-16) 0 var(--qg-spacing-12);
     padding: var(--qg-spacing-12) var(--qg-spacing-14) var(--qg-spacing-12) var(--qg-spacing-16);
-    border: 1.5px solid var(--qg-color-border-default); border-radius: var(--qg-radius-full);
+    border: 1.5px solid var(--qg-color-border-default); border-radius: var(--qg-radius-sm);
     background: var(--qg-color-bg-surface); color: var(--qg-color-text-secondary);
   }
   .menu-main { list-style: none; margin-bottom: var(--qg-spacing-28); }
   .menu-main a {
-    display: flex; align-items: center; justify-content: space-between; padding: var(--qg-spacing-16) 0;
+    display: flex; align-items: center; justify-content: space-between; padding: var(--qg-spacing-14) 0;
     border-bottom: 1px solid var(--qg-color-border-default); text-decoration: none;
-    font-family: var(--qg-font-heading); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em;
+    font-family: var(--qg-font-heading); font-weight: 700; font-size: 26px; line-height: 1.1; letter-spacing: -0.01em;
   }
-  .menu-main a :global(svg) { color: var(--qg-color-text-secondary); }
-  .menu-chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--qg-spacing-8); margin: var(--qg-spacing-12) 0 var(--qg-spacing-32); }
-  .menu-links { list-style: none; display: grid; gap: var(--qg-spacing-2); margin-bottom: var(--qg-spacing-32); }
-  .menu-links a { text-decoration: none; font-size: 15px; line-height: 1.5; }
+  .menu-main a :global(svg) { color: var(--qg-color-accent-sun); }
+  .menu-links { list-style: none; display: grid; gap: var(--qg-spacing-6); margin-bottom: var(--qg-spacing-32); }
+  .menu-links a { text-decoration: none; font-size: 16px; line-height: 1.5; }
   .menu-lang { display: flex; align-items: center; gap: var(--qg-spacing-8); font-size: 15px; }
 
-  /* Footer */
-  .site-footer { background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); padding: var(--qg-spacing-64) 0 var(--qg-spacing-40); margin-top: var(--qg-spacing-96); }
-  .footer-top { display: flex; justify-content: space-between; gap: var(--qg-spacing-48); }
-  .footer-brand { display: grid; gap: var(--qg-spacing-12); align-content: start; }
-  .site-footer .logo { color: var(--qg-color-text-inverse); }
-  .footer-desc { max-width: 360px; font-size: 15px; line-height: 1.5; color: var(--qg-color-text-inverse-muted); }
+  /* Footer / Desktop (57:5200) */
+  .site-footer { background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); padding: 88px 0 var(--qg-spacing-40); margin-top: var(--qg-spacing-96); }
+  .footer-hero { display: flex; align-items: center; justify-content: space-between; gap: var(--qg-spacing-32); margin-bottom: var(--qg-spacing-64); }
+  .footer-tagline { font-family: var(--qg-font-heading); font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -0.01em; color: var(--qg-color-text-inverse); }
+  .footer-search {
+    display: flex; align-items: center; gap: var(--qg-spacing-14); width: 600px; max-width: 100%; height: 76px; flex-shrink: 1;
+    padding: 0 var(--qg-spacing-10) 0 var(--qg-spacing-12); border: 2px solid var(--qg-color-text-primary);
+    border-radius: var(--qg-radius-sm); background: var(--qg-color-bg-page); box-shadow: var(--qg-shadow-search);
+  }
+  .footer-search input { font-size: 20px; line-height: 1.6; }
+  .footer-search-icon { display: grid; place-items: center; width: 52px; height: 52px; flex-shrink: 0; border-radius: var(--qg-radius-sm); background: var(--qg-color-bg-sky); color: var(--qg-color-text-primary); }
+  .footer-search-btn { height: 56px; padding: 0 26px; border: 0; border-radius: var(--qg-radius-sm); background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); font: 700 17px/1.25 var(--qg-font-body); cursor: pointer; }
+  .footer-top { display: flex; justify-content: space-between; gap: var(--qg-spacing-80); }
+  .footer-brand { display: grid; gap: var(--qg-spacing-16); align-content: start; max-width: 400px; }
+  .footer-logo { font-family: var(--qg-font-heading); font-weight: 700; font-size: 26px; line-height: 1.1; color: var(--qg-color-text-inverse); }
+  .footer-logo span { color: var(--qg-color-text-accent-on-inverse); }
+  .footer-desc { font-size: 16px; line-height: 1.5; color: var(--qg-color-text-inverse-muted); }
   .footer-cols { display: flex; gap: var(--qg-spacing-80); }
-  .footer-cols ul { list-style: none; display: grid; gap: var(--qg-spacing-10); margin-top: var(--qg-spacing-10); }
+  .footer-cols ul { list-style: none; display: grid; gap: var(--qg-spacing-12); margin-top: var(--qg-spacing-12); }
   .footer-head { font-size: 12px; font-weight: 700; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qg-color-text-inverse-muted); }
-  .footer-cols a { text-decoration: none; font-size: 15px; line-height: 1.5; white-space: nowrap; }
+  .footer-cols a { text-decoration: none; font-size: 16px; line-height: 1.3; white-space: nowrap; }
   .footer-cols a:hover, .footer-bottom a:hover { text-decoration: underline; }
   .footer-bottom {
     display: flex; justify-content: space-between; gap: var(--qg-spacing-16);
-    margin-top: var(--qg-spacing-48); padding-top: var(--qg-spacing-24);
+    margin-top: var(--qg-spacing-64); padding-top: var(--qg-spacing-24);
     border-top: 1px solid var(--qg-color-border-inverse);
-    font-size: 12px; line-height: 1.3; color: var(--qg-color-text-inverse-muted);
+    font-size: 14px; line-height: 1.3; color: var(--qg-color-text-inverse-muted);
   }
   .footer-bottom a { text-decoration: none; }
-  .col-explore, .mobile-only { display: none; }
+  .footer-legal { display: inline-flex; gap: var(--qg-spacing-10); }
 
-  @media (max-width: 900px) {
-    .site-footer { padding: var(--qg-spacing-40) 0 var(--qg-spacing-32); margin-top: var(--qg-spacing-48); }
-    .site-footer .container { padding: 0 var(--qg-spacing-16); }
-    .footer-top { flex-direction: column; gap: var(--qg-spacing-24); }
-    .site-footer .logo { font-size: 22px; line-height: 1.15; }
-    .footer-brand { gap: var(--qg-spacing-24); }
-    .footer-desc { max-width: none; font-size: 13px; line-height: 1.4; }
-    .footer-cols { gap: var(--qg-spacing-16); }
-    .footer-cols > nav { flex: 1; }
-    .footer-cols ul { gap: var(--qg-spacing-12); margin-top: var(--qg-spacing-12); }
-    .col-cities, .col-join, .desktop-only { display: none; }
-    .col-explore { display: block; }
-    .mobile-only { display: revert; }
-    .footer-bottom { margin-top: var(--qg-spacing-24); }
+  @media (max-width: 1100px) {
+    .footer-hero { flex-direction: column; align-items: stretch; }
+    .footer-search { width: 100%; }
+    .footer-top { flex-direction: column; gap: var(--qg-spacing-40); }
   }
-  @media (min-width: 901px) { .footer-legal { display: inline-flex; gap: var(--qg-spacing-24); } }
+  @media (max-width: 720px) {
+    .site-footer { padding: var(--qg-spacing-48) 0 var(--qg-spacing-32); margin-top: var(--qg-spacing-48); }
+    .footer-tagline { font-size: 28px; line-height: 1.1; }
+    .footer-hero { gap: var(--qg-spacing-20); margin-bottom: var(--qg-spacing-40); }
+    .footer-search { height: 60px; gap: var(--qg-spacing-10); padding: 0 var(--qg-spacing-6); }
+    .footer-search-icon { width: 40px; height: 40px; }
+    .footer-search input { font-size: 16px; }
+    .footer-search-btn { height: 44px; padding: 0 var(--qg-spacing-16); font-size: 15px; }
+    .footer-logo { font-size: 22px; }
+    .footer-desc { font-size: 14px; line-height: 1.45; }
+    .footer-cols { flex-wrap: wrap; gap: var(--qg-spacing-32) var(--qg-spacing-40); }
+    .footer-cols a { white-space: normal; }
+    .footer-bottom { margin-top: var(--qg-spacing-32); flex-direction: column; gap: var(--qg-spacing-8); }
+  }
 </style>

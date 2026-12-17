@@ -8,7 +8,8 @@ import { z } from 'astro/zod';
 const CONTENT = './content';
 
 // URL segments a Site slug may never use, because pages already live there.
-const RESERVED_SLUGS = ['explore', 'guides', 'sites', 'activities', 'shopping', 'inspirations'];
+// Single-city site: Sites live at /<slug>, next to the section pages, so their names are reserved.
+export const RESERVED_SLUGS = ['explore', 'guides', 'sites', 'activities', 'shopping', 'inspirations', 'districts', 'food-and-drink', 'day-trips', 'events', 'plan', 'about', 'how-it-works', 'privacy', 'write', 'credits', 'search', 'krakow', 'cities', 'ask', 'maps', 'photos', 'audio'];
 
 // A fact = one checkable value with where it came from and when it was checked.
 // The Freshness Monitor re-checks facts; the Reviewer blocks facts without a source.
@@ -39,14 +40,14 @@ const geoPoint = z.object({
 
 // A photo with its licence trail. Rules: the `photos` skill.
 // Only stock or open-licence photos (Pexels, Wikimedia Commons) or our own. Never AI images of real places.
-const LICENSES = ['pexels', 'cc0', 'cc-by-2.0', 'cc-by-3.0', 'cc-by-4.0', 'cc-by-sa-2.0', 'cc-by-sa-3.0', 'cc-by-sa-4.0', 'public-domain', 'own'] as const;
+const LICENSES = ['pexels', 'unsplash', 'cc0', 'cc-by-2.0', 'cc-by-3.0', 'cc-by-4.0', 'cc-by-sa-2.0', 'cc-by-sa-3.0', 'cc-by-sa-4.0', 'public-domain', 'own'] as const;
 export const photo = z
   .object({
     file: z.string().min(1), // path under public/ or an R2 URL
     alt: z.string().min(10).max(160), // what is in the picture, for screen readers
     credit: z.string().min(1), // shown under the photo: "Photographer / Pexels"
     creditUrl: z.string().url().optional(), // photographer profile
-    source: z.enum(['pexels', 'wikimedia', 'own']),
+    source: z.enum(['pexels', 'wikimedia', 'unsplash', 'own']),
     sourceUrl: z.string().url().optional(), // the photo's own page (not a search page)
     license: z.enum(LICENSES),
     checked: z.coerce.date(), // the day the licence and the place were confirmed
@@ -344,4 +345,49 @@ const inspirations = defineCollection({
     .refine((d) => !['story', 'list'].includes(d.type) || (d.description && d.body), { message: 'stories and lists need `description` and `body`' }),
 });
 
-export const collections = { cities, cityGuides, sites, explore, guides, places, inspirations };
+const row = z.object({ icon: z.string(), label: z.string(), value: z.string() });
+
+// Kraków handbook sections (districts, day trips, food, events, plan): one file per city.
+const handbook = defineCollection({
+  loader: glob({ pattern: '*/handbook.yaml', base: `${CONTENT}/cities`, generateId: ({ entry }) => entry.split('/')[0] }),
+  schema: z.object({
+    city: reference('cities'),
+    updated: z.coerce.date(),
+    districts: z.array(
+      z.object({
+        slug: z.string().regex(/^[a-z0-9-]+$/),
+        name: z.string(),
+        localName: z.string(),
+        status: z.enum(['live', 'in-progress']),
+        card: z.string(),
+        lead: z.string().optional(),
+        areas: z.array(z.string()).default([]),
+        sites: z.array(z.string()).default([]),
+        facts: z.record(z.string(), fact).default({}),
+      }),
+    ),
+    dayTrips: z.array(
+      z.object({ slug: z.string(), name: z.string(), overline: z.string(), guide: z.string().optional(), photo: z.string(), rows: z.array(row).default([]) }),
+    ),
+    dishes: z.array(z.object({ name: z.string(), overline: z.string(), body: z.string(), where: z.string(), photo: z.string() })),
+    events: z.array(
+      z.object({
+        slug: z.string(),
+        name: z.string(),
+        area: z.string(),
+        season: z.enum(['december', 'every-year']),
+        when: z.string(),
+        body: z.string(),
+        photo: z.string(),
+        fact: fact.optional(),
+      }),
+    ),
+    plan: z.object({
+      days: z.array(z.object({ overline: z.string(), title: z.string(), link: z.object({ label: z.string(), href: z.string() }), photo: z.string(), rows: z.array(row) })),
+      around: z.array(z.object({ icon: z.string(), overline: z.string(), title: z.string(), body: z.string() })),
+      when: z.array(z.object({ icon: z.string(), overline: z.string(), title: z.string(), body: z.string() })),
+    }),
+  }),
+});
+
+export const collections = { cities, cityGuides, sites, explore, guides, places, inspirations, handbook };

@@ -1,0 +1,10 @@
+# Single-city IA (approved 2026-12-17): Kraków is the home page, paths have no /krakow prefix.
+# Workers Static Assets read this file from dist/. Specific rules first.
+/krakow / 301
+/krakow/ / 301
+/krakow/explore/:variant /explore/:variant 301
+/krakow/guides /guides 301
+/krakow/guides/:slug /guides/:slug 301
+/krakow/:site /:site 301
+/cities / 301
+/ask / 301

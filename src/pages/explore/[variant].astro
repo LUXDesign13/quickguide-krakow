@@ -4,17 +4,17 @@
 // All text is in the HTML (SEO, no-JS); the script only selects a site (#site-N) and syncs carousel, list and map.
 // Each selected site shows its audio track(s) when the MP3 exists (Audio / Player, compact).
 import { getCollection, render } from 'astro:content';
-import Base from '../../../layouts/Base.astro';
-import Icon from '../../../components/Icon.astro';
-import Photo from '../../../components/Photo.astro';
-import SchematicMap from '../../../components/SchematicMap.astro';
-import GeoMap from '../../../components/GeoMap.astro';
-import AudioPlayer from '../../../components/AudioPlayer.astro';
-import { firstPhoto, getCity, getPlacesNear, getSites, PLACE_KIND } from '../../../lib/data';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import SchematicMap from '../../components/SchematicMap.astro';
+import GeoMap from '../../components/GeoMap.astro';
+import AudioPlayer from '../../components/AudioPlayer.astro';
+import { firstPhoto, getCity, getPlacesNear, getSites, PLACE_KIND } from '../../lib/data';
 
 export async function getStaticPaths() {
   const variants = await getCollection('explore');
-  return variants.map((v) => ({ params: { city: v.data.city.id, variant: v.data.variant }, props: { explore: v } }));
+  return variants.map((v) => ({ params: { variant: v.data.variant }, props: { explore: v } }));
 }
 
 const { explore } = Astro.props;
@@ -82,7 +82,7 @@ const jsonLd = {
     itemListElement: ordered.map((o) => ({
       '@type': 'ListItem',
       position: o.n,
-      item: { '@type': 'TouristAttraction', name: o.site.data.name, url: `https://quickguide.app/${cityId}/${o.site.data.slug}` },
+      item: { '@type': 'TouristAttraction', name: o.site.data.name, url: `https://quickguide.app/${o.site.data.slug}` },
     })),
   },
 };
@@ -91,7 +91,7 @@ const jsonLd = {
 <Base title={`Explore ${name}: ${d.title}`} description={d.summary.slice(0, 155)} jsonLd={jsonLd} bare>
   <div class="xapp" data-explore data-total={total}>
     <header class="xh">
-      <a class="xh-back" href={`/${cityId}`}><Icon name="arrow-left" size={20} /><span class="desktop-text">{name}</span><span class="visually-hidden mobile-only">{name} City Guide</span></a>
+      <a class="xh-back" href="/"><Icon name="arrow-left" size={20} /><span class="desktop-text">{name}</span><span class="visually-hidden mobile-only">{name} City Guide</span></a>
       <div class="xh-title">
         <h1 class="xh-h1"><span class="desktop-text">Explore {name} · {shortTitle}</span><span class="mobile-text">{shortTitle} · <span data-current-n>1</span> of {total}</span></h1>
       </div>
@@ -169,7 +169,7 @@ const jsonLd = {
                 <span class="s-photo"><Photo photo={firstPhoto(o.site)} credit={false} /></span>
                 <div class="s-text">
                   <p class="overline s-over"><span class="s-visited">Visited · </span><span class="s-skipped">Not today · </span>{PRIORITY[o.priority]}</p>
-                  <h2 class="s-name"><a href={`/${cityId}/${o.site.data.slug}`}>{o.site.data.name}</a></h2>
+                  <h2 class="s-name"><a href={`/${o.site.data.slug}`}>{o.site.data.name}</a></h2>
                   {o.site.data.timeToAllow && <p class="s-meta">{o.site.data.timeToAllow}</p>}
                   <p class="s-next">
                     <Icon name="info" size={14} />
@@ -206,7 +206,7 @@ const jsonLd = {
                     </div>
                   )}
                   <p class="s-links">
-                    <a href={`/${cityId}/${o.site.data.slug}`}><Icon name="headphones" size={18} />Open the site page</a>
+                    <a href={`/${o.site.data.slug}`}><Icon name="headphones" size={18} />Open the site page</a>
                     <a href={mapsUrl(o.site.data.officialName ?? o.site.data.name)} rel="noopener"><Icon name="navigation" size={18} />Open in Maps</a>
                   </p>
                   <p class:list={['s-leg', { 'has-wnext': o.nextSite }]}>{o.nextName ? `Next: ${o.nextName}${o.next ? ` · ${o.next.text}` : ''}` : 'Last site on the route'}</p>
@@ -242,7 +242,7 @@ const jsonLd = {
                     <span class="more-photo"><Photo /></span>
                     <span class="more-text">
                       <span class="overline">Not on the route{p.area ? ` · ${p.area}` : ''}</span>
-                      {p.site ? <a class="more-name" href={`/${cityId}/${p.site}`}>{p.name}</a> : <span class="more-name">{p.name}</span>}
+                      {p.site ? <a class="more-name" href={`/${p.site}`}>{p.name}</a> : <span class="more-name">{p.name}</span>}
                       <span class="caption">{p.distanceLabel ? `${p.distanceLabel} from site ${p.stopN}` : `Near site ${p.stopN}`}</span>
                     </span>
                     <a class="more-maps" href={mapsUrl(p.name)} rel="noopener" aria-label={`Open ${p.name} in Maps`}><Icon name="navigation" size={18} /></a>
@@ -261,7 +261,7 @@ const jsonLd = {
             <div><dt>on foot</dt><dd>{d.totals.distance.replace(/ on foot$/, '')}</dd></div>
             <div><dt>of audio</dt><dd>{audioTotal}</dd></div>
           </dl>
-          <a class="btn btn-primary finish-btn" href={`/${cityId}`}><Icon name="arrow-left" size={18} />Back to the {name} guide</a>
+          <a class="btn btn-primary finish-btn" href="/"><Icon name="arrow-left" size={18} />Back to the {name} handbook</a>
         </section>
       </div>
 
@@ -802,7 +802,7 @@ const jsonLd = {
   .gal-dots :global(i) { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); }
   .gal-dots :global(i.on) { width: 8px; height: 8px; background: var(--qg-color-text-inverse); }
   .gal-thumb.on { opacity: 1; box-shadow: 0 0 0 2px var(--qg-color-bg-inverse), 0 0 0 4px var(--qg-color-accent-sun); }
-  .gal-num { position: absolute; left: 4px; top: 4px; min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: var(--qg-radius-full); background: rgba(8, 13, 26, 0.6); color: var(--qg-color-text-inverse); font-size: 12px; font-weight: 600; }
+  .gal-num { position: absolute; left: 4px; top: 4px; min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: var(--qg-radius-full); background: rgba(35, 28, 24, 0.6); color: var(--qg-color-text-inverse); font-size: 12px; font-weight: 600; }
   .gal-thumb.on .gal-num { background: var(--qg-color-accent-sun); }
   .gal-next { display: flex; align-items: center; justify-content: space-between; gap: var(--qg-spacing-8); margin: var(--qg-spacing-16) var(--qg-spacing-16) 0; min-height: 48px; padding: var(--qg-spacing-10) var(--qg-spacing-12) var(--qg-spacing-10) var(--qg-spacing-16); border: 0; border-radius: var(--qg-radius-full); background: var(--qg-color-overlay-glass); color: var(--qg-color-text-inverse); font: 600 14px/1.3 var(--qg-font-body); text-align: left; cursor: pointer; }
   .gal-next[hidden] { display: none; }
@@ -888,7 +888,7 @@ const jsonLd = {
     .js .xlist.show-all .stop.selected { padding: var(--qg-spacing-12); background: var(--qg-color-bg-sky); }
     .s-gal { display: none; }
     .js .stop.selected .s-gal { display: block; grid-column: 1 / -1; position: relative; height: 190px; margin-top: var(--qg-spacing-12); padding: 0; border: 0; border-radius: var(--qg-radius-lg); overflow: hidden; cursor: zoom-in; background: var(--qg-color-bg-surface); }
-    .s-gal-count { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: var(--qg-spacing-6); padding: 4px 10px; border-radius: var(--qg-radius-full); background: rgba(8, 13, 26, 0.6); color: var(--qg-color-text-inverse); font-size: 12px; font-weight: 600; line-height: 1.3; }
+    .s-gal-count { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: var(--qg-spacing-6); padding: 4px 10px; border-radius: var(--qg-radius-full); background: rgba(35, 28, 24, 0.6); color: var(--qg-color-text-inverse); font-size: 12px; font-weight: 600; line-height: 1.3; }
     .s-leg.has-wnext { display: none; }
     .s-wnext { display: grid; gap: var(--qg-spacing-8); margin-top: var(--qg-spacing-8); }
     .s-wnext-over { color: var(--qg-color-text-secondary); }

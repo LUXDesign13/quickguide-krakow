@@ -5,18 +5,18 @@ import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 
 const find = [
-  { title: 'Top sites', text: 'The places most people come for, and a few they miss.' },
-  { title: 'Food & shopping', text: 'When and where locals eat, and shops worth a visit.' },
-  { title: 'Practical tips', text: 'Tickets, closing days, getting in and getting around.' },
-  { title: 'Explore', text: 'Every site on one map, with a short audio story.' },
+  { title: 'Sites', text: 'One page per Site: what to see, tickets, hours and a short story.' },
+  { title: 'Explore', text: 'A walk with every Site on one map, and audio at each one.' },
+  { title: 'Districts and food', text: 'What each part of the city is like, what to eat and where.' },
+  { title: 'Day trips and events', text: 'The salt mine, the memorial, the mountains, and what is on this month.' },
 ];
 ---
 
-<Base title="About QuickGuide" description="QuickGuide makes free city guides to Europe's most visited cities, with a map and short audio stories. No app, no sign-up.">
+<Base title="About QuickGuide Kraków" description="QuickGuide Kraków is a free, modern Kraków handbook: Sites, a walk with audio and a map, districts, food, day trips and events. No app, no sign-up.">
   <section class="container page-top split-hero">
     <div class="copy">
-      <h1 class="display-l">About QuickGuide</h1>
-      <p class="lead">QuickGuide is a free guide to Europe’s most visited cities. One page per city tells you what is worth seeing, where to eat and shop, and the practical things that save you time. Explore puts every site on one map, with a short story and audio at each one.</p>
+      <h1 class="display-l">The modern Kraków handbook</h1>
+      <p class="lead">QuickGuide Kraków is a free handbook to the city, for a weekend or a longer stay. It tells you what is worth seeing, how the districts differ, what to eat, and the practical things that save you time. Explore puts every Site on one map, with a short story and audio at each one.</p>
     </div>
     <Photo class="split-photo" />
   </section>
@@ -47,16 +47,16 @@ const find = [
         <span class="join-text">
           <span class="overline">For writers and locals</span>
           <span class="join-name">Write for QuickGuide</span>
-          <span class="body-s muted">Know a city well? Help us write its guide.</span>
+          <span class="body-s muted">Know Kraków well? Help us write the handbook.</span>
           <span class="join-link">Apply<Icon name="arrow-right" size={16} /></span>
         </span>
       </a>
-      <a class="join-card" href="/ask">
+      <a class="join-card" href="https://quickguide.app">
         <span class="join-text">
-          <span class="overline">For travelers</span>
-          <span class="join-name">Ask for a new city</span>
-          <span class="body-s muted">Tell us which city you want next.</span>
-          <span class="join-link">Open the form<Icon name="arrow-right" size={16} /></span>
+          <span class="overline">Other cities</span>
+          <span class="join-name">QuickGuide for other European cities</span>
+          <span class="body-s muted">The same kind of guide for more cities, at quickguide.app.</span>
+          <span class="join-link">Open QuickGuide<Icon name="arrow-right" size={16} /></span>
         </span>
       </a>
     </div>

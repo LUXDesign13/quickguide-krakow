@@ -1,0 +1,80 @@
+---
+// Sites index (Figma 04 Desktop 48:1723, 05 Mobile 55:2197): hero with the Sites map, area chips,
+// then the Sites grouped by district in grids of Card / Square.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/k/PageHero.astro';
+import SectionHead from '../components/k/SectionHead.astro';
+import CardSquare from '../components/k/CardSquare.astro';
+import { CITY, VISIT_LABEL, firstPhoto, getExploreVariants, getHandbook, getSites, url } from '../lib/data';
+
+const hb = await getHandbook();
+const sites = (await getSites(CITY)).filter((s) => s.data.status === 'reviewed' || s.data.status === 'published');
+const walk = (await getExploreVariants(CITY))[0];
+const order = walk ? walk.data.parts.flatMap((p) => p.stops.map((s) => s.site)) : [];
+const rank = (slug: string) => (order.indexOf(slug) < 0 ? 99 : order.indexOf(slug));
+const groups = hb.districts
+  .filter((d) => d.status === 'live')
+  .map((d) => ({ d, sites: d.sites.map((s) => sites.find((x) => x.data.slug === s)).filter((s) => s !== undefined).sort((a, b) => rank(a.data.slug) - rank(b.data.slug)) }))
+  .filter((g) => g.sites.length > 0);
+const listed = new Set(groups.flatMap((g) => g.sites.map((s) => s.data.slug)));
+const other = sites.filter((s) => !listed.has(s.data.slug));
+const inside = sites.filter((s) => s.data.visit !== 'outside').length;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Sites in Kraków',
+  itemListElement: groups.flatMap((g) => g.sites).map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.data.name, url: `https://quickguide.app${url.site(s.data.slug)}` })),
+};
+---
+
+<Base title="Sites in Kraków: what to see, by district" description={`The ${sites.length} Kraków Sites in this handbook, by district: Old Town, Wawel Hill, Kazimierz and Podgórze. Tickets, hours and a short story for each.`} jsonLd={jsonLd} back={{ href: '/', label: 'Kraków', title: 'Sites' }}>
+  <PageHero
+    crumbs={[{ href: '/', label: 'Kraków' }, { label: 'Sites' }]}
+    title="Sites in Kraków"
+    lead="Castles, churches, squares, synagogues and museums, grouped by district. Each Site has tickets, hours and a short story."
+    glance={[
+      { value: String(sites.length), label: 'Sites' },
+      { value: String(groups.length), label: 'districts' },
+      { value: String(inside), label: 'to go inside' },
+    ]}
+    map="sites"
+    mapAlt="Illustrated map of central Kraków with photo cards of Sites"
+  />
+
+  <nav class="container k-section area-nav" aria-label="Districts">
+    <ul class="chip-row">
+      {groups.map((g) => <li><a class="chip" href={`#${g.d.slug}`}>{g.d.name}</a></li>)}
+    </ul>
+  </nav>
+
+  {
+    groups.map((g) => (
+      <section class="container group" id={g.d.slug} aria-labelledby={`${g.d.slug}-title`}>
+        <SectionHead id={`${g.d.slug}-title`} title={g.d.name} sub={g.d.card} link={{ href: url.district(g.d.slug), label: `About ${g.d.name}` }} />
+        <div class="grid-4">
+          {g.sites.map((s) => (
+            <CardSquare href={url.site(s.data.slug)} photo={firstPhoto(s)} overline={s.data.area} title={s.data.name} body={s.data.hook} meta={[VISIT_LABEL[s.data.visit], s.data.timeToAllow].filter(Boolean).join(' · ')} />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+
+  {
+    other.length > 0 && (
+      <section class="container group" aria-labelledby="other-title">
+        <SectionHead id="other-title" title="More Sites" />
+        <div class="grid-4">
+          {other.map((s) => <CardSquare href={url.site(s.data.slug)} photo={firstPhoto(s)} overline={s.data.area} title={s.data.name} meta={VISIT_LABEL[s.data.visit]} />)}
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .area-nav { padding-top: var(--qg-spacing-24); }
+  .group { padding-top: var(--qg-spacing-64); scroll-margin-top: var(--qg-spacing-24); }
+  @media (max-width: 720px) { .group { padding-top: var(--qg-spacing-40); } }
+</style>

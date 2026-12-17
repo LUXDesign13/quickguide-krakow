@@ -8,13 +8,13 @@ import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 
 // Pages marked noindex must not be in the sitemap either (checked by `npm run audit:seo`).
-const NOINDEX_PAGES = new Set(['/how-it-works', '/ask', '/write', '/privacy', '/credits', '/404']);
+const NOINDEX_PAGES = new Set(['/how-it-works', '/write', '/privacy', '/credits', '/search', '/404']);
 // Stub Site pages are noindex until they get real text (status: stub in their front matter).
 for (const city of existsSync('content/cities') ? readdirSync('content/cities') : []) {
   const dir = `content/cities/${city}/sites`;
   if (!existsSync(dir)) continue;
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
-    if (/^status:\s*stub\s*$/m.test(readFileSync(`${dir}/${file}`, 'utf8'))) NOINDEX_PAGES.add(`/${city}/${file.replace(/\.md$/, '')}`);
+    if (/^status:\s*stub\s*$/m.test(readFileSync(`${dir}/${file}`, 'utf8'))) NOINDEX_PAGES.add(`/${file.replace(/\.md$/, '')}`); // single-city IA: Sites live at /<slug>
   }
 }
 

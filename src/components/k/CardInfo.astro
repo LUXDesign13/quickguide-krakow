@@ -1,0 +1,28 @@
+---
+// Card / Info (Figma 52:10196): white, hairline border, radius 20, brick icon on a light tile, overline, title, text.
+import Icon from '../Icon.astro';
+interface Props {
+  icon: string;
+  overline?: string;
+  title: string;
+  body: string;
+  link?: { href: string; label: string };
+}
+const { icon, overline, title, body, link } = Astro.props;
+---
+
+<div class="info">
+  <span class="info-icon" aria-hidden="true"><Icon name={icon as any} size={22} /></span>
+  {overline && <p class="overline patina">{overline}</p>}
+  <h3 class="title-m">{title}</h3>
+  <p class="body-s muted">{body}</p>
+  {link && <a class="more-link" href={link.href}>{link.label}<Icon name="arrow-right" size={18} /></a>}
+</div>
+
+<style>
+  .info { display: grid; gap: var(--qg-spacing-8); align-content: start; padding: var(--qg-spacing-24); border: 1px solid var(--qg-color-border-default); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-page); }
+  .info-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: var(--qg-spacing-8); border-radius: var(--qg-radius-sm); background: var(--qg-color-bg-warm-2); color: var(--qg-color-accent-sun); }
+  .overline.patina { color: var(--qg-color-text-patina); }
+  h3 { font-family: var(--qg-font-body); }
+  .more-link { margin-top: var(--qg-spacing-4); }
+</style>

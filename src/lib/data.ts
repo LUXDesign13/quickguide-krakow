@@ -1,5 +1,32 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 
+/** The one city of this site. All pages are Kraków pages; URLs have no /krakow prefix. */
+export const CITY = 'krakow';
+
+/** Public URLs of the single-city IA (approved 2026-12-17). Old /krakow/... paths redirect here (public/_redirects). */
+export const url = {
+  home: '/',
+  site: (slug: string) => `/${slug}`,
+  sites: '/sites',
+  explore: (variant?: string) => (variant ? `/explore/${variant}` : '/explore'),
+  districts: '/districts',
+  district: (slug: string) => `/districts/${slug}`,
+  food: '/food-and-drink',
+  dayTrips: '/day-trips',
+  events: '/events',
+  plan: '/plan',
+  guides: '/guides',
+  guide: (slug: string) => `/guides/${slug}`,
+  inspirations: '/inspirations',
+};
+
+/** Handbook sections (districts, day trips, food, events, plan) for the city. */
+export async function getHandbook(cityId = CITY) {
+  const h = await getEntry('handbook', cityId);
+  if (!h) throw new Error(`content/cities/${cityId}/handbook.yaml is missing`);
+  return h.data;
+}
+
 export type Site = CollectionEntry<'sites'>;
 export type City = CollectionEntry<'cities'>;
 
@@ -109,7 +136,7 @@ export async function getGuideCards(cityId?: string): Promise<GuideCard[]> {
       const linked = g.data.sites.map((s) => sites.find((x) => x.data.city.id === c.id && x.data.slug === s)).filter((s): s is Site => !!s);
       const sitePhoto = linked.find((s) => firstPhoto(s));
       out.push({
-        id: g.id, slug: g.data.slug, type: g.data.type, href: `/${c.id}/guides/${g.data.slug}`,
+        id: g.id, slug: g.data.slug, type: g.data.type, href: url.guide(g.data.slug),
         cityId: c.id, cityName: c.data.name, country: c.data.country,
         title: g.data.title, teaser: g.data.teaser, lead: firstSentences(g.data.shortAnswer, 60),
         readMinutes: g.data.readMinutes, area: linked[0]?.data.area,
@@ -154,7 +181,7 @@ export async function getInspirationCards(cityId?: string): Promise<InspirationC
       const site = sites.find((s) => s.data.city.id === c.id && s.data.slug === d.audio!.site);
       const track = site?.data.audio.find((t) => t.track === d.audio!.track);
       if (!site || !track?.file) throw new Error(`Inspiration ${i.id}: audio ${d.audio.site}/${d.audio.track} has no published file`);
-      audio = { file: track.file, seconds: track.seconds, title: d.type === 'audio' ? d.title : (track.title ?? site.data.name), siteHref: `/${c.id}/${site.data.slug}`, siteName: site.data.name };
+      audio = { file: track.file, seconds: track.seconds, title: d.type === 'audio' ? d.title : (track.title ?? site.data.name), siteHref: url.site(site.data.slug), siteName: site.data.name };
     }
     const audioSite = d.audio ? sites.find((s) => s.data.city.id === c.id && s.data.slug === d.audio!.site) : undefined;
     const mins = audio?.seconds ? Math.max(1, Math.round(audio.seconds / 60)) : undefined;
@@ -188,7 +215,6 @@ export function firstPhoto(entry: { data: { photos?: { file: string; alt: string
   return entry.data.photos?.[0] ?? null;
 }
 
-type PhotoData = { file: string; alt: string; credit: string; creditUrl?: string; source: string; sourceUrl?: string; license: string };
 
 /** Licence names and deeds, for credits (photos skill: credit author, licence and link it). */
 export const LICENSE_INFO: Record<string, { label: string; url?: string }> = {
@@ -201,22 +227,20 @@ export const LICENSE_INFO: Record<string, { label: string; url?: string }> = {
   'cc-by-sa-2.0': { label: 'CC BY-SA 2.0', url: 'https://creativecommons.org/licenses/by-sa/2.0/' },
   'cc-by-sa-3.0': { label: 'CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0/' },
   'cc-by-sa-4.0': { label: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
-  own: { label: 'QuickGuide' },
+  own: { label: 'Own photo, all rights reserved' },
+  unsplash: { label: 'Unsplash License', url: 'https://unsplash.com/license' },
 };
 
 /** Every photo shown on the site, with where it is used: for /credits. */
-export async function getPhotoCredits(): Promise<{ used: string; href: string; photo: PhotoData }[]> {
-  const { HOME_HERO_PARTS } = await import('./home-hero');
-  const out: { used: string; href: string; photo: PhotoData }[] = HOME_HERO_PARTS.map(({ used, href, photo }) => ({ used, href, photo }));
-  for (const c of await getCities()) for (const p of c.data.photos) out.push({ used: c.data.name, href: '/cities', photo: p });
-  for (const g of await getCollection('cityGuides')) {
-    const city = await getCity(g.data.city.id);
-    for (const p of g.data.photos) out.push({ used: `${city?.data.name ?? g.id} City Guide`, href: `/${g.data.city.id}`, photo: p });
-  }
+export async function getPhotoCredits(): Promise<{ used: string; href: string; photo: { file: string; alt: string; credit: string; creditUrl?: string; license?: string; sourceUrl?: string } }[]> {
+  const { PHOTOS } = await import('./photos');
+  const out: { used: string; href: string; photo: { file: string; alt: string; credit: string; creditUrl?: string; license?: string; sourceUrl?: string } }[] = [];
+  for (const g of await getCollection('cityGuides')) for (const p of g.data.photos) out.push({ used: 'Kraków handbook', href: '/', photo: p });
   for (const s of await getCollection('sites')) {
     if (s.data.status === 'stub') continue;
-    for (const p of s.data.photos) out.push({ used: s.data.name, href: `/${s.data.city.id}/${s.data.slug}`, photo: p });
+    for (const p of s.data.photos) out.push({ used: s.data.name, href: url.site(s.data.slug), photo: p });
   }
+  for (const [, p] of Object.entries(PHOTOS)) out.push({ used: 'Section pages', href: '/', photo: { ...p, license: p.credit.endsWith('/ Unsplash') ? 'unsplash' : 'own', sourceUrl: p.creditUrl } });
   return out;
 }
 
