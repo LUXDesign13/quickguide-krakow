@@ -5,8 +5,8 @@ type: eat-and-shop
 status: draft
 title: "Obwarzanek krakowski: Kraków's ring bread"
 description: "Kraków's obwarzanek: a boiled, baked ring of bread first recorded in 1394. Its name has been EU-protected since 2010."
-question: "What is the obwarzanek sold in Kraków, and how is it different from a bagel or pretzel?"
-shortAnswer: "The obwarzanek krakowski is a twisted ring of dough, boiled and then baked, 12–17 cm across. A royal court account from 1394 is the earliest record. Since 2010 the name is an EU Protected Geographical Indication. Only bakers in Kraków and two nearby counties may use it."
+question: "What is the obwarzanek sold in Kraków, and where does it come from?"
+shortAnswer: "The obwarzanek krakowski is a twisted ring of dough, boiled and then baked, 12–17 cm across. A royal court account from 1394 is the earliest record. Since 2010 the name has been an EU Protected Geographical Indication. Only bakers in Kraków and two nearby counties may use it."
 updated: 2026-12-17
 sites: [main-market-square, florian-gate-and-barbican]
 readMinutes: 4
@@ -53,11 +53,33 @@ facts:
     status: verified-online
     note: "Jan Olbracht is John I Albert in English."
   guild1611:
-    value: "In 1611 the bakers' guild adopted a resolution giving it control over obwarzanki sales in the city. A resolution of Jan 22, 1802 let each baker bake obwarzanki in turn, chosen by lottery."
+    value: "In 1611 the bakers' guild adopted a resolution giving it control over obwarzanki sales in the city and the choice of sellers. A resolution of Jan 22, 1802 let each baker bake obwarzanki when his turn came. From 1843 the turns were drawn by lottery."
     source: "https://www.infor.pl/download/site/pl/oj/2010/c_038/c_03820100216pl00080012.pdf"
     checked: 2026-12-17
     status: verified-online
-    note: "The source says the lottery was held in 1843 and appears to have ended around 1849. Not used in prose."
+    note: "The source dates the lottery from 1843, planned to run to 1849."
+  salesHistory:
+    value: "Obwarzanki were sold from stalls (jatki) that opened before 6:00 so residents had fresh bread in the morning. In the 1950s they were sold from wicker baskets."
+    source: "https://www.infor.pl/download/site/pl/oj/2010/c_038/c_03820100216pl00080012.pdf"
+    checked: 2026-12-17
+    status: verified-online
+  carts:
+    value: "Today obwarzanki are sold in shops, bakeries and from street carts. The 2010 document counts about 170–180 obwarzanek carts in Kraków."
+    source: "https://www.infor.pl/download/site/pl/oj/2010/c_038/c_03820100216pl00080012.pdf"
+    checked: 2026-12-17
+    status: verified-online
+    note: "Count from the Feb 2010 single document; no newer official count found."
+  freshness:
+    value: "An obwarzanek stays fresh for only a few hours."
+    source: "https://www.infor.pl/download/site/pl/oj/2010/c_038/c_03820100216pl00080012.pdf"
+    checked: 2026-12-17
+    status: verified-online
+  charter1257:
+    value: "The 1257 town charter of Kraków is the first record of the bakers' right to sell bread in the city."
+    source: "https://www.gov.pl/web/rolnictwo/obwarzanek-krakowski"
+    checked: 2026-12-17
+    status: verified-online
+    note: "Confirmed by the reviewer on 2026-12-17 from the gov.pl page."
   exploreSnack:
     value: "The one-day Explore has a snack slot at about 8:45 near the Main Market Square."
     source: null
@@ -66,13 +88,13 @@ facts:
     note: "From content/cities/krakow/explore/one-day.yaml (along the way, kind Snack). Map-based plan, not walked."
 faq:
   - q: "What is an obwarzanek?"
-    a: "It is a ring of twisted dough that is boiled and then baked. It is usually oval, 12–17 cm across and 80–120 g. The color runs from light gold to light brown. Since 2010 the name obwarzanek krakowski is an EU Protected Geographical Indication."
+    a: "It is a ring of twisted dough that is boiled and then baked. It is usually oval, 12–17 cm across and 80–120 g. The color runs from light gold to light brown. Since 2010 the name obwarzanek krakowski has been an EU Protected Geographical Indication."
   - q: "Where can obwarzanek krakowski be made?"
     a: "The protected ring may be made in the city of Kraków and in the Kraków and Wieliczka counties. Both are in Lesser Poland Voivodeship. A ring baked elsewhere can be a similar bread, but it cannot carry the name obwarzanek krakowski."
-  - q: "How much does an obwarzanek cost?"
-    a: "This guide gives no price, because no official or primary source sets one. Sellers set their own, and prices can change. Read the sign on the cart or the bakery counter, or ask the seller before you pay."
+  - q: "Where do you buy obwarzanek in Kraków?"
+    a: "Buy it from a street cart, a bakery or a shop. Carts are the classic way: the 2010 EU document counted about 170–180 of them in Kraków. It stays fresh for only a few hours. Buy it in the morning and eat it the same day."
   - q: "Which topping should I choose?"
-    a: "The EU specification lists salt, sesame, poppy seed, black cumin, spice and herb mixes, cheese and onion, and allows others. Poppy seed, sesame and salt are the three the Polish Ministry of Agriculture names. Ask which toppings the seller has."
+    a: "Start with poppy seed or salt for a first try. The EU specification lists salt, sesame, poppy seed, black cumin, spice and herb mixes, cheese and onion, and allows others. Poppy seed, sesame and salt are the three the Polish Ministry of Agriculture names."
 sources:
   - title: "EUR-Lex: Commission Regulation (EU) No 977/2010 entering Obwarzanek krakowski in the register"
     url: "https://eur-lex.europa.eu/eli/reg/2010/977/oj/eng"
@@ -88,32 +110,32 @@ An obwarzanek (ob-vah-ZHAH-nek) is a ring of twisted dough, usually oval with a 
 
 The dough is dipped in water of at least 90 °C and boiled until it floats. Then it gets its topping and goes into the oven. The boiling gives the crumb its texture and gives the bread its name.
 
-The EU rules list the usual toppings: salt, sesame, poppy seed, black cumin, spice mixes, cheese and onion. Salt is the local one. According to the Polish Ministry of Agriculture, it comes from Kłodawa, Wieliczka and Bochnia. Ask the seller what is on offer.
+The EU rules list the usual toppings: salt, sesame, poppy seed, black cumin, spice mixes, cheese and onion. The salt is Polish. It comes from Kłodawa, Wieliczka and Bochnia, according to the Polish Ministry of Agriculture.
 
 ## A record from 1394
 
-The earliest written trace is a court account dated March 2, 1394. It belongs to King Władysław Jagiełło and Queen Jadwiga. One line pays 1 grosz "pro circulis obrzanky" for the queen: for the rings.
+The bakers' right to sell bread dates from Kraków's town charter of 1257, says the Polish Ministry of Agriculture. The first written trace of the ring itself is a court account dated March 2, 1394. It belongs to King Władysław Jagiełło and Queen Jadwiga. One line pays 1 grosz "pro circulis obrzanky" for the queen: for the rings.
 
 In 1496 King Jan Olbracht (John I Albert) gave Kraków bakers a privilege. Outsiders could no longer bake white bread, obwarzanki included. Later kings renewed it, and the last to do so was Jan III Sobieski.
 
-The bakers then fought over who could sell the rings. In 1611 their guild took control of the sales. A resolution of Jan 22, 1802 let each baker bake obwarzanki in turn, picked by lottery.
+In 1611 the bakers' guild took control of obwarzanki sales in the city and chose the sellers. A resolution of Jan 22, 1802 let each baker bake obwarzanki when his turn came. From 1843 the turns were drawn by lottery.
 
-A ring you buy today is the same kind of bread those rules were written for. It is boiled, then baked, and sold by the piece.
+Those guild rules ended long ago. The rings still sell on the street, from carts instead of stalls.
+
+## How Kraków sells it today
+
+The ring has always been a morning bread. Old stalls, called jatki, opened before 6:00 so residents had fresh obwarzanki for breakfast. In the 1950s sellers carried them in wicker baskets.
+
+Today you buy one in a shop, a bakery or from a street cart. The 2010 EU document counted about 170–180 carts in Kraków. Freshness is the catch: an obwarzanek stays fresh for only a few hours. Eat it the same day.
 
 ## The protected name
 
-Since 2010 the name is protected in the EU. Commission Regulation (EU) No 977/2010 of Oct 29, 2010 entered "Obwarzanek krakowski" as a Protected Geographical Indication. It took effect on Nov 19, 2010.
+Since 2010 the name has been protected in the EU. Commission Regulation (EU) No 977/2010 of Oct 29, 2010 entered "Obwarzanek krakowski" as a Protected Geographical Indication. It took effect on Nov 19, 2010.
 
-The name may be used for rings made in the city of Kraków and in the Kraków and Wieliczka counties. A ring from a bakery outside that area is a different bread, whatever its shape.
-
-## Where to try one on your walk
-
-Look for a seller as you walk the Old Town. Buy one warm if you can, and eat it as you go. Pick one topping per ring and you can compare two or three on one stroll.
-
-You do not need a plan. The ring is a snack, not a meal.
+The name may be used for rings made in the city of Kraków and in the Kraków and Wieliczka counties. A ring baked outside that area cannot be sold as obwarzanek krakowski, whatever its shape.
 
 ## Do it in Explore
 
-The [one-day Explore](/krakow/explore/one-day) leaves a snack slot at about 8:45 near the [Main Market Square](/krakow/main-market-square). That is a map-based estimate, not a timed visit. The walk starts earlier at the [Florian Gate and Barbican](/krakow/florian-gate-and-barbican), with a coffee stop planned there. Eat your obwarzanek on the way from the gate to the square.
+The [one-day Explore](/krakow/explore/one-day) leaves a snack slot at about 8:45 near the [Main Market Square](/krakow/main-market-square). That is a map-based estimate, not a timed visit. The walk starts earlier at the [Florian Gate and Barbican](/krakow/florian-gate-and-barbican), with a coffee stop planned there.
 
-Staying a second day? Pick poppy seed on one and sesame on the other.
+Morning is the right time for this bread anyway. Look for a cart as you walk from the gate to the square, and pick poppy seed or salt.

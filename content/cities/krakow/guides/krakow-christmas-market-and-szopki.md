@@ -6,7 +6,7 @@ status: draft
 title: "Kraków Christmas market and szopki: dates, food, where"
 description: "Kraków's Christmas market on the Main Market Square runs Nov 27, 2026 to Jan 1, 2027. Where to see the szopki, the Nativity scenes of Kraków."
 question: "When and where is the Kraków Christmas market, and where do you see the szopki?"
-shortAnswer: "The Christmas market fills the Main Market Square from Nov 27, 2026 to Jan 1, 2027. It has about 100 kiosks. The szopki (Kraków Nativity scenes) are judged on the first Thursday of December. Afterward the Museum of Kraków shows them at Krzysztofory Palace, Rynek Główny 35, from December to February."
+shortAnswer: "The Christmas market fills the Main Market Square from Nov 27, 2026 to Jan 1, 2027, with about 100 kiosks. The szopki (Kraków Nativity scenes) are judged on the first Thursday of December. The Museum of Kraków then shows them at Krzysztofory Palace, Rynek Główny 35, from December to February."
 updated: 2026-12-17
 sites: [main-market-square, cloth-hall, st-marys-basilica]
 readMinutes: 5
@@ -31,7 +31,7 @@ facts:
     status: verified-online
     note: "Oscypek (grilled) and mulled wine (grzaniec) are reported by RMF24 (media, 2026-11-29), not by a city page; kept out of prose."
   marketGoods:
-    value: "Goods in the 2025 official announcement: hand-painted baubles, wreaths, candles, embroidered textiles, nativity scenes, ceramics, wooden toys, jewelry, sheepskin coats and Kraków souvenirs."
+    value: "Goods in the 2025 official announcement: hand-painted baubles, wreaths, candles, embroidered textiles, Nativity scenes, ceramics, wooden toys, wood and wool products, wooden rolling pins, leather goods, jewelry, sheepskin coats and Kraków souvenirs."
     source: "https://convention.krakow.pl/english/news_from_krakow/301316,251,komunikat,christmas_market_at_the_main_square_starting_friday.html"
     checked: 2026-12-17
     status: verified-online
@@ -121,17 +121,17 @@ facts:
     status: estimate
     note: "From content/cities/krakow/explore/one-day.yaml (totals.duration). Map-based plan, not walked."
 tip:
-  text: "The 2026 contest is over, but the winning szopki stay on show at Krzysztofory Palace into winter. Check the museum page for this season's hours."
+  text: "Missed the Dec 3 contest? The entries go on show at Krzysztofory Palace on the Main Market Square, from December to February."
   about: "Krzysztofory Palace"
 faq:
   - q: "When is the Kraków Christmas market in 2026?"
-    a: "It runs from Nov 27, 2026 to Jan 1, 2027 on the Main Market Square. The city lists about 100 trade and food kiosks. The city announcement gives no daily hours and no closed days. Check with the organizer, Krakowska Kongregacja Kupiecka, before Dec 24 and Jan 1."
+    a: "It runs from Nov 27, 2026 to Jan 1, 2027 on the Main Market Square. The city lists about 100 trade and food kiosks. Daily hours are not in the city announcement. Check the organizer, Krakowska Kongregacja Kupiecka, before you plan Dec 24–26 or Jan 1."
   - q: "What food do you find at the Kraków Christmas market?"
-    a: "The city lists maczanka krakowska (a pork sandwich), pierogi, sausages and highland cheeses. Sweets include hand-decorated gingerbread, roasted nuts, krówki fudge and hot chocolate. The list comes from the city's 2026 announcement."
+    a: "The city lists maczanka krakowska (a pork sandwich), pierogi, sausages and highland cheeses. For something sweet, there is hand-decorated gingerbread, roasted nuts, krówki fudge and hot chocolate. Vendors come from six countries."
   - q: "What are szopki?"
-    a: "A szopka is a Kraków Nativity scene built as a small model of the city. It shows the manger inside a structure of houses and monuments. About forty active makers build new ones each year. UNESCO listed the tradition in 2018."
+    a: "A szopka is a Kraków Nativity scene built as a small model of the city. It shows the manger inside a structure of houses and monuments. Forty of the most active makers build new ones each year. UNESCO listed the tradition in 2018."
   - q: "Where can you see the szopki in Kraków?"
-    a: "The Museum of Kraków shows the contest entries at Krzysztofory Palace, Rynek Główny 35, from December to February. Entries are set out by the Adam Mickiewicz Monument on contest day. Check the museum page for this season's hours and tickets."
+    a: "The Museum of Kraków shows the contest entries at Krzysztofory Palace, Rynek Główny 35, from December to February. On contest day, the entries stand on the steps of the Adam Mickiewicz Monument before the jury sees them."
 sources:
   - title: "City of Kraków: Christmas market returns to the Main Market Square (2026)"
     url: "https://krakow.pl/aktualnosci/346609,33,komunikat,krakow_w_swiatecznej_odslonie__jarmark_bozonarodzeniowy_wraca_na_rynek_glowny.html"
@@ -153,42 +153,44 @@ sources:
 
 ## When and where the market is
 
-The Christmas market fills the Main Market Square from Nov 27, 2026 to Jan 1, 2027. The city counts about 100 trade and food kiosks, with vendors from Poland, Lithuania, Ukraine, Slovakia, the UK and Hungary. The organizer is Krakowska Kongregacja Kupiecka.
+The Christmas market fills the Main Market Square from Nov 27, 2026 to Jan 1, 2027. The city counts about 100 trade and food kiosks. Vendors come from Poland, Lithuania, Ukraine, Slovakia, the UK and Hungary. The organizer is Krakowska Kongregacja Kupiecka.
 
-The city's announcement gives no daily hours and no closed days. Check the organizer's page before you plan Dec 24–26 or Jan 1. Don't count on the stalls then.
-
-On Dec 19 a carol procession (Korowód Kolędniczy) leaves the Barbican at 11:30. It reaches the square around 12:00. If you want carols with your walk, plan your morning in the Old Town around that procession on the 19th.
+On Dec 19 a carol procession (Korowód Kolędniczy) leaves the Barbican at 11:30. It reaches the square around 12:00. If you want carols with your walk, plan that morning in the Old Town around it.
 
 ## What to eat and buy
 
-The city's list of food is long. Look for maczanka krakowska, a pork sandwich from Kraków. There are also pierogi, sausages, highland cheeses and hot chocolate. For sweets, buy hand-decorated gingerbread (pierniki), roasted nuts or krówki, a soft fudge.
+The city's food list is long. Look for maczanka krakowska, a pork sandwich from Kraków. There are also pierogi, sausages, highland cheeses and hot chocolate. For sweets, buy hand-decorated gingerbread (pierniki), roasted nuts or krówki, a soft fudge.
 
-Last year's official announcement lists the goods: hand-painted baubles, wreaths, candles, embroidered textiles, ceramics and wooden toys. Nativity scenes are on that list too. Buy a small one here first.
+Last year's official announcement lists the goods. There are hand-painted baubles, wreaths, candles and embroidered textiles. Cooks can pick up a wooden rolling pin. For winter, look at the wool products, leather goods and sheepskin coats.
+
+Small Nativity scenes are sold too. Buy one before the museum, and you will see how far the contest pieces go beyond it.
 
 ## Where to see the szopki
 
 A szopka is a Nativity scene built as a model of Kraków. The manger sits inside a light structure of houses and monuments, and no two makers draw them alike. Figurines and lights add scenes from Kraków, Poland and the world.
 
-Szopki most often copy St Mary's Basilica. Other common models are Wawel Castle, the Cloth Hall and the Barbican. Look at the two towers of St Mary's on the square, then look for them again in the miniatures. The big ones reach 2 m high.
+Szopki most often copy St Mary's Basilica. Other common models are Wawel Castle, the Cloth Hall and the Barbican. Look at the two towers of St Mary's on the square, then look for them again in the szopki. The big ones reach 2 m high.
 
 The contest is on the first Thursday of December. In 2026 that was Dec 3, the 84th contest. Makers set their szopki out on the steps of the Adam Mickiewicz Monument. A jury then judges them at Krzysztofory Palace.
 
-Miss the day? The Museum of Kraków shows the scenes at Krzysztofory Palace, Rynek Główny 35, from December to February. The museum buys the finest ones for its collection. The page on its site still shows last season's dates, hours and prices, so open it before you go.
+Missed the day? The Museum of Kraków shows the entries at Krzysztofory Palace, Rynek Główny 35, from December to February. After each show, the museum buys the finest for its collection.
 
 ## The tradition behind the szopki
 
-The szopka began in the 19th century. Part of its start was money: bricklayers from Kraków's suburbs built nativity scenes for winter income. They carried them from house to house. After World War I the custom faded.
+The szopka began in the 19th century. Part of its start was money: bricklayers from Kraków's suburbs built Nativity scenes for winter income. They carried them from house to house. After World War I the custom faded.
 
 In 1937 Jerzy Dobrzycki, who worked at the city hall, started a contest to save it. The first one was on Dec 21, 1937. The Museum of Kraków has run it since 1946. A family category began in 2018.
 
-That year UNESCO added the Nativity scene (szopka) tradition in Krakow to its Representative List. Poland's own list had it since 2014. About forty of the most active makers still build new ones every year.
+That year UNESCO added the Nativity scene (szopka) tradition in Krakow to its Representative List. Poland had listed it since 2014. Forty of the most active makers still build new ones every year.
 
 ## Before you go
 
-The Cloth Hall stands in the middle of the square. Use it as the place to meet if your group splits up in the crowd.
+Check two pages on the day you plan. The city's market announcement has the dates and the program, but no daily hours. The Museum of Kraków page covers the szopki show at Krzysztofory Palace. Both are linked under Sources.
 
-Krzysztofory Palace sets its own holiday hours. This season's closed days are not published on its page yet, so check before Christmas Eve.
+Getting there is simple: the market is the Old Town's central square. From the Barbican, walk through the Florian Gate and down Floriańska Street. The street ends on the square.
+
+The Cloth Hall stands in the middle of the square. Use it as the place to meet if your group splits up in the crowd.
 
 ## Do it in Explore
 
-Three Sites share the square with the market: the [Main Market Square](/krakow/main-market-square), [St Mary's Basilica](/krakow/st-marys-basilica) and the [Cloth Hall](/krakow/cloth-hall). Add the market to the [one-day Explore](/krakow/explore/one-day), which takes ≈ 9 h on foot. The square comes in the middle of that walk, so keep time there for the stalls.
+The market fills the [Main Market Square](/krakow/main-market-square), beside [St Mary's Basilica](/krakow/st-marys-basilica) and the [Cloth Hall](/krakow/cloth-hall). Add it to the [one-day Explore](/krakow/explore/one-day), which takes ≈ 9 h on foot. The square comes in the middle of that walk, so keep time there for the stalls.
