@@ -5,7 +5,9 @@ description: How QuickGuide picks topics for a city (what deserves a Site, Guide
 
 # Content selection and depth
 
-QuickGuide started from one walk: 15 Sites in a fixed order. A guide that readers trust covers the whole city the way a visitor thinks about it. These rules come from a study of krakowguide.info, krakowguide.pro and krakowguide.app (Dec 17, 2026), whose topics and depth the user named as the standard. We take their selection and depth. We do not take their tone, their unsourced numbers or their text (see "What we never copy").
+QuickGuide started from one walk: 15 Sites in a fixed order. A guide that readers trust covers the whole city the way a visitor thinks about it. These rules come from a study of krakowguide.info, krakowguide.pro and krakowguide.app (Dec 17, 2026), whose topics and depth the user named as the standard. We take their selection and depth. We do not take their tone or their unsourced numbers (see §6).
+
+**These sites are the user's own** (confirmed Dec 17, 2026): krakowguide.info, krakowguide.pro, krakowguide.app and the GuideXP / VoiceGuide app texts. Their text may be used as a source and reworked into our pages. It is not competitor text.
 
 For the city's current topic map, read `references/<city>-topic-map.md` (Kraków: `references/krakow-topic-map.md`).
 
@@ -64,12 +66,15 @@ These are the patterns the reference sites got right. They apply on top of `edit
 | Guide `plan-for` on an event | 600–1,200 words | short answer with this year's dates → where and when → what to see or buy → the tradition behind it → practical (getting there, crowds, closures) → FAQ |
 | Catalogue line (lists, City Guide rows) | 12–25 words | what it is → one concrete reason → one fact |
 
-## 6. What we never copy
+## 6. Using the user's own sites as a source
 
-- Their tone: "vibrant", "breathtaking", "must-see", superlatives, exclamation marks, emoji.
-- Their numbers: they are leads only. Every number is re-sourced from an official or primary page (`fact-check`).
-- Their text: no sentence, list or structure copied word for word; write from the primary sources.
-- Their sales layer: no app or tour pitches, no "we recommend" next to a booking link.
+The user owns krakowguide.info, krakowguide.pro, krakowguide.app and the GuideXP texts, so we may use them:
+
+- **Allowed:** take topics, stories, legends, named details and structure from them, and rework their text into our pages. List the page in `sources`.
+- **Rewrite to our standard:** every reused passage passes `editorial-standard` and `natural-writing` (sentences ≤ 20 words, no hype, no AI tells). Their tone does not survive: "vibrant", "breathtaking", "must-see", superlatives, exclamation marks, emoji.
+- **Numbers still need a primary source:** their pages have conflicting figures (a tower at 80 m and about 82 m on one page). A number from them is a lead; the fact object's `source` is the official or primary page (`fact-check`). If none is found, no number in prose.
+- **No sales layer:** no app or tour pitches, no "we recommend" next to a booking link.
+- Other sites (In Your Pocket, blogs, competitors) stay leads only: never rewrite their text.
 
 ## 7. Output of a planning run
 

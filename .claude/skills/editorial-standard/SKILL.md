@@ -41,7 +41,7 @@ The core rules below apply to every text. **Always load the `natural-writing` sk
 
 ## Facts
 
-Every price, hour, closed day or date lives in the data as a fact: `value`, `source` (URL), `checked` (date), `status`. Load the `fact-check` skill before adding or changing one. Legends are framed as "A legend says…" with the source of the legend in the data (never "locals say": that is a vague attribution, natural-writing R7). Reviews are signals, never quotes. Never rewrite competitor text.
+Every price, hour, closed day or date lives in the data as a fact: `value`, `source` (URL), `checked` (date), `status`. Load the `fact-check` skill before adding or changing one. Legends are framed as "A legend says…" with the source of the legend in the data (never "locals say": that is a vague attribution, natural-writing R7). Reviews are signals, never quotes. Never rewrite competitor text. The user's own sites (krakowguide.info, .pro, .app, GuideXP texts) are not competitors: their text may be reworked, rules in `content-selection` §6.
 
 ## Depth (learned from the reference site, Dec 2026)
 
