@@ -47,52 +47,53 @@ practical:
     label: "Gallery of 19th Century Polish Art"
     value: "Tuesday to Sunday 10:00–18:00; closed Monday. Last admission 20 minutes before closing."
     source: "https://mnk.pl/en/branch/mnk-the-sukiennice"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "Page opened 2026-10-31. A one-off notice on the page: open until 15:00 on Oct 13, 2026 (past)."
+    note: "Page re-opened 2026-12-17: same hours. One-off notices (Oct 13 until 15:00; closed Nov 8) are past. Prose says nothing about one-off dates."
   closed:
     value: "Gallery closed Monday."
     source: "https://mnk.pl/en/branch/mnk-the-sukiennice"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
+    note: "Re-opened 2026-12-17: no closed dates listed besides Monday."
   tickets:
     value: "Gallery: normal 35 PLN, reduced 25 PLN, family 70 PLN, youth (7–26) 1 PLN."
     source: "https://mnk.pl/en/branch/mnk-the-sukiennice"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "No free day listed on this branch page. Guided tours and audioguide cost extra."
+    note: "No free day listed on this branch page. Guided tours and audioguide (12 PLN) cost extra."
   booking:
     value: "Gallery tickets can be bought online."
     source: "https://mnk.pl/en/branch/mnk-the-sukiennice"
     checked: 2026-10-31
     status: verified-online
   access:
-    value: "An elevator gives wheelchair access to the gallery and terraces; a ramp leads to the terrace entrance."
+    value: "An elevator gives wheelchair access to the gallery and terraces."
     source: "https://mnk.pl/en/branch/mnk-the-sukiennice"
-    checked: 2026-10-31
-    status: to-recheck
-    note: "The same page carries an undated notice that the elevator is out of service due to a fault."
+    checked: 2026-12-17
+    status: verified-online
+    note: "Re-opened 2026-12-17: the page says the elevator gives access to the gallery and terraces; the 'out of service' notice seen on 2026-10-31 was not found. The ramp was not re-read; not in prose."
   undergroundHours:
     label: "Detour: Rynek Underground hours"
     value: "Monday 10:00–19:00; Tuesday 10:00–15:00; Wednesday and Thursday 10:00–19:00; Friday to Sunday 10:00–20:00. Last entry 75 minutes before closing."
     source: "https://muzeumkrakowa.pl/en/branches/rynek-underground"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "Page opened 2026-10-31; no winter timetable on the page."
+    note: "Page re-opened 2026-12-17; same hours, no winter timetable on the page."
   undergroundClosed:
     label: "Detour: Rynek Underground closed days"
-    value: "Second Monday of each month. The page also lists Nov 1, 9, 11, 16, 17 and 18 and Dec 14, 24 and 25 as closed days."
+    value: "Second Monday of each month. The page also lists Dec 24 and 25, Jan 1, 6 and 11, Feb 8 and Mar 8, 9, 10 and 28 as closed days."
     source: "https://muzeumkrakowa.pl/en/branches/rynek-underground"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "Listed 'in the near future'; the year is not stated, read as 2026. All Museum of Kraków branches close on Nov 1."
+    note: "Page re-opened 2026-12-17; dates are listed as upcoming, the year is not stated (read as Dec 2026 to Mar 2027). Holiday hours: Dec 18 until 14:00, Dec 26 10:00–18:00, Dec 31 10:00–15:00, Mar 27 10:00–14:00, Mar 29 10:00–18:00. Not in prose: the list changes every few weeks."
   undergroundTickets:
     label: "Detour: Rynek Underground tickets"
     value: "Normal 45 PLN, reduced 35 PLN, family (up to 4) 90 PLN. Free on Tuesday, only at the box office on the day; free tickets cannot be booked."
     source: "https://muzeumkrakowa.pl/en/branches/rynek-underground"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "Page opened 2026-10-31. The page states no timed-entry rule."
+    note: "Page re-opened 2026-12-17: same prices; free tickets up to 5 per person at the box office on the day. The page states no timed-entry rule."
   undergroundTime:
     label: "Detour: time for Rynek Underground"
     value: "+≈ 75–90 min"
@@ -180,7 +181,7 @@ faq:
   - q: "Is the Rynek Underground worth the detour?"
     a: "Yes, if you have ≈ 75–90 minutes to add. It is a Museum of Kraków branch at Rynek Główny 1, under the square. The route shows the cellars of former trading sites, including the Cloth Hall. A normal ticket is 45 PLN. It is a detour, not part of this Explore walk."
   - q: "What are the Rynek Underground hours?"
-    a: "Monday 10:00–19:00, Tuesday 10:00–15:00, Wednesday and Thursday 10:00–19:00, Friday to Sunday 10:00–20:00, with last entry 75 minutes before closing. It is closed on the second Monday of each month. The museum page also lists Nov 1 and Nov 11 among its closed days. Tuesday tickets are free but sold only at the box office on the day."
+    a: "Monday 10:00–19:00, Tuesday 10:00–15:00, Wednesday and Thursday 10:00–19:00, Friday to Sunday 10:00–20:00, with last entry 75 minutes before closing. It is closed on the second Monday of each month. Check the branch page around holidays, because it lists extra closed days and shorter hours. Tuesday tickets are free but sold only at the box office on the day."
 audio:
   - track: "9"
     title: "Cloth Hall"

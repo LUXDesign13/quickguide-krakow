@@ -5,11 +5,11 @@ name: "Florian Gate and Barbican"
 officialName: "Brama Floriańska i Barbakan"
 status: reviewed
 title: "Florian Gate and Barbican in Kraków: where to start"
-description: "Florian Gate (built 1307) and the Barbican sit on Kraków's Royal Route. See both from the street in ≈ 10 minutes; the Barbican museum costs 22 PLN."
+description: "Florian Gate (built 1307) and the Barbican sit on Kraków's Royal Route. See both from the street in ≈ 10 min; the Barbican museum, when open, is 22 PLN."
 hook: "A 1307 city gate on the Royal Route, with a brick Barbican in front."
 visit: outside
 area: "Old Town, north edge"
-shortAnswer: "Start here and allow ≈ 10 minutes: you see Florian Gate and the Barbican from the street. The gate dates from 1307 and stands on the Royal Route to Wawel. The Barbican museum inside has its own ticket, 22 PLN. This walk skips it."
+shortAnswer: "Start here and allow ≈ 10 minutes: you see Florian Gate and the Barbican from the street. The gate dates from 1307 and stands on the Royal Route to Wawel. The Barbican museum inside has its own ticket (22 PLN) when open. This walk skips it."
 timeToAllow: "≈ 10 min outside"
 lookFor:
   - "Find the stone eagle on the gate's park side; Jan Matejko designed it."
@@ -39,28 +39,29 @@ pronunciation:
 practical:
   hours:
     label: "Barbican museum hours"
-    value: "Tuesday to Sunday 10:30–18:00; last entry 30 minutes before closing. Closed Monday."
+    value: "Not confirmed. Check the official site."
     source: "https://www.muzeumkrakowa.pl/en/branches/barbican"
-    checked: 2026-10-31
-    status: verified-online
-    note: "The museum's opening-hours page agrees. Notice dated 30 Oct 2026: final entry 17:00 that day because of weather. The gate and the outside of the Barbican are seen from the street, so these hours do not apply to them."
+    checked: 2026-12-17
+    status: to-recheck
+    note: "Re-opened 2026-12-17: the branch page and the opening-hours page (muzeumkrakowa.pl/en/opening-hours-and-ticket-prices) read 'Branch temporarily closed' and list no hours. On 2026-10-31 the page gave Tuesday to Sunday 10:30–18:00, last entry 30 minutes before closing. The gate and the outside of the Barbican are seen from the street, so museum hours do not apply to them."
   season:
     label: "Barbican museum season"
     value: "Season not confirmed"
     source: "https://karnet.krakowculture.pl/en/18007-krakow-the-barbican-and-the-defensive-wall"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: to-recheck
-    note: "Conflict. The Museum of Kraków branch page lists Tuesday to Sunday hours with no season. Karnet (city culture portal) says visits run April to October, with older prices (18/14/36 PLN). Check whether the museum closes in winter before writing any season in prose."
+    note: "Conflict. On 2026-12-17 the Museum of Kraków branch page said 'Branch temporarily closed' and gave no season. Karnet (city culture portal) says visits run April to October, with older prices (18/14/36 PLN). Check whether the museum closes in winter before writing any season in prose."
   closed:
-    value: "Monday; Nov 1 (all Museum of Kraków branches)."
-    source: "https://www.muzeumkrakowa.pl/en/branches/barbican"
-    checked: 2026-10-31
+    value: "Monday. The branch page also says 'Branch temporarily closed', with no reopening date."
+    source: "https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices"
+    checked: 2026-12-17
     status: verified-online
+    note: "Nov 1 was listed on 2026-10-31; the page no longer lists it. Prose says only 'closed on Mondays' and points to the branch page."
   tickets:
     label: "Barbican museum ticket"
     value: "22 PLN regular, 16 PLN reduced, family (up to 4 people) 44 PLN."
     source: "https://www.muzeumkrakowa.pl/en/branches/barbican"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
     note: "The page does not say what a single ticket covers. Do not claim it includes the City Defence Walls. No free day listed for this branch."
   timeToAllow:
@@ -123,11 +124,11 @@ facts:
     status: verified-online
     note: "Sources conflict on where the route starts: VisitMalopolska says Matejko Square; renesans.krakow.pl says St Florian's Gate opened the route. Prose says only that the gate stands on the Royal Route."
   bookWawel:
-    value: "Wawel Royal Castle tickets can be bought online at bilety.wawel.krakow.pl, up to a month ahead."
+    value: "Wawel Royal Castle tickets can be bought online at bilety.wawel.krakow.pl, up to 60 days before the planned visit."
     source: "https://wawel.krakow.pl/en/common-questions"
-    checked: 2026-10-31
+    checked: 2026-12-17
     status: verified-online
-    note: "The 'number of tickets is limited' line on the official pages is about guided tours, so it is not used."
+    note: "Page re-opened 2026-12-17: 'Online, up to 60 days before your planned visit.' It said a month on 2026-10-31. The 'number of tickets is limited' line on the official pages is about guided tours, so it is not used."
   apostles:
     value: "Statues of the twelve apostles stand on plinths along the front fence of the Church of Sts Peter and Paul. They are copies of destroyed originals in Pińczów limestone."
     source: "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-sw-piotra-i-pawla-w-krakowie"
@@ -148,11 +149,11 @@ faq:
   - q: "Why start the walk at Florian Gate?"
     a: "Florian Gate stands on the Royal Route, and this walk follows that road south to Wawel. The route commemorates former royal entries and funeral processions. From the gate, Kanonicza Street is ≈ 16 minutes away on foot. Allow ≈ 10 minutes at the gate first."
   - q: "Can you go inside the Barbican?"
-    a: "Yes, but this walk stays outside. The Barbican museum has its own ticket: 22 PLN regular, 16 PLN reduced. It is closed on Mondays and on Nov 1. The museum's page lists Tuesday to Sunday hours from 10:30, so check it for your date."
+    a: "Only when the museum is open, and this walk stays outside. The Barbican museum has its own ticket: 22 PLN regular, 16 PLN reduced. When open, it closes on Mondays. Check the branch page on the Museum of Kraków site for your date."
   - q: "How do you get to Florian Gate from the train station?"
     a: "Kraków Główny station is ≈ 8 minutes on foot from the Barbican (≈ 600 m, a map-based estimate). No transit is needed on this walk. The Barbican and Florian Gate stand at the north edge of the Old Town. Floriańska Street starts at the gate and runs south to the Main Market Square."
   - q: "What should you book before this walk?"
-    a: "Book the Wawel State Rooms online at bilety.wawel.krakow.pl, where tickets go on sale up to a month ahead. Schindler's Factory sells timed tickets online from 90 days ahead. Entry is possible within 15 minutes of the time on the ticket."
+    a: "Book the Wawel State Rooms online at bilety.wawel.krakow.pl, where tickets go on sale up to 60 days ahead. Schindler's Factory sells timed tickets online from 90 days ahead. Entry is possible within 15 minutes of the time on the ticket."
 audio:
   - track: "1"
     title: "Florian Gate and Barbican"
@@ -163,7 +164,7 @@ audio:
 
       This walk runs south for about nine hours, with a lunch break. It ends across the river at Schindler's Factory. You reach the Main Market Square around noon, in time for the bugle call.
 
-      Two visits need tickets booked ahead. Wawel Castle sells tickets online, up to a month ahead. Schindler's Factory sells timed tickets online.
+      Two visits need tickets booked ahead. Wawel Castle sells tickets online, up to sixty days ahead. Schindler's Factory sells timed tickets online.
 
       Florian Gate dates from thirteen oh seven. It was the main way into the city on the Royal Route. The Royal Route is the old road of royal entries. It leads south to Wawel Castle.
 
