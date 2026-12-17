@@ -6,8 +6,8 @@ status: reviewed
 title: "Auschwitz-Birkenau from Kraków: passes and getting there"
 description: "Auschwitz-Birkenau from Kraków: entry is free but needs a personal pass booked online. A Lajkonik bus runs from Kraków to the Museum car park."
 question: "How do you visit Auschwitz-Birkenau as a day trip from Kraków?"
-shortAnswer: "Book a personal entry pass online at visit.auschwitz.org: entry is free, but nothing is sold at the gate. Lajkonik buses run from Kraków to the Museum car park. Without a guide you can enter only late in the day: from 14:00 in November."
-updated: 2026-11-02
+shortAnswer: "Book a personal entry pass online at visit.auschwitz.org: entry is free, but nothing is sold at the gate. Lajkonik buses run from Kraków to the Museum car park. Without a guide you enter only late in the day. Unguided entry starts at 13:00 in December and 17:00 from April to September."
+updated: 2026-12-17
 sites:
   - ghetto-heroes-square
   - schindlers-factory
@@ -60,39 +60,46 @@ facts:
   toursNovember:
     value: "November individual tours: English every hour from 8:30 to 12:30; German 10:45, Italian 11:15, French 11:45, Spanish 12:15, Russian 10:15."
     source: "https://www.auschwitz.org/en/visiting/guided-tours-for-individual-visitors"
-    checked: 2026-11-02
+    checked: 2026-12-17
     status: verified-online
     note: "Polish tours also run; not used in prose. Times change by month."
   toursDecember:
-    value: "December individual tours: English every hour from 8:30 to 11:30."
+    value: "December individual tours: English every hour from 8:30 to 11:30; German 10:15, Italian 11:15, French 11:45, Spanish 10:45, Russian 9:45."
     source: "https://www.auschwitz.org/en/visiting/guided-tours-for-individual-visitors"
-    checked: 2026-11-02
+    checked: 2026-12-17
     status: verified-online
+    note: "Page re-opened 2026-12-17. The page lists tours by month, with no year, so the table repeats each year."
+  toursWinterEnglish:
+    value: "English individual tours start every hour from 8:30 in January and November (last 12:30), February (last 13:30), March and October (last 14:30), and December (last 11:30)."
+    source: "https://www.auschwitz.org/en/visiting/guided-tours-for-individual-visitors"
+    checked: 2026-12-17
+    status: verified-online
+    note: "Page re-opened 2026-12-17."
   toursSummer:
     value: "July and August individual tours: English at 8:30 and 9:00, every 15 minutes from 9:30 to 15:30, then 16:00 and 16:30."
     source: "https://www.auschwitz.org/en/visiting/guided-tours-for-individual-visitors"
-    checked: 2026-11-02
+    checked: 2026-12-17
     status: verified-online
   toursSpring:
     value: "April, May and June individual tours: English every 30 minutes from 8:30 to 15:30."
     source: "https://www.auschwitz.org/en/visiting/guided-tours-for-individual-visitors"
-    checked: 2026-11-02
+    checked: 2026-12-17
     status: verified-online
   unguidedStart:
     value: "Entry without a guide starts at 14:00 in January and November, 13:00 in December, 15:00 in February, 16:00 in March and October, and 17:00 from April to September. Before those times entry is only with a guide-educator. Free entry passes for unguided visits are downloaded through the booking system."
     source: "https://www.auschwitz.org/en/visiting/guided-tours-for-individual-visitors"
-    checked: 2026-11-02
+    checked: 2026-12-17
     status: verified-online
   entryHours:
     value: "Entry hours: December 7:30–14:00; January and November 7:30–15:00; February 7:30–16:00; March and October 7:30–17:00; April, May and September 7:30–18:00; June to August 7:30–19:00."
     source: "https://www.auschwitz.org/en/visiting/"
-    checked: 2026-11-02
+    checked: 2026-12-17
     status: verified-online
     note: "The page lists these as opening hours for entry. The Museum is open every day except January 1, December 25 and Easter Sunday."
   closedDays:
     value: "The Museum is closed on January 1, December 25 and Easter Sunday, and open every other day."
     source: "https://www.auschwitz.org/en/visiting/"
-    checked: 2026-11-02
+    checked: 2026-12-17
     status: verified-online
   siteTime:
     value: "Plan at least about 90 minutes for each site, Auschwitz I and Auschwitz II-Birkenau."
@@ -264,7 +271,7 @@ Concessionary passes exist for pupils and students up to 26, people over 75 and 
 
 Before a set time each day, you can enter only with a licensed guide-educator. A guided tour for individual visitors starts at Auschwitz I. Its price covers the guide, a headset and the shuttle between the two sites. Guide-educators work in 20 languages. Start times depend on the month.
 
-In November, English tours start every hour from 8:30 to 12:30. German starts at 10:45, Italian at 11:15, French at 11:45 and Spanish at 12:15. In December the last English tour starts at 11:30. From April to June English tours run every 30 minutes, from 8:30 to 15:30. Summer has the most start times. In July and August English tours begin at 8:30 and 9:00. Then they run every 15 minutes from 9:30 to 15:30, and the last two start at 16:00 and 16:30.
+From October to March, English tours start every hour from 8:30. The last one starts at 11:30 in December and 12:30 in January and November. In February it is 13:30, and in March and October 14:30. In December, German starts at 10:15, Spanish at 10:45, Italian at 11:15 and French at 11:45. From April to June English tours run every 30 minutes, from 8:30 to 15:30. Summer has the most start times. In July and August English tours begin at 8:30 and 9:00. Then they run every 15 minutes from 9:30 to 15:30, and the last two start at 16:00 and 16:30.
 
 Without a guide, you can enter only late in the day. Unguided entry starts at 14:00 in January and November, 13:00 in December and 15:00 in February. In March and October it starts at 16:00, and from April to September at 17:00. Download the free pass for it in the booking system.
 
@@ -280,7 +287,7 @@ Auschwitz I and Birkenau are separate sites. A Museum shuttle bus carries visito
 
 ## A plan for the day
 
-Pick the tour first and the bus second. Say you book an English tour in November: they start every hour from 8:30 to 12:30. Choose a slot, then take a Lajkonik bus that reaches the car park at least 30 minutes before it. A guided tour covers both sites with the shuttle in between.
+Pick the tour first and the bus second. Say you book an English tour in January: they start every hour from 8:30 to 12:30. Choose a slot, then take a Lajkonik bus that reaches the car park at least 30 minutes before it. A guided tour covers both sites with the shuttle in between.
 
 The Memorial advises at least about 90 minutes for each site. That is at least about 3 hours on site, before the bus rides. Keep the rest of the day free.
 
