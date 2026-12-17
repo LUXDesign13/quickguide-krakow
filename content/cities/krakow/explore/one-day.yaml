@@ -1,0 +1,278 @@
+# Explore variant /krakow/explore/one-day. Source: research/krakow-route-decision.md (final route of 2026-10-31)
+# and research/krakow-route-v1.json (legs, detours). Order north to south, no rides between Sites.
+# Walking times are map-based estimates (status: estimate) until legs are walked. Each leg's landmark cue and
+# distance sit in the minutes note (the leg schema has no cue field). Pins and the schematic come from the Commons coordinates.
+# Prices: Wawel State Rooms (Castle Second Floor) 57 PLN: wawel.krakow.pl/en/common-questions; St Mary's 20 PLN:
+# mariacki.com/en/tours-of-the-basilica/; Schindler's Factory 60 PLN: muzeumkrakowa.pl branch page; Wawel Cathedral 25 PLN: katedra-wawelska.pl/en. All opened 2026-10-31.
+city: krakow
+variant: one-day
+title: "One day · the Royal Route to Podgórze"
+summary: "Fifteen Sites from the Barbican to Schindler's Factory, ≈ 8.9 km on foot in ≈ 9 h. You reach Wawel at opening time and the Main Market Square for the noon bugle call, then Kazimierz and Podgórze."
+totals:
+  duration: "≈ 9 h (8:30–17:30)"
+  sites: 15
+  distance: "≈ 8.9 km on foot"
+  transit: "no rides between sites"
+  audio: "≈ 28 min in 15 tracks"
+  tickets: "Wawel Cathedral 25 PLN, State Rooms 57 PLN, St Mary's 20 PLN, Schindler's Factory 60 PLN"
+parts:
+  - name: "Early morning · The Royal Route"
+    window: "8:30–9:05"
+    stops:
+      - site: florian-gate-and-barbican
+        pin: { x: 31.2, y: 13.1 }
+        priority: core
+        note: "Outside · 8:30 · start of the Royal Route"
+        next:
+          mode: walk
+          text: "≈ 16 min walk"
+          minutes:
+            value: "16"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 1,200 m. Cue: walk through Florian Gate and down Floriańska Street to the Main Market Square. Cross it past the two towers of St Mary's and leave by Grodzka Street. Pass the stone apostles of Sts Peter and Paul, then turn into Kanonicza Street."
+      - site: kanonicza-street
+        pin: { x: 19.7, y: 43.7 }
+        priority: optional
+        note: "Outside · 8:56 · niche"
+        next:
+          mode: walk
+          text: "≈ 4 min walk"
+          minutes:
+            value: "4"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 280 m. Cue: at the end of the street, climb the ramp onto Wawel Hill and go through the gate. Head for the cathedral with the gilded dome of the Sigismund Chapel."
+  - name: "Morning · Wawel Hill"
+    window: "9:05–11:10"
+    stops:
+      - site: wawel-cathedral
+        pin: { x: 13.5, y: 50.8 }
+        priority: core
+        note: "Inside · 9:05 · Royal Tombs and Sigismund Bell"
+        next:
+          mode: walk
+          text: "≈ 1 min walk"
+          minutes:
+            value: "1"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 80 m. Cue: walk across the hilltop to the castle gate beside the cathedral. The arcaded courtyard is straight through."
+      - site: wawel-castle
+        pin: { x: 17.0, y: 51.7 }
+        priority: core
+        note: "Inside · 9:50 · State Rooms · 57 PLN · book online"
+        next:
+          mode: walk
+          text: "≈ 13 min walk"
+          minutes:
+            value: "13"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 960 m. Cue: go back down the ramp you came up. At its foot, turn toward the river and follow the riverside path west under the castle walls to the bronze dragon. The Dragon's Den shortcut is closed from Nov 1."
+      - site: wawel-dragon
+        pin: { x: 8.0, y: 56.8 }
+        priority: core
+        note: "Outside · 11:03 · bronze statue"
+        next:
+          mode: walk
+          text: "≈ 12 min walk"
+          minutes:
+            value: "12"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 870 m. Cue: walk north along the riverside road, then up into the Planty park. Follow the park to the Franciscan church on its square."
+  - name: "Midday · St Mary's and the Main Square"
+    window: "11:10–13:05"
+    stops:
+      - site: st-francis-basilica
+        pin: { x: 14.4, y: 34.0 }
+        priority: optional
+        note: "Inside · 11:20 · niche · Wyspiański windows"
+        next:
+          mode: walk
+          text: "≈ 6 min walk"
+          minutes:
+            value: "6"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 450 m. Cue: walk along Grodzka Street back to the square. Cross to the brick church with two towers of different heights."
+      - site: st-marys-basilica
+        pin: { x: 24.6, y: 24.5 }
+        priority: core
+        note: "Inside · 11:36 · altarpiece opens 11:50 · 20 PLN"
+        next:
+          mode: walk
+          text: "≈ 1 min walk"
+          minutes:
+            value: "1"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 120 m. Cue: leave by the visitor entrance and walk onto the square before 12:00. Stand where you can see the top of the taller tower."
+      - site: main-market-square
+        pin: { x: 20.5, y: 25.6 }
+        priority: core
+        note: "Outside · noon bugle call"
+        next:
+          mode: walk
+          text: "≈ 1 min walk"
+          minutes:
+            value: "1"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 110 m. Cue: walk to the long arcaded hall in the middle of the square."
+      - site: cloth-hall
+        pin: { x: 19.3, y: 24.5 }
+        priority: core
+        note: "Outside · 12:12 · walk through the arcade"
+        next:
+          mode: walk
+          text: "≈ 3 min walk"
+          minutes:
+            value: "3"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 240 m. Cue: leave the square along St Anne's Street. Collegium Maius, the old university building, stands at the corner of Jagiellońska Street."
+      - site: collegium-maius
+        pin: { x: 8.5, y: 24.3 }
+        priority: optional
+        note: "Outside · 12:35 · courtyard · niche"
+        next:
+          mode: walk
+          text: "≈ 21 min walk"
+          minutes:
+            value: "21"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 1,540 m, the longest leg. Cue: walk south through the Planty park toward Wawel. Cross the wide Dietla Street into Kazimierz. Follow Józefa Street to the round market hall on Plac Nowy."
+  - name: "Afternoon · Kazimierz"
+    window: "13:05–15:00"
+    stops:
+      - site: plac-nowy
+        pin: { x: 41.7, y: 61.8 }
+        priority: core
+        note: "Outside · 13:26 · lunch ≈ 45 min"
+        next:
+          mode: walk
+          text: "≈ 6 min walk"
+          minutes:
+            value: "6"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 430 m. Cue: walk east along Estery Street to Szeroka Street, once the main square of the Jewish town. The Remuh Synagogue is at no. 40."
+      - site: remuh-synagogue
+        pin: { x: 48.7, y: 58.1 }
+        priority: optional
+        note: "Inside · 14:16 · closed Saturday"
+        next:
+          mode: walk
+          text: "≈ 4 min walk"
+          minutes:
+            value: "4"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 320 m. Cue: follow Szeroka Street along the old square to no. 24. The Old Synagogue stands there."
+      - site: old-synagogue
+        pin: { x: 52.6, y: 62.9 }
+        priority: core
+        note: "Outside · 14:40 · inside optional"
+        next:
+          mode: walk
+          text: "≈ 13 min walk"
+          minutes:
+            value: "13"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 1,000 m. Cue: walk to the river and cross the Father Bernatek footbridge. On the far bank, follow the street east to a square with large chair sculptures."
+  - name: "Late afternoon · Podgórze"
+    window: "15:00–17:30"
+    stops:
+      - site: ghetto-heroes-square
+        pin: { x: 69.3, y: 80.5 }
+        priority: core
+        note: "Outside · 15:13 · memorial"
+        next:
+          mode: walk
+          text: "≈ 8 min walk"
+          minutes:
+            value: "8"
+            source: null
+            checked: 2026-10-31
+            status: estimate
+            note: "map-based, not walked yet; ≈ 600 m. Cue: walk east under the railway bridge to Lipowa Street. The museum entrance is at Lipowa 4."
+      - site: schindlers-factory
+        pin: { x: 92.0, y: 77.4 }
+        priority: core
+        note: "Inside · timed ticket 15:45 · 60 PLN"
+schematic:
+  labels:
+    - { text: "Old Town", x: 40.5, y: 19.6 }
+    - { text: "Wawel", x: 0.3, y: 56.9 }
+    - { text: "Kazimierz", x: 33.1, y: 70.0 }
+    - { text: "Podgórze", x: 83.7, y: 90.5 }
+    - { text: "Vistula", x: 56.9, y: 84.9 }
+  extras:
+    - { x: 27.1, y: 10.0 }
+    - { x: 27.0, y: 13.4 }
+    - { x: 23.8, y: 42.2 }
+    - { x: 22.3, y: 43.4 }
+    - { x: 16.6, y: 25.3 }
+    - { x: 21.7, y: 23.3 }
+    - { x: 41.8, y: 68.9 }
+    - { x: 55.9, y: 65.0 }
+    - { x: 69.7, y: 82.3 }
+    - { x: 79.4, y: 88.0 }
+# Slots from research/krakow-route-decision.md; no venue names until the scout checks them.
+alongTheWay:
+  - { kind: Coffee, time: "~8:15", near: "Barbican" }
+  - { kind: Snack, time: "~8:45", near: "Main Market Square" }
+  - { kind: Lunch, time: "~13:30", near: "Plac Nowy" }
+  - { kind: Coffee, time: "~15:00", near: "Szeroka Street" }
+  - { kind: Dinner, time: "after 17:30", near: "Kazimierz" }
+# Day switch on the same page. Hours checked 2026-10-31 on official pages (research/krakow-facts.json):
+# St Mary's visiting hours (mariacki.com/en/tours-of-the-basilica/: Mon-Sat 11:30-18:00, Sun 14:00-18:00, altarpiece 14:10 on Sundays),
+# Wawel Cathedral (katedra-wawelska.pl/en/?p=30: opens Mon-Sat 9:00, Sun 12:30; closing times conflict between pages), Wawel exhibitions (wawel.krakow.pl/en/what-to-see:
+# Tue-Sun 9:00-17:00, Mon 10:00-16:00, Nov 2026 Monday exhibitions), Schindler's Factory (muzeumkrakowa.pl branch page: Mon 10:00-15:00,
+# Tue-Sun 9:00-20:00, last entry 1.5 h before closing), Remuh cemetery (gwzkrakow.pl/en/cemeteries/: Sun-Fri 9:00-16:00, closed Saturdays),
+# Old Synagogue (muzeumkrakowa.pl/en/opening-hours-and-ticket-prices: Tue-Sun 9:00-17:00).
+dayVariants:
+  - id: sunday
+    label: "Sunday"
+    skip: [wawel-cathedral, st-marys-basilica]
+    note: "Wawel Cathedral takes visitors on Sundays only from 12:30, and St Mary's from 14:00 (the altarpiece opens at 14:10). Both come after the walk has moved on, so see them from outside. Go into the State Rooms at ≈ 9:00. You reach the Main Market Square ≈ 1 hour early, for the 11:00 bugle call. Book your Schindler's Factory slot for ≈ 14:30; the walk ends ≈ 16:15."
+  - id: monday
+    label: "Monday"
+    skip: [st-francis-basilica, schindlers-factory]
+    note: "Schindler's Factory is open on Mondays only 10:00–15:00, and its last entry is 13:30. The walk ends at Ghetto Heroes Square at ≈ 15:25 instead. Wawel's exhibitions open at 10:00 on Mondays. In November the Monday exhibitions are the Royal Private Apartments, Wawel Recovered and Between the Walls. The State Rooms are not among them. Skipping St Francis gives back ≈ 10 minutes, so you still reach St Mary's before the altarpiece opens at 11:50."
+  - id: saturday
+    label: "Saturday"
+    skip: [remuh-synagogue]
+    note: "The Remuh cemetery is closed on Saturdays, so skip the Site. That frees ≈ 20 minutes for the inside of the Old Synagogue. It is open Tuesday to Sunday 9:00–17:00, with the last entry 30 minutes before closing. Your Schindler's Factory slot stays at 15:45."
+
+# More places nearby: unnumbered, unordered. Detours from the research (estimates, not walked).
+# Coordinates: Wikimedia Commons categories (research/krakow-geo.json).
+nearby:
+  - { name: "Planty park ring", nearestStop: florian-gate-and-barbican, distanceLabel: "≈ 2 min walk", geo: { lat: 50.06556, lng: 19.94, source: "https://commons.wikimedia.org/wiki/Category:Planty_(Krak%C3%B3w,_Stare_Miasto)", status: verified-online } }
+  - { name: "Czartoryski Museum (Lady with an Ermine)", nearestStop: florian-gate-and-barbican, distanceLabel: "≈ 3 min walk", geo: { lat: 50.06464, lng: 19.93997, source: "https://commons.wikimedia.org/wiki/Category:Czartoryski_Museum", status: verified-online } }
+  - { name: "Church of Sts Peter and Paul", nearestStop: kanonicza-street, distanceLabel: "≈ 2 min walk", geo: { lat: 50.05694, lng: 19.93889, source: "https://commons.wikimedia.org/wiki/Category:Saints_Peter_and_Paul_church_in_Krak%C3%B3w", status: verified-online } }
+  - { name: "St Andrew's Church", nearestStop: kanonicza-street, distanceLabel: "≈ 1 min walk", geo: { lat: 50.05661, lng: 19.9384, source: "https://commons.wikimedia.org/wiki/Category:Saint_Andrew_church_in_Krak%C3%B3w", status: verified-online } }
+  - { name: "St Mary's Bugle Tower", nearestStop: st-marys-basilica, distanceLabel: "closed Nov–Apr · ≈ +30 min detour" }
+  - { name: "Town Hall Tower", nearestStop: main-market-square, distanceLabel: "≈ +20 min detour", geo: { lat: 50.06147, lng: 19.93647, source: "https://commons.wikimedia.org/wiki/Category:Town_Hall_Tower_in_Krak%C3%B3w", status: verified-online } }
+  - { name: "Rynek Underground", nearestStop: cloth-hall, distanceLabel: "≈ +75–90 min detour", geo: { lat: 50.062, lng: 19.9382, source: "https://commons.wikimedia.org/wiki/Category:Rynek_Underground_permanent_exhibition", status: verified-online } }
+  - { name: "Corpus Christi Basilica", nearestStop: plac-nowy, distanceLabel: "≈ +10 min detour", geo: { lat: 50.04979, lng: 19.94494, source: "https://commons.wikimedia.org/wiki/Category:Corpus_Christi_church_in_Krak%C3%B3w", status: verified-online } }
+  - { name: "Galicia Jewish Museum", nearestStop: old-synagogue, distanceLabel: "≈ +45 min detour", geo: { lat: 50.05084, lng: 19.94965, source: "https://commons.wikimedia.org/wiki/Category:Galicja_Museum_in_Krak%C3%B3w", status: verified-online } }
+  - { name: "Eagle Pharmacy", nearestStop: ghetto-heroes-square, distanceLabel: "≈ +25 min detour", geo: { lat: 50.0462, lng: 19.9543, source: "https://commons.wikimedia.org/wiki/Category:Pharmacy_Pod_Or%C5%82em", status: verified-online } }
+  - { name: "Ghetto wall fragment", nearestStop: ghetto-heroes-square, distanceLabel: "≈ +12 min detour", geo: { lat: 50.04467, lng: 19.95755, source: "https://commons.wikimedia.org/wiki/Category:Krak%C3%B3w_Ghetto_wall_fragment_at_Lwowska_Street", status: verified-online } }

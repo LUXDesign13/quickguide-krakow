@@ -1,0 +1,87 @@
+---
+// About — Figma V2 · D12 (325:3277), mobile V2 · 12 (329:1477).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+
+const find = [
+  { title: 'Top sites', text: 'The places most people come for, and a few they miss.' },
+  { title: 'Food & shopping', text: 'When and where locals eat, and shops worth a visit.' },
+  { title: 'Practical tips', text: 'Tickets, closing days, getting in and getting around.' },
+  { title: 'Explore', text: 'Every site on one map, with a short audio story.' },
+];
+---
+
+<Base title="About QuickGuide" description="QuickGuide makes free city guides to Europe's most visited cities, with a map and short audio stories. No app, no sign-up.">
+  <section class="container page-top split-hero">
+    <div class="copy">
+      <h1 class="display-l">About QuickGuide</h1>
+      <p class="lead">QuickGuide is a free guide to Europe’s most visited cities. One page per city tells you what is worth seeing, where to eat and shop, and the practical things that save you time. Explore puts every site on one map, with a short story and audio at each one.</p>
+    </div>
+    <Photo class="split-photo" />
+  </section>
+
+  <section class="container section" aria-labelledby="find-title">
+    <h2 id="find-title" class="heading-l block-title">What you’ll find</h2>
+    <ol class="index-list">
+      {find.map((f, i) => <li><span class="num">{String(i + 1).padStart(2, '0')}</span><span class="title">{f.title}</span><span class="text">{f.text}</span></li>)}
+    </ol>
+  </section>
+
+  <section class="container section notes">
+    <div class="note">
+      <p class="overline">How we make money</p>
+      <p class="note-text">Right now we don’t. Ticket links go to the official sites. If we add partner links later, they will always be labeled.</p>
+    </div>
+    <div class="note note-2 on-tint">
+      <p class="overline">Something changed?</p>
+      <p class="note-text">Opening hours and prices change. Every page shows the date its facts were last checked online.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="join-title">
+    <h2 id="join-title" class="heading-l block-title">Join in</h2>
+    <div class="join">
+      <a class="join-card with-photo" href="/write">
+        <Photo class="join-photo" />
+        <span class="join-text">
+          <span class="overline">For writers and locals</span>
+          <span class="join-name">Write for QuickGuide</span>
+          <span class="body-s muted">Know a city well? Help us write its guide.</span>
+          <span class="join-link">Apply<Icon name="arrow-right" size={16} /></span>
+        </span>
+      </a>
+      <a class="join-card" href="/ask">
+        <span class="join-text">
+          <span class="overline">For travelers</span>
+          <span class="join-name">Ask for a new city</span>
+          <span class="body-s muted">Tell us which city you want next.</span>
+          <span class="join-link">Open the form<Icon name="arrow-right" size={16} /></span>
+        </span>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .block-title { margin-bottom: var(--qg-spacing-24); }
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--qg-spacing-24); }
+  .note { display: grid; gap: var(--qg-spacing-6); padding: var(--qg-spacing-24); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-surface); }
+  .note-2 { background: var(--qg-color-bg-surface-2); }
+  .note-text { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; }
+  .join { display: grid; grid-template-columns: 1fr 1fr; gap: var(--qg-spacing-16); }
+  .join-card { display: flex; min-height: 270px; border-radius: var(--qg-radius-xl); overflow: hidden; background: var(--qg-color-bg-sky); text-decoration: none; }
+  .join-card :global(.join-photo) { flex: 0 0 280px; }
+  .join-text { display: flex; flex-direction: column; justify-content: center; gap: var(--qg-spacing-8); padding: var(--qg-spacing-24); }
+  .join-name { font-family: var(--qg-font-heading); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; }
+  .join-link { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); margin-top: var(--qg-spacing-8); font-weight: 700; font-size: 15px; color: var(--qg-text-accent-strong); }
+  .join-card .overline { color: var(--qg-text-accent-strong); }
+  .join-card:hover .join-name { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 900px) {
+    .notes, .join { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .join-card { min-height: 0; }
+    .join-card :global(.join-photo) { flex-basis: 110px; }
+  }
+</style>

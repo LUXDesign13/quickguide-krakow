@@ -1,0 +1,2630 @@
+{
+  "checked": "2026-10-31",
+  "sites": {
+    "main-market-square": {
+      "officialName": "Rynek Główny",
+      "officialUrl": "https://www.krakow.pl/ccb_en/5774,artykul,the_main_market_square.html",
+      "geoApprox": {
+        "value": {
+          "lat": 50.06167,
+          "lng": 19.93722
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AOld%20Town%20Market%20Square%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Old Town Market Square in Kraków. Category 'Main Market Square in Kraków' has no coordinates; this is the category the search ranked first with coordinates."
+      },
+      "practical": {
+        "address": {
+          "value": "Rynek Główny, 31-042 Kraków (Old Town)",
+          "source": "https://muzeumkrakowa.pl/en/branches/rynek-underground",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Postcode taken from the Rynek Underground address (Rynek Główny 1, 31-042); the square itself has no single street number."
+        },
+        "hours": {
+          "value": "Public square, open at all times.",
+          "source": "https://www.krakow.pl/ccb_en/5774,artykul,the_main_market_square.html",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit: open public space; no hours on the page."
+        },
+        "closed": null,
+        "tickets": {
+          "value": "Free (public square).",
+          "source": "https://www.krakow.pl/ccb_en/5774,artykul,the_main_market_square.html",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "laidOut1257": {
+          "value": "The square was laid out when Kraków was founded under Magdeburg Law in 1257.",
+          "source": "https://www.krakow.pl/ccb_en/5774,artykul,the_main_market_square.html",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "size": {
+          "value": "Each side of the square is slightly more than 200 m.",
+          "source": "https://www.krakow.pl/ccb_en/5774,artykul,the_main_market_square.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "karnet.krakowculture.pl (city culture portal, Krakow Festival Office) says 'each side slightly exceeding 200 m (650 ft)'. krakow.pl also calls it 'the largest mediaeval town square in Europe'; superlative, avoid in copy."
+        },
+        "gridPlan": {
+          "value": "The streets around the square, laid out in the 13th century, form a regular chessboard pattern.",
+          "source": "https://www.krakow.pl/ccb_en/5774,artykul,the_main_market_square.html",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "threeStreetsPerSide": {
+          "value": "Three streets lead off each side of the square.",
+          "source": "https://karnet.krakowculture.pl/en/55-krakow-rynek-glowny",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "name": {
+          "value": "The name 'Rynek' was first used around 1300; 'Rynek Główny' has been used since the end of the 19th century.",
+          "source": "https://karnet.krakowculture.pl/en/55-krakow-rynek-glowny",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "unesco1978": {
+          "value": "Kraków's city centre was on the first UNESCO World Heritage list in 1978, one of the first twelve sites.",
+          "source": "https://karnet.krakowculture.pl/en/55-krakow-rynek-glowny",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "events": {
+          "value": "1525: Prussian Homage of Albrecht Hohenzollern to King Sigismund the Old; 1794: Tadeusz Kościuszko's oath on the square, which began the Kościuszko Rising.",
+          "source": "https://karnet.krakowculture.pl/en/55-krakow-rynek-glowny",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "mickiewiczMonument": {
+          "value": "The Adam Mickiewicz Monument by Teodor Rygier was unveiled in 1898, the centenary of the poet's birth. Kraków's nativity-scene (szopka) competition has been held on its steps since 1937.",
+          "source": "https://karnet.krakowculture.pl/en/55-krakow-rynek-glowny",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "wierzynekBanquet": {
+          "value": "A legend says the Wierzynek banquet of 1364 lasted 20 days.",
+          "source": "https://karnet.krakowculture.pl/en/55-krakow-rynek-glowny",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "The page itself calls this a rumour; legend framing only."
+        }
+      }
+    },
+    "cloth-hall": {
+      "officialName": "Sukiennice",
+      "officialUrl": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+      "geoApprox": {
+        "value": {
+          "lat": 50.061678,
+          "lng": 19.937384
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3ASukiennice",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Sukiennice"
+      },
+      "practical": {
+        "address": {
+          "value": "Rynek Główny 1-3, 31-042 Kraków",
+          "source": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Gallery: Rynek Główny 3 (mnk.pl). Rynek Underground: Rynek Główny 1 (muzeumkrakowa.pl)."
+        },
+        "hours": {
+          "value": "The ground-floor arcade of market stalls is open to walk through; no hours published.",
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "No official source opened for the trading hall itself."
+        },
+        "closed": null,
+        "tickets": {
+          "value": "Walking through the hall is free.",
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit; no official page."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "subSites": {
+        "sukiennice-gallery": {
+          "officialName": "Galeria Sztuki Polskiej XIX wieku w Sukiennicach (MNK Sukiennice, National Museum in Kraków)",
+          "officialUrl": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+          "address": {
+            "value": "Rynek Główny 3, 31-042 Kraków",
+            "source": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+            "checked": "2026-10-31",
+            "status": "verified-online"
+          },
+          "hours": {
+            "value": "Tuesday-Sunday 10:00-18:00; closed Monday. Last admission 20 minutes before closing.",
+            "source": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "No seasonal hours on the page. One-off notice: open until 15:00 on 13 October 2026."
+          },
+          "closed": {
+            "value": "Monday",
+            "source": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+            "checked": "2026-10-31",
+            "status": "verified-online"
+          },
+          "tickets": {
+            "value": "Normal PLN 35, reduced PLN 25, family PLN 70, youth (7-26) PLN 1.",
+            "source": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "No free day listed on this branch page."
+          },
+          "booking": {
+            "value": "Tickets can be bought online.",
+            "source": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+            "checked": "2026-10-31",
+            "status": "verified-online"
+          },
+          "access": {
+            "value": "Elevator gives wheelchair access to the gallery and terraces; ramp to the terrace entrance.",
+            "source": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "Page also shows an undated notice that the elevator is out of service due to a fault."
+          },
+          "museumFounded1879": {
+            "value": "On 7 October 1879 the Kraków City Council established the first National Museum in Poland; its first exhibition opened in the Cloth Hall on 11 September 1883.",
+            "source": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+            "checked": "2026-10-31",
+            "status": "verified-online"
+          }
+        },
+        "rynek-underground": {
+          "officialName": "Podziemia Rynku (Rynek Underground), Muzeum Krakowa",
+          "officialUrl": "https://muzeumkrakowa.pl/en/branches/rynek-underground",
+          "address": {
+            "value": "Rynek Główny 1, 31-042 Kraków",
+            "source": "https://muzeumkrakowa.pl/en/branches/rynek-underground",
+            "checked": "2026-10-31",
+            "status": "verified-online"
+          },
+          "hours": {
+            "value": "Mon 10:00-19:00; Tue 10:00-15:00; Wed-Thu 10:00-19:00; Fri-Sun 10:00-20:00. Last entry 75 minutes before closing.",
+            "source": "https://muzeumkrakowa.pl/en/branches/rynek-underground",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "No winter timetable on the page; only holiday changes: Dec 26 10:00-18:00, Dec 31 10:00-15:00, an early close on Dec 18 (garbled text)."
+          },
+          "closed": {
+            "value": "Second Monday of each month. Upcoming closed days: 1, 9, 11, 16, 17, 18 November; 14, 24, 25 December.",
+            "source": "https://muzeumkrakowa.pl/en/branches/rynek-underground",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "Listed as 'in the near future'; year not stated, read as Nov-Dec 2026."
+          },
+          "tickets": {
+            "value": "Normal 45 PLN, reduced 35 PLN, family (up to 4) 90 PLN. Free on Tuesday.",
+            "source": "https://muzeumkrakowa.pl/en/branches/rynek-underground",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "Free-day tickets only at the box office on the day, limited, max 5 per person; cannot be booked."
+          },
+          "booking": {
+            "value": "Tickets bought or booked through the museum's online ticket shop.",
+            "source": "https://muzeumkrakowa.pl/en/branches/rynek-underground",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "No timed-entry rule stated on the page."
+          },
+          "opened2010": {
+            "value": "The underground route opened on 24 September 2010.",
+            "source": "https://muzeumkrakowa.pl/en/exhibitions/following-the-traces-of-european-identity-of-krakow",
+            "checked": "2026-10-31",
+            "status": "verified-online"
+          },
+          "area": {
+            "value": "The archaeological reserve covers nearly 4,000 sq m.",
+            "source": "https://muzeumkrakowa.pl/en/exhibitions/following-the-traces-of-european-identity-of-krakow",
+            "checked": "2026-10-31",
+            "status": "verified-online"
+          },
+          "whatYouSee": {
+            "value": "Cellars of former trading sites (Kramy Bolesławowe, Kramy Bogate, the Great Scales, the Cloth Hall), reconstructed 11th-century burials and a 693 kg lead slab.",
+            "source": "https://muzeumkrakowa.pl/en/exhibitions/following-the-traces-of-european-identity-of-krakow",
+            "checked": "2026-10-31",
+            "status": "verified-online"
+          },
+          "geoApprox": {
+            "value": {
+              "lat": 50.062,
+              "lng": 19.9382
+            },
+            "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3ARynek%20Underground%20permanent%20exhibition",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "Commons Category:Rynek Underground permanent exhibition."
+          }
+        }
+      },
+      "facts": {
+        "gothicThenRenaissance": {
+          "value": "The Cloth Hall was expanded in Gothic style in the 14th century and rebuilt in Renaissance style in the mid-16th century.",
+          "source": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "restored1877": {
+          "value": "It was restored in 1877-1879 in the spirit of historicism.",
+          "source": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "stallsRazed19c": {
+          "value": "In the 19th century the stalls around the Cloth Hall were cleared in a city-ordering campaign.",
+          "source": "https://karnet.krakowculture.pl/en/55-krakow-rynek-glowny",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "st-marys-basilica": {
+      "officialName": "Bazylika Mariacka (Kościół Wniebowzięcia Najświętszej Maryi Panny)",
+      "officialUrl": "https://mariacki.com/en/",
+      "geoApprox": {
+        "value": {
+          "lat": 50.06166667,
+          "lng": 19.93916667
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3ASaint%20Mary%20Basilica%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Saint Mary Basilica in Kraków"
+      },
+      "practical": {
+        "address": {
+          "value": "Plac Mariacki 5, Kraków",
+          "source": "https://krakow.pl/instcbi/15666/inst/84829/921/Kosciol-Wniebowziecia-Najswietszej-Marii-Panny-Mariacki.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "krakow.pl page dated 2021-11-04. Tickets are sold at Plac Mariacki 7 (mariacki.com)."
+        },
+        "hours": {
+          "visitors": {
+            "value": "Mon-Sat 11:30-18:00; Sundays and holidays 14:00-18:00.",
+            "source": "https://mariacki.com/en/tours-of-the-basilica/",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "Page last modified 2026-09-15. Ticket desk closes 15 minutes before the end of visiting hours. Outside these hours the church is open for Mass and prayer only."
+          },
+          "altarOpening": {
+            "value": "The Veit Stoss altarpiece opens at 11:50 Mon-Sat and at 14:10 on Sundays and holidays; it closes at 18:00.",
+            "source": "https://mariacki.com/en/tours-of-the-basilica/",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "On some Sundays and feast days there is no opening ceremony because the altar stays open during the liturgy (mariacki.com/en/tours-of-the-basilica-2/)."
+          },
+          "tower": {
+            "value": "Bugle Tower (Hejnalica): Tue-Sat 11:00-17:30; Sundays and holidays 13:00-17:30. Closed from November to April.",
+            "source": "https://mariacki.com/en/tours-of-the-bugle-tower/",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "Season from https://mariacki.com/en/tourists/ ('FROM NOVEMBER TO APRIL THE TOWER IS CLOSED'). Tower page (modified 2026-09-16) lists no Monday hours. Tower is CLOSED on the check date season (Nov 2026-Apr 2027)."
+          }
+        },
+        "closed": {
+          "value": "Tower closed November-April and on Mondays. Basilica tourist visits closed Holy Saturday to Easter Monday (2026 dates shown).",
+          "source": "https://mariacki.com/en/tourists/",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Holy Week 2026 only on the page; 2027 dates not yet published."
+        },
+        "tickets": {
+          "basilica": {
+            "value": "Regular 20 PLN; reduced 10 PLN (ages 7-18, students 19-26, seniors 65+).",
+            "source": "https://mariacki.com/en/tours-of-the-basilica/",
+            "checked": "2026-10-31",
+            "status": "verified-online"
+          },
+          "tower": {
+            "value": "Regular 20 PLN; reduced 15 PLN (ages 7-18, students 19-26, seniors 65+).",
+            "source": "https://mariacki.com/en/tours-of-the-bugle-tower/",
+            "checked": "2026-10-31",
+            "status": "verified-online"
+          }
+        },
+        "booking": {
+          "value": "Basilica tickets at the visitor desk, Plac Mariacki 7. Tower: no advance booking; tickets only at the visitor centre on the day; tours every 25 minutes, up to 15 people per group; no children under 7.",
+          "source": "https://mariacki.com/en/tours-of-the-bugle-tower/",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Tower may close in bad weather; tower entrance is on Floriańska Street."
+        },
+        "entrance": {
+          "value": "Tourists use the south-side entrance, not the main entrance from the Market Square.",
+          "source": "https://mariacki.com/en/tours-of-the-basilica-2/",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "rules": {
+          "value": "Half of the church is open to tourists (presbytery and main altar, by ticket); the other half is for prayer and confession only. Keep silence.",
+          "source": "https://mariacki.com/en/tourists/",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "timeToAllow": null
+      },
+      "facts": {
+        "building": {
+          "value": "A first church stood here around 1221-22; the present church dates from 1355-65.",
+          "source": "https://krakow.pl/instcbi/15666/inst/84829/921/Kosciol-Wniebowziecia-Najswietszej-Marii-Panny-Mariacki.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "krakow.pl page dated 2021-11-04."
+        },
+        "altarpiece": {
+          "value": "Veit Stoss carved the altarpiece from 1477 to 1489: oak structure, larch background, linden figures. The center shows the Dormition of the Virgin among the apostles.",
+          "source": "https://mariacki.com/en/st-marys-basilica/st-marys-altar-by-veit-stoss/",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "towers": {
+          "value": "The north tower (bugle tower) is 82 m high, the south bell tower 69 m. The north tower's Gothic cupola dates from 1478, the south tower's late-Renaissance cupola from 1592.",
+          "source": "https://mariacki.com/en/st-marys-basilica/st-marys-towers/",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Page last modified 2021-06-10."
+        },
+        "polychromy": {
+          "value": "Jan Matejko painted the presbytery and nave walls in 1889-91, with Józef Mehoffer and Stanisław Wyspiański.",
+          "source": "https://krakow.pl/instcbi/15666/inst/84829/921/Kosciol-Wniebowziecia-Najswietszej-Marii-Panny-Mariacki.html",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hejnal": {
+          "value": "The hejnał is played every hour, day and night, to the four directions from the taller tower, at a height of 54 m. Firefighter-trumpeters play it.",
+          "source": "https://krakow.pl/miasto-z-kultura/72182,artykul,hejnal.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Height 54 m from https://mariacki.com/en/st-marys-basilica/st-marys-towers/. culture.pl: a team of seven trumpeter-firefighters on 24-hour shifts."
+        },
+        "hejnalNoonRadio": {
+          "value": "Polish Radio has broadcast the noon hejnał since 1927.",
+          "source": "https://krakow.pl/miasto-z-kultura/72182,artykul,hejnal.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "culture.pl adds: except during WWII."
+        },
+        "hejnal1392": {
+          "value": "The earliest record is in city accounts for 1392, which paid a trumpeter in the tower.",
+          "source": "https://culture.pl/en/article/the-hejnal-trumpet-call-of-krakow-fact-vs-fiction",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "culture.pl (Adam Mickiewicz Institute). krakow.pl says the start date is not known exactly."
+        },
+        "legendArrow": {
+          "value": "A legend says the melody breaks off where a watchman was struck by a Tatar arrow.",
+          "source": "https://krakow.pl/miasto-z-kultura/72182,artykul,hejnal.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "culture.pl: first written down by Eric P. Kelly in his 1928 novel 'The Trumpeter of Krakow'; some historians call it a 20th-century invention."
+        },
+        "legendBrothers": {
+          "value": "A legend says two brothers built the two towers; the younger killed the elder out of jealousy when the south tower grew taller.",
+          "source": "https://mariacki.com/en/st-marys-basilica/st-marys-towers/",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "town-hall-tower": {
+      "officialName": "Wieża Ratuszowa (Muzeum Krakowa)",
+      "officialUrl": "https://muzeumkrakowa.pl/en/branches/town-hall-tower",
+      "geoApprox": {
+        "value": {
+          "lat": 50.06147222,
+          "lng": 19.93647222
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3ATown%20Hall%20Tower%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Town Hall Tower in Kraków"
+      },
+      "practical": {
+        "address": {
+          "value": "Rynek Główny 1, 31-001 Kraków",
+          "source": "https://muzeumkrakowa.pl/en/branches/town-hall-tower",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "value": "Mon 11:00-16:00; Tue-Sun 10:00-18:00.",
+          "source": "https://muzeumkrakowa.pl/en/branches/town-hall-tower",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Same on the museum-wide hours page. No winter timetable published; last entry not stated."
+        },
+        "closed": {
+          "value": "1 November and 11 November.",
+          "source": "https://muzeumkrakowa.pl/en/branches/town-hall-tower",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Listed as 'in the near future'. All Museum of Krakow branches close on 1 November (All Saints' Day)."
+        },
+        "tickets": {
+          "value": "Normal 22 PLN, reduced 16 PLN, family (max 4) 44 PLN. Free on Monday.",
+          "source": "https://muzeumkrakowa.pl/en/branches/town-hall-tower",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "booking": {
+          "value": "Tickets via the museum's online ticket and booking site; info@muzeumkrakowa.pl for reservations.",
+          "source": "https://muzeumkrakowa.pl/en/branches/town-hall-tower",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "steps": {
+          "value": "The top visitor floor is reached by 110 steps.",
+          "source": "https://muzeumkrakowa.pl/plik-do-pobrania/811",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "timeToAllow": null
+      },
+      "facts": {
+        "height": {
+          "value": "About 70-75 m tall.",
+          "source": "https://muzeumkrakowa.pl/plik-do-pobrania/811",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Sources conflict: Muzeum Krakowa leaflet says 75 m; VisitMalopolska (regional tourism portal) says 70 m. Do not publish a number."
+        },
+        "firstMention1316": {
+          "value": "The town hall is first mentioned in 1316.",
+          "source": "https://muzeumkrakowa.pl/plik-do-pobrania/811",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "VisitMalopolska agrees (1316)."
+        },
+        "demolished1820": {
+          "value": "In 1820 the town hall and its granary were demolished; only the tower was kept.",
+          "source": "https://muzeumkrakowa.pl/plik-do-pobrania/811",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "VisitMalopolska: 'all that remains of the town hall that was demolished in 1820'."
+        },
+        "clock1524": {
+          "value": "A clock bought in Nuremberg was installed in 1524; since 2000 the clock has been radio-controlled.",
+          "source": "https://muzeumkrakowa.pl/plik-do-pobrania/811",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "cellars": {
+          "value": "The cellars held prison dungeons and a torture chamber, next to the Świdnica Cellar tavern, named for beer from Świdnica.",
+          "source": "https://muzeumkrakowa.pl/plik-do-pobrania/811",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "VisitMalopolska: the basement now holds a stage of Teatr Ludowy and a cafe."
+        },
+        "lions": {
+          "value": "Two stone lions flank the stairs at the entrance.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/wieza-ratuszowa",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Regional tourism portal (Marshal's Office of Małopolska)."
+        }
+      }
+    },
+    "florian-gate-and-barbican": {
+      "officialName": "Brama Floriańska i Barbakan (Muzeum Krakowa: Barbakan, Mury Obronne)",
+      "officialUrl": "https://www.muzeumkrakowa.pl/en/branches/barbican",
+      "geoApprox": {
+        "value": {
+          "lat": 50.06472222,
+          "lng": 19.94138889
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AFlorian%20Gate%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Florian Gate in Kraków. Barbican: Category:Barbakan in Kraków 50.06553056, 19.94165556."
+      },
+      "practical": {
+        "address": {
+          "value": "Barbakan: ul. Basztowa 1, 30-547 Kraków. Florian Gate is at the north end of ul. Floriańska.",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/barbican",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "value": "Barbican and City Defence Walls: Tue-Sun 10:30-18:00; last entry 30 minutes before closing.",
+          "source": "https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Notice dated 30 Oct 2026: final entry 17:00 that day due to weather. The gate itself is a public passage, open at all times (implicit)."
+        },
+        "season": {
+          "value": "Open April to October.",
+          "source": "https://karnet.krakowculture.pl/en/18007-krakow-the-barbican-and-the-defensive-wall",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Karnet (city culture portal) says 'can be visited from April to October' with older prices (18/14 PLN). The Muzeum Krakowa branch page (opened today) shows Tue-Sun hours with no season. Conflict: check before publishing whether it closes for winter."
+        },
+        "closed": {
+          "value": "Monday; 1 November (all Museum of Krakow branches).",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/barbican",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "tickets": {
+          "value": "Normal 22 PLN, reduced 16 PLN, family (up to 4) 44 PLN; one ticket covers Barbican and City Defence Walls.",
+          "source": "https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "No free day listed for this branch. Karnet still shows 18/14/36 PLN (outdated)."
+        },
+        "booking": {
+          "value": "Online ticket shop linked from the branch page.",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/barbican",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "timeToAllow": null
+      },
+      "facts": {
+        "gate1307": {
+          "value": "The Florian Gate (Porta Gloriae) was built in 1307.",
+          "source": "https://narowery.visitmalopolska.pl/en_GB/obiekt/-/poi/mury-obronne",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "VisitMalopolska regional portal."
+        },
+        "gateDecor": {
+          "value": "A relief of St. Florian from the early 18th century faces the city side; on the Planty side a stone Piast eagle designed by Jan Matejko was added in the 19th century.",
+          "source": "https://narowery.visitmalopolska.pl/en_GB/obiekt/-/poi/mury-obronne",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "surviving": {
+          "value": "The surviving stretch of wall includes the Florian Gate and three towers: Pasamoników, Ciesielska and Stolarska.",
+          "source": "https://narowery.visitmalopolska.pl/en_GB/obiekt/-/poi/mury-obronne",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "barbican1498": {
+          "value": "The Barbican was built in 1498-1499.",
+          "source": "https://plikimpi.krakow.pl/zalacznik/612242",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "City children's guide PDF on plikimpi.krakow.pl (publisher/date not shown). Karnet: nicknamed 'Rondel' (the saucepan)."
+        },
+        "wallsDemolished": {
+          "value": "Most of the fortifications were torn down early in the 19th century and replaced with the Planty park ring.",
+          "source": "https://karnet.krakowculture.pl/en/18007-krakow-the-barbican-and-the-defensive-wall",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "planty": {
+      "officialName": "Planty Krakowskie",
+      "officialUrl": "https://karnet.krakowculture.pl/en/17779-krakow-planty-garden-ring",
+      "geoApprox": {
+        "value": {
+          "lat": 50.06555556,
+          "lng": 19.94
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3APlanty%20%28Krak%C3%B3w%2C%20Stare%20Miasto%29",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Planty (Kraków, Stare Miasto). Linear park; single point only."
+      },
+      "practical": {
+        "address": {
+          "value": "Ring park around the Old Town, on the line of the former city walls.",
+          "source": "https://karnet.krakowculture.pl/en/17779-krakow-planty-garden-ring",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "value": "Public park, open at all times.",
+          "source": "https://karnet.krakowculture.pl/en/17779-krakow-planty-garden-ring",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit; no hours on the page."
+        },
+        "closed": null,
+        "tickets": {
+          "value": "Free.",
+          "source": "https://karnet.krakowculture.pl/en/17779-krakow-planty-garden-ring",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "size": {
+          "value": "About 4 km long, 21 ha, divided into eight gardens.",
+          "source": "https://karnet.krakowculture.pl/en/17779-krakow-planty-garden-ring",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "VisitMalopolska agrees: 4 km, 21 ha, eight gardens."
+        },
+        "origin": {
+          "value": "The park was laid out in the early 19th century on the site of the demolished city walls.",
+          "source": "https://narowery.visitmalopolska.pl/en_GB/obiekt/-/poi/planty-krakowskie",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Exact years (often given as 1822-1830) not on either official page opened; do not publish."
+        },
+        "radwanski": {
+          "value": "Feliks Radwański conceived the park; Florian Straszewski led the later work.",
+          "source": "https://karnet.krakowculture.pl/en/17779-krakow-planty-garden-ring",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "straszewskiMonument": {
+          "value": "In 1874 citizens funded a monument to Florian Straszewski, the park's first memorial.",
+          "source": "https://narowery.visitmalopolska.pl/en_GB/obiekt/-/poi/planty-krakowskie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "copernicus": {
+          "value": "A monument to Nicolaus Copernicus stands at the end of Gołębia Street (early 20th century).",
+          "source": "https://karnet.krakowculture.pl/en/17779-krakow-planty-garden-ring",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "collegium-maius": {
+      "officialName": "Collegium Maius (Muzeum Uniwersytetu Jagiellońskiego)",
+      "officialUrl": "https://maius.uj.edu.pl/en_US/zwiedzanie",
+      "geoApprox": {
+        "value": {
+          "lat": 50.06173889,
+          "lng": 19.93375556
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3ACollegium%20Maius%20%28Krak%C3%B3w%29",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Collegium Maius (Kraków)"
+      },
+      "practical": {
+        "address": {
+          "value": "ul. Jagiellońska 15, Kraków (corner of ul. św. Anny)",
+          "source": "https://maius.uj.edu.pl/en_gb/start",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Street number from a news item on the museum home page; corner location from the museum's history page."
+        },
+        "hours": {
+          "guided": {
+            "value": "Guided tours of the main exhibition Mon-Fri 10:00-13:00, every 30 minutes (last admission 12:30).",
+            "source": "https://maius.uj.edu.pl/en_US/zwiedzanie",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "Visiting page is undated; no seasonal hours given."
+          },
+          "unguided": {
+            "value": "Unguided visits Mon-Fri 13:30-17:00 (last admission 16:30); Sat 10:00-15:00 (last admission 14:30).",
+            "source": "https://maius.uj.edu.pl/en_US/zwiedzanie",
+            "checked": "2026-10-31",
+            "status": "verified-online"
+          },
+          "courtyard": {
+            "value": "Courtyard open daily 9:00-18:00.",
+            "source": "https://maius.uj.edu.pl/en_US/zwiedzanie",
+            "checked": "2026-10-31",
+            "status": "verified-online"
+          }
+        },
+        "closed": {
+          "value": "Sunday (no Sunday hours listed).",
+          "source": "https://maius.uj.edu.pl/en_US/zwiedzanie",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit from the timetable."
+        },
+        "tickets": {
+          "value": "Main exhibition unguided: normal 17 PLN, reduced 10 PLN, family 45 PLN. Guided: normal 26 PLN, reduced 14 PLN. Extended exhibition (guided only): normal 31 PLN, reduced 25 PLN. Free unguided visits Wednesday 13:30-17:00.",
+          "source": "https://maius.uj.edu.pl/en_US/zwiedzanie",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Official page opened today but undated; prices look low for 2026. Confirm on bilety.uj.edu.pl before publishing."
+        },
+        "booking": {
+          "value": "Tickets at the museum ticket office or online at bilety.uj.edu.pl. Extended tour in English Mon-Fri at 13:00.",
+          "source": "https://maius.uj.edu.pl/en_US/zwiedzanie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "closedSections": {
+          "value": "Currently closed: Estreicher's Corner, the Professors' Garden and the interactive exhibition.",
+          "source": "https://maius.uj.edu.pl/en_US/zwiedzanie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "timeToAllow": null
+      },
+      "facts": {
+        "oldestBuilding": {
+          "value": "Collegium Maius is the oldest university building in Poland.",
+          "source": "https://maius.uj.edu.pl/en_GB/muzeum/historia",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "founded1364": {
+          "value": "The university was founded on 12 May 1364 by King Casimir the Great.",
+          "source": "https://en.uj.edu.pl/about-university/overview",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "house1400": {
+          "value": "In 1400 King Władysław Jagiełło gave the university a town house bought from councillor Piotr Gerhardsdorf.",
+          "source": "https://maius.uj.edu.pl/en_GB/muzeum/historia",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "courtyard": {
+          "value": "After fires in 1462 and 1492 the houses were joined around a late-Gothic arcaded courtyard.",
+          "source": "https://maius.uj.edu.pl/en_GB/muzeum/historia",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "copernicus": {
+          "value": "Nicolaus Copernicus studied in Kraków in 1491-1495.",
+          "source": "https://www.krakow.pl/ccb_en/10627,artykul,collegium_maius.html",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "clock": {
+          "value": "The courtyard clock shows a procession of six figures, including Queen Jadwiga and King Władysław Jagiełło, to music by Jan of Lublin; it also plays Gaudeamus Igitur. The present clock began working on 30 September 2000.",
+          "source": "https://maius.uj.edu.pl/en_GB/grajacy-zegar",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Procession times not given on the official page."
+        }
+      }
+    },
+    "st-francis-basilica": {
+      "officialName": "Bazylika św. Franciszka z Asyżu (Franciszkanie Konwentualni)",
+      "officialUrl": "https://krakow.pl/instcbi/15666/inst/84827/921/Kosciol-sw-Franciszka-z-Asyzu-Franciszkanow-Konwentualnych.html",
+      "geoApprox": {
+        "value": {
+          "lat": 50.059128,
+          "lng": 19.935725
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AChurch%20of%20St.%20Francis%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Church of St. Francis in Kraków"
+      },
+      "practical": {
+        "address": {
+          "value": "pl. Wszystkich Świętych 5, 31-004 Kraków",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-sw-franciszka-z-asyzu-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "krakow.pl agrees (Plac Wszystkich Świętych 5)."
+        },
+        "hours": {
+          "value": null,
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "No official visiting hours found; the Franciscan friary site was not located. Active church: avoid sightseeing during Mass."
+        },
+        "closed": null,
+        "tickets": {
+          "value": "Free entry to the church.",
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit; no official page states it."
+        },
+        "booking": null,
+        "photography": {
+          "value": "Photography allowed.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-sw-franciszka-z-asyzu-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "timeToAllow": null
+      },
+      "facts": {
+        "built": {
+          "value": "The church was built between 1237 and 1269.",
+          "source": "https://krakow.pl/instcbi/15666/inst/84827/921/Kosciol-sw-Franciszka-z-Asyzu-Franciszkanow-Konwentualnych.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "krakow.pl page dated 2021-11-09. VisitMalopolska: 'first church on the site was built in the 13th century'."
+        },
+        "fire1850": {
+          "value": "The 1850 city fire nearly destroyed the church; it was rebuilt from 1850 to 1912.",
+          "source": "https://krakow.pl/instcbi/15666/inst/84827/921/Kosciol-sw-Franciszka-z-Asyzu-Franciszkanow-Konwentualnych.html",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "wyspianskiPolychromy": {
+          "value": "Stanisław Wyspiański painted the polychrome of flowers, herbs and stars in the chancel and transept in 1896.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-sw-franciszka-z-asyzu-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "godTheFather": {
+          "value": "Wyspiański's 'God the Father - Let There Be!' window is above the main entrance; he designed his windows in 1897 and 1902, and the God the Father window was put in place in 1904.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-sw-franciszka-z-asyzu-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Year 1904 from krakow.pl ('umieszczony w 1904 r. w fasadzie nad chórem'). Karnet: Wyspiański designed glass for eight windows; chancel windows show the four elements, Blessed Salomea and St Francis."
+        },
+        "mehoffer": {
+          "value": "The Stations of the Cross are by Józef Mehoffer.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-sw-franciszka-z-asyzu-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "basilica1920": {
+          "value": "Raised to minor basilica on 23 February 1920.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-sw-franciszka-z-asyzu-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "popesWindow": {
+          "value": "Across the street, at ul. Franciszkańska 3, is the Bishops' Palace. Karol Wojtyła lived there from 1964 to 1978; as Pope John Paul II he first greeted crowds from the 'Papal Window' in 1979. A Venetian glass mosaic portrait of him by Magdalena Czeska was unveiled in the window in 2018.",
+          "source": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/palac-biskupow-krakowskich-okno-papieskie-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "church-of-sts-peter-and-paul": {
+      "officialName": "Kościół Świętych Apostołów Piotra i Pawła",
+      "officialUrl": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-sw-piotra-i-pawla-w-krakowie",
+      "geoApprox": {
+        "value": {
+          "lat": 50.05694444,
+          "lng": 19.93888889
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3ASaints%20Peter%20and%20Paul%20church%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Saints Peter and Paul church in Kraków"
+      },
+      "practical": {
+        "address": {
+          "value": "ul. Grodzka 52a, 31-044 Kraków",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-sw-piotra-i-pawla-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "church": {
+            "value": null,
+            "source": null,
+            "checked": "2026-10-31",
+            "status": "to-recheck",
+            "note": "No official church visiting hours found."
+          },
+          "pantheonCrypt": {
+            "value": "National Pantheon crypt tours: Mon-Fri 10:00-17:00, Sat 10:00-14:00, Sun 13:30-17:00.",
+            "source": "https://visitmalopolska.pl/en/obiekt/-/poi/panteon-kosciol-sw-piotra-i-pawla-w-krakowie",
+            "checked": "2026-10-31",
+            "status": "to-recheck",
+            "note": "From a Notes field on the VisitMalopolska regional portal, undated; no Pantheon/parish page opened."
+          },
+          "pendulum": {
+            "value": "Foucault pendulum demonstrations on Thursdays.",
+            "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-sw-piotra-i-pawla-w-krakowie",
+            "checked": "2026-10-31",
+            "status": "to-recheck",
+            "note": "No time given; confirm with the parish before publishing."
+          }
+        },
+        "closed": null,
+        "tickets": {
+          "value": null,
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Church entry presumed free; crypt price not found on an official page."
+        },
+        "booking": null,
+        "photography": {
+          "value": "Filming and photography permitted.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-sw-piotra-i-pawla-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "timeToAllow": null
+      },
+      "facts": {
+        "firstBaroque": {
+          "value": "It is the first Baroque building in Kraków, built for the Jesuits.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-sw-piotra-i-pawla-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Common dating 1597-1619 not stated on the page opened; it says 'built in the 16th century'. Do not publish years until confirmed."
+        },
+        "architects": {
+          "value": "Giovanni de Rossi designed it; Giuseppe Brizio and then Giovanni Maria Bernardoni led the building; Giovanni Trevano designed the facade, dome and interior.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-sw-piotra-i-pawla-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "apostles": {
+          "value": "Statues of the twelve apostles stand on plinths along the front fence. They are copies of destroyed originals in Pińczów limestone, designed by Kacper Bażanka; David Heel's work dates from 1722.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-sw-piotra-i-pawla-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "pendulum": {
+          "value": "The church holds the longest Foucault pendulum in Poland, 46.5 m.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-sw-piotra-i-pawla-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "pantheon": {
+          "value": "Since 2010 the crypt has held the National Pantheon; the first part opened in 2012, 400 years after Piotr Skarga's death. Buried here: Piotr Skarga (1612), Sławomir Mrożek (2013), Krzysztof Penderecki (2022).",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/panteon-kosciol-sw-piotra-i-pawla-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Church page says 'since 2010'; Pantheon page says the idea arose in 2009 and the first part opened in 2012."
+        },
+        "skargaStatue": {
+          "value": "The statue of Piotr Skarga in front of the church dates from 1869, by Oskar Sosnowski.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-sw-piotra-i-pawla-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Commonly attributed elsewhere to a 2001 statue; check before publishing."
+        }
+      }
+    },
+    "st-andrews-church": {
+      "officialName": "Kościół św. Andrzeja Apostoła (Klaryski)",
+      "officialUrl": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-pw-sw-andrzeja-apostola-w-krakowie",
+      "geoApprox": {
+        "value": {
+          "lat": 50.05660556,
+          "lng": 19.9384
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3ASaint%20Andrew%20church%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Saint Andrew church in Kraków"
+      },
+      "practical": {
+        "address": {
+          "value": "ul. Grodzka 54, 31-044 Kraków",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-pw-sw-andrzeja-apostola-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "value": null,
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "No official visiting hours found; church of the Poor Clares, usually viewed from outside or during services."
+        },
+        "closed": null,
+        "tickets": {
+          "value": null,
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Not stated; presumed free."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "built": {
+          "value": "The church was built between 1079 and 1098 and keeps its Romanesque exterior.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-pw-sw-andrzeja-apostola-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "fortified": {
+          "value": "Its two Romanesque towers and westwork made it a fortified church; Jan Długosz records that residents sheltered inside during the first Tatar invasion (1241).",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-pw-sw-andrzeja-apostola-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Page says 'first Tartar invasion'; the year 1241 is the standard date for that invasion, not on the page."
+        },
+        "poorClares": {
+          "value": "The Poor Clares came to Kraków in 1316 and were given the church four years later.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-pw-sw-andrzeja-apostola-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "baroque": {
+          "value": "Around 1700 the interior was remade in Baroque style; the towers got Baroque domes in 1639.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kosciol-pw-sw-andrzeja-apostola-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "kanonicza-street": {
+      "officialName": "Ulica Kanonicza",
+      "officialUrl": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-kanonicza",
+      "geoApprox": {
+        "value": {
+          "lat": 50.05652778,
+          "lng": 19.9375
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AKanonicza%20Street%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Kanonicza Street in Kraków"
+      },
+      "practical": {
+        "address": {
+          "value": "Ulica Kanonicza, between ul. Grodzka/Senacka and Wawel Hill.",
+          "source": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-kanonicza",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Street; description inferred from the page."
+        },
+        "hours": {
+          "value": "Public street, open at all times.",
+          "source": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-kanonicza",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "closed": null,
+        "tickets": {
+          "value": "Free.",
+          "source": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-kanonicza",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "name1401": {
+          "value": "The street took its present name in 1401, when the canons of the Kraków chapter began building brick houses here.",
+          "source": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-kanonicza",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "fire1455": {
+          "value": "A fire in 1455 destroyed many Gothic houses; they were rebuilt in late-Gothic and Renaissance styles.",
+          "source": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-kanonicza",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "no21Wojtyla": {
+          "value": "No. 21, the Deans' House (mid-16th century, by Santi Gucci): Bishop Karol Wojtyła lived here in the 1950s and 1960s; it now holds the Archdiocesan Museum.",
+          "source": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-kanonicza",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "The page also lists the Archdiocesan Museum at no. 19; internal inconsistency."
+        },
+        "no25Dlugosz": {
+          "value": "No. 25, the Długosz House (14th century): canon Jan Długosz lived here in the 15th century and wrote his chronicle of Poland.",
+          "source": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-kanonicza",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "no17Ciolek": {
+          "value": "No. 17, Bishop Erazm Ciołek's palace (turn of the 15th-16th centuries), is now a branch of the National Museum.",
+          "source": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-kanonicza",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "wawel-castle": {
+      "officialName": "Zamek Królewski na Wawelu (Państwowe Zbiory Sztuki)",
+      "officialUrl": "https://wawel.krakow.pl/en",
+      "geoApprox": {
+        "value": {
+          "lat": 50.0544,
+          "lng": 19.9366
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AWawel%20Castle",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Wawel Castle"
+      },
+      "practical": {
+        "address": {
+          "value": "Wawel 5, 31-001 Kraków",
+          "source": "https://visitmalopolska.pl/obiekt/-/poi/zamek-krolewski-na-wawelu",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "VisitMalopolska regional portal."
+        },
+        "hours": {
+          "hill": {
+            "value": "Wawel Hill open until 18:00; November-March until 17:30.",
+            "source": "https://wawel.krakow.pl/en/what-to-see",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "Opening time not given on the official page. visitkrakow.com says grounds open from 6:00."
+          },
+          "exhibitions": {
+            "value": "Tue-Sun 9:00-17:00; Monday 10:00-16:00 (selected exhibitions, free). Last admission varies: Castle 2nd floor 50 min, 1st floor 60 min, 1st+2nd combined 120 min, Crown Treasury 40 min, Armoury 30 min before closing.",
+            "source": "https://wawel.krakow.pl/en/what-to-see",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "Listed for October and December 2026. No separate winter timetable published."
+          },
+          "freeNovember2026": {
+            "value": "Free November 2026: Mon 10:00-16:00 free Castle First Floor (Royal Private Apartments), Wawel Recovered, Between the Walls; Tue-Sun 9:00-17:00 free Castle Second Floor (State Rooms, Ottoman tents), Castle Underground (Lost Wawel, Lapidarium), Between the Walls. Paid in November: Castle First Floor Tue-Sun (57/43 PLN), Crown Treasury (47/35 PLN), Armoury (47/35 PLN).",
+            "source": "https://wawel.krakow.pl/en/what-to-see",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "Free tickets: ticket offices on the day (8:45-16:00) or online from one week before; Mondays only at ticket offices; max 5 tickets per person; limited."
+          },
+          "nov11": {
+            "value": "11 November 2026: only Castle Second Floor (9:00-17:00, last admission 16:00) and Armoury (9:00-17:00, last 16:30) open; ticket offices closed, free tickets online only.",
+            "source": "https://wawel.krakow.pl/en/what-to-see",
+            "checked": "2026-10-31",
+            "status": "verified-online"
+          },
+          "ticketOffices": {
+            "value": "Ticket windows Tue-Sun 8:45-18:20, Monday until 16:30. Visitor Services daily 8:30-17:00.",
+            "source": "https://wawel.krakow.pl/en/what-to-see",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "During Free November the ticket offices are listed as 8:45-16:00."
+          }
+        },
+        "closed": {
+          "value": "1 November (castle closed). Reservations Office also closed 1 Jan, Easter Saturday-Monday, 11 Nov, 24-25 Dec.",
+          "source": "https://wawel.krakow.pl/en/what-to-see",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Holiday list from https://wawel.krakow.pl/en/hours-tickets-reservations-luggage; it is given for the Reservations Office, not confirmed for the exhibitions."
+        },
+        "tickets": {
+          "value": "Castle 1st & 2nd floor combined 95/71 PLN; 1st floor (Royal Private Apartments) 57/43; 2nd floor (State Rooms) 57/43; Castle Underground (Lost Wawel) 47/35; Crown Treasury 47/35; Armoury 47/35; Looking for the Dragon 35/26; Dragon's Den 15 PLN; Wawel for Enthusiasts combined 199/149; 'Wawel - The Most Precious' guided tour 155/116 (regular/reduced).",
+          "source": "https://wawel.krakow.pl/en/common-questions",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Dragon's Den reduced price garbled on the page. Cathedral, Royal Tombs and Sigismund Bell are NOT sold by the castle."
+        },
+        "hillFree": {
+          "value": "Entering the grounds of Wawel Hill is generally free; exhibitions need tickets.",
+          "source": "https://visitkrakow.com/the-wawel-hill-castle/",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "visitkrakow.com; the official castle pages do not state it explicitly."
+        },
+        "booking": {
+          "value": "Online tickets (bilety.wawel.krakow.pl) a month ahead; tickets are limited by conservation rules and may sell out. Group reservations at least 14 days ahead.",
+          "source": "https://wawel.krakow.pl/en/common-questions",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "luggage": {
+          "value": "No backpacks, large bags, strollers, umbrellas or walking poles in exhibitions; leave them at the Checkroom in the Arcaded Courtyard (no suitcases or bags larger than hand luggage). Security screening at the entrance.",
+          "source": "https://wawel.krakow.pl/en/hours-tickets-reservations-luggage",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "timeToAllow": {
+          "value": "Castle 2nd floor about 50 min; 1st floor about 60 min; Castle Underground about 60 min; Crown Treasury about 40 min; Armoury about 40 min; Royal Gardens about 20 min; viewing platform about 20 min.",
+          "source": "https://wawel.krakow.pl/en/common-questions",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      },
+      "facts": {
+        "renaissance1504": {
+          "value": "Around 1504 King Alexander Jagiellon began rebuilding the residence; Sigismund the Old continued from 1507 and the new palace with its arcaded courtyard was finished around 1540.",
+          "source": "https://visitmalopolska.pl/obiekt/-/poi/zamek-krolewski-na-wawelu",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "VisitMalopolska (regional tourism portal, Polish page)."
+        },
+        "architects": {
+          "value": "Architects included Eberhard Rosenberger of Koblenz, Francesco the Florentine (d. 1516) and Bartolomeo Berrecci of Florence (d. 1537).",
+          "source": "https://visitmalopolska.pl/obiekt/-/poi/zamek-krolewski-na-wawelu",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "courtMoved": {
+          "value": "Around 1610 the royal court settled in Warsaw under Sigismund III Vasa.",
+          "source": "https://visitmalopolska.pl/obiekt/-/poi/zamek-krolewski-na-wawelu",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Same page also says 'at the end of the 16th century'; give no single year."
+        },
+        "austrians1796": {
+          "value": "In 1796 the Austrians turned the castle into a military garrison.",
+          "source": "https://visitmalopolska.pl/obiekt/-/poi/zamek-krolewski-na-wawelu",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "tapestries": {
+          "value": "Of about 170 tapestries Sigismund Augustus ordered from Brussels in 1550-1560, 138 survive; 136 are at Wawel.",
+          "source": "https://wawel.krakow.pl/en/collection-highlights",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "ottomanTents": {
+          "value": "Most of the Ottoman tents were captured at the Battle of Vienna in 1683 by John III Sobieski; they are shown only from time to time.",
+          "source": "https://wawel.krakow.pl/en/collection-highlights",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "wawel-cathedral": {
+      "officialName": "Królewska Archikatedralna Bazylika śś. Stanisława i Wacława na Wawelu (Katedra Wawelska)",
+      "officialUrl": "https://www.katedra-wawelska.pl/en",
+      "geoApprox": {
+        "value": {
+          "lat": 50.05463889,
+          "lng": 19.93541667
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AWawel%20Cathedral",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Wawel Cathedral"
+      },
+      "practical": {
+        "address": {
+          "value": "Wawel 3, 31-001 Kraków",
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Street number not found on an official page opened today."
+        },
+        "hours": {
+          "cathedralTombsBell": {
+            "value": "Cathedral, Sigismund Bell and Royal Tombs: Mon-Sat 9:00-15:30; Sunday 12:30-15:30.",
+            "source": "https://www.katedra-wawelska.pl/en",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "No separate summer/winter hours on the page. Masses at 6:30, 7:00, 7:30, 16:30 (https://www.katedra-wawelska.pl/en/?p=727). One-off: 20 Dec (year not shown) open only about 14:00-15:30."
+          },
+          "cathedralMuseum": {
+            "value": "Cathedral Museum: Mon-Sat 9:00-16:00; closed Sunday.",
+            "source": "https://www.katedra-wawelska.pl/en",
+            "checked": "2026-10-31",
+            "status": "to-recheck",
+            "note": "Another page carries a standing notice 'The Cathedral Museum is closed for visitors' (https://www.katedra-wawelska.pl/en/?p=727). Conflict."
+          }
+        },
+        "closed": {
+          "value": "Closed to visitors on Good Friday, Holy Saturday, Easter Sunday, Christmas Eve and Christmas Day.",
+          "source": "https://www.katedra-wawelska.pl/en/?p=30",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Sunday sightseeing only from 12:30 (morning reserved for worship)."
+        },
+        "tickets": {
+          "value": "One ticket covers the Cathedral (Royal Tombs, Sigismund Bell), Cathedral Museum and Archdiocesan Museum: individual 25 PLN regular, 17 PLN concession; group 22/16 PLN per person. Prices from 1 Jan 2026.",
+          "source": "https://www.katedra-wawelska.pl/en",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Concession categories not stated. Wawel Royal Castle does not sell cathedral tickets (wawel.krakow.pl/en/common-questions)."
+        },
+        "booking": null,
+        "audioGuide": {
+          "value": "Royal Tombs audio guide takes about 10 minutes.",
+          "source": "https://www.katedra-wawelska.pl/en/?p=30",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "timeToAllow": null
+      },
+      "facts": {
+        "consecrated1364": {
+          "value": "The Gothic cathedral was built in phases from 1320 and consecrated on 28 March 1364; earlier churches stood here from soon after 1000 (Romanesque church consecrated 1142).",
+          "source": "https://www.katedra-wawelska.pl/en/?p=8",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "coronations": {
+          "value": "The first coronation here was Władysław the Short's in 1320; the cathedral then became the coronation church of Polish rulers.",
+          "source": "https://www.katedra-wawelska.pl/en/?p=8",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "stanislaus": {
+          "value": "Bishop Stanislaus was murdered in 1079 on the orders of King Bolesław the Bold and canonized in 1253; his grave became a pilgrimage site.",
+          "source": "https://www.katedra-wawelska.pl/en/?p=8",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "sigismundChapel": {
+          "value": "King Sigismund the Old commissioned the Sigismund Chapel, designed by Bartolomeo Berrecci; its gilded dome holds the tombs of the last Jagiellonian kings.",
+          "source": "https://www.katedra-wawelska.pl/en/?p=8",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Gilded dome and last-Jagiellonian tombs from krakow.pl (Katedra na Wawelu, 2021-11-10)."
+        },
+        "sigismundBell": {
+          "value": "The Sigismund Bell was cast in 1520 by Hans Beham of Nuremberg. It weighs over 12 tonnes with its clapper and is still swung by hand by twelve ringers, about 25 times a year on major holidays and anniversaries.",
+          "source": "https://culture.pl/en/article/the-zygmunt-bell-the-sound-of-polish-history",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "crypts": {
+          "value": "Mickiewicz and Słowacki lie in the Crypt of the Bards; Marshal Józef Piłsudski and General Władysław Sikorski are also buried in the vaults.",
+          "source": "https://krakow.pl/instcbi/1297/inst/10942/784/Katedra-na-Wawelu.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Piłsudski, Sikorski and Słowacki also on https://www.katedra-wawelska.pl/en/?p=8."
+        }
+      }
+    },
+    "dragons-den": {
+      "officialName": "Smocza Jama (Wawel Royal Castle) and Smok Wawelski statue",
+      "officialUrl": "https://wawel.krakow.pl/en/what-to-see/dragons-den",
+      "geoApprox": {
+        "value": {
+          "lat": 50.053018,
+          "lng": 19.933585
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AWawel%20Dragon%20monument",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Wawel Dragon monument. Point is the dragon statue at the cave exit on the river side; the cave entrance is up on Wawel Hill."
+      },
+      "practical": {
+        "address": {
+          "value": "Entrance on Wawel Hill behind the Thieves' Tower; exit at the Vistula embankment by the dragon statue.",
+          "source": "https://karnet.krakowculture.pl/en/3-krakow-dragons-den",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Statue reachable from ul. Bernardyńska, ul. Smocza or the Vistula boulevards (krakow.pl)."
+        },
+        "hours": {
+          "value": "Seasonal, until 31 October; September-October 9:00-17:00, last admission 10 minutes before closing.",
+          "source": "https://wawel.krakow.pl/en/what-to-see/dragons-den",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Start date not on the official page. Karnet (city culture portal) gives '23 April - 31 October, daily 10:00-17:30' with old prices; treat as background only."
+        },
+        "closed": {
+          "value": "Closed from 1 November until the spring reopening; not part of Free November 2026.",
+          "source": "https://wawel.krakow.pl/en/what-to-see/dragons-den",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Den is CLOSED on the check date season (Nov 2026-spring 2027). Spring opening date for 2027 not published."
+        },
+        "tickets": {
+          "value": "Regular 15 PLN, reduced 10 PLN.",
+          "source": "https://wawel.krakow.pl/en/what-to-see/dragons-den",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Karnet still shows 9/7 PLN (outdated)."
+        },
+        "booking": {
+          "value": "Online at bilety.wawel.krakow.pl or at the Visitors Center ticket windows.",
+          "source": "https://wawel.krakow.pl/en/what-to-see/dragons-den",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "timeToAllow": null
+      },
+      "facts": {
+        "route81m": {
+          "value": "The route through the cave is 81 m long and ends at the river.",
+          "source": "https://karnet.krakowculture.pl/en/3-krakow-dragons-den",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "inn": {
+          "value": "The cave once held an inn.",
+          "source": "https://karnet.krakowculture.pl/en/3-krakow-dragons-den",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "statue": {
+          "value": "The 6 m bronze dragon by Bronisław Chromy was placed on its rock in 1972. It breathes real fire, fed by gas.",
+          "source": "https://krakow.pl/instcbi/277531/inst/109885/2721/Smok-wawelski.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "krakow.pl page dated 2025-11-20. No official firing schedule found; in January 2025 the gas flame was paused for a fuel-use inspection (Popular Science, 31 Jan 2025, lead only). Do not publish a schedule."
+        },
+        "legend": {
+          "value": "A legend says the shoemaker Skuba fed the dragon a ram's hide stuffed with sulphur; the dragon drank from the Vistula until it burst.",
+          "source": "https://visitmalopolska.pl/en_GB/-/legendy-227",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "VisitMalopolska legends page; a different version credits Prince Krakus. Karnet tells the same Skuba version."
+        }
+      }
+    },
+    "kazimierz": {
+      "officialName": "Kazimierz",
+      "officialUrl": "https://visitmalopolska.pl/en/obiekt/-/poi/kazimierz-dzielnica-zydowska",
+      "geoApprox": {
+        "value": {
+          "lat": 50.05166667,
+          "lng": 19.94472222
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AKazimierz",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Kazimierz. District centroid."
+      },
+      "practical": {
+        "address": {
+          "value": "District south-east of the Old Town, between Wawel and the Vistula.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kazimierz-dzielnica-zydowska",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Descriptive."
+        },
+        "hours": null,
+        "closed": null,
+        "tickets": null,
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "founded1335": {
+          "value": "In 1335 King Casimir the Great founded a town bearing his name near Wawel.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kazimierz-dzielnica-zydowska",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "jews1494": {
+          "value": "After a pogrom in Kraków, Jews were moved to Kazimierz in 1494.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kazimierz-dzielnica-zydowska",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "VisitMalopolska says 1494; 1495 is also widely cited. Conflict: confirm with a museum source before publishing the year."
+        },
+        "untilWWII": {
+          "value": "Jewish Kazimierz flourished until World War II.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kazimierz-dzielnica-zydowska",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "sevenSynagogues": {
+          "value": "Kazimierz has seven synagogues.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kazimierz-dzielnica-zydowska",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "festival": {
+          "value": "The Jewish Culture Festival is held here every year.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/kazimierz-dzielnica-zydowska",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Start year not on the page."
+        }
+      }
+    },
+    "plac-nowy": {
+      "officialName": "Plac Nowy (Okrąglak)",
+      "officialUrl": "https://visitmalopolska.pl/en/obiekt/-/poi/plac-nowy-i-rzeznia-drobiu",
+      "geoApprox": {
+        "value": {
+          "lat": 50.0517,
+          "lng": 19.9449
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3ANew%20Square%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:New Square in Kraków"
+      },
+      "practical": {
+        "address": {
+          "value": "Plac Nowy, 31-056 Kraków",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/plac-nowy-i-rzeznia-drobiu",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "value": null,
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Market days and food-stall hours not on an official page."
+        },
+        "closed": null,
+        "tickets": {
+          "value": "Free (public square).",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/plac-nowy-i-rzeznia-drobiu",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "rotunda1900": {
+          "value": "The round market hall, the Okrąglak, was designed in 1899 by Jan Rzymkowski and opened in 1900. It is a twelve-sided brick and stone building.",
+          "source": "https://kolekcje.polin.pl/en/former-ritual-slaughterhouse-building-called-okraglak-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "POLIN Museum collections page. VisitMalopolska also gives 1900."
+        },
+        "slaughterhouse1927": {
+          "value": "In 1927 the Kraków Jewish community leased the site and set up a poultry slaughterhouse.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/plac-nowy-i-rzeznia-drobiu",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "POLIN calls it a former ritual slaughterhouse."
+        },
+        "fairs": {
+          "value": "Markets and fairs are held on the square, including Sunday clothing and pigeon markets.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/plac-nowy-i-rzeznia-drobiu",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "old-synagogue": {
+      "officialName": "Stara Synagoga (Muzeum Krakowa)",
+      "officialUrl": "https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices",
+      "geoApprox": {
+        "value": {
+          "lat": 50.051392,
+          "lng": 19.948572
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AOld%20Synagogue%20of%20Kazimierz%2C%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Old Synagogue of Kazimierz, Kraków"
+      },
+      "practical": {
+        "address": {
+          "value": "ul. Szeroka 24, 31-053 Kraków",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/synagoga-stara",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "value": "Mon 10:00-15:00; Tue-Sun 9:00-17:00. Last entry 30 minutes before closing (groups 60 minutes).",
+          "source": "https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Dec 18 open until 14:00; Dec 26 10:00-17:00 (year not shown, read as 2026)."
+        },
+        "closed": {
+          "value": "1, 11, 12 November; 10, 24, 25, 31 December.",
+          "source": "https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Listed as upcoming closures; all Museum of Krakow branches closed 1 November."
+        },
+        "tickets": {
+          "value": "Normal 22 PLN, reduced 16 PLN, family 44 PLN. Free on Monday (tickets can be reserved in advance on free days). Audio guide 15 PLN.",
+          "source": "https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "booking": {
+          "value": "Online ticket shop; free Monday tickets can be reserved ahead.",
+          "source": "https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "timeToAllow": null
+      },
+      "facts": {
+        "age": {
+          "value": "Dating from the 15th century, it is one of the oldest synagogue buildings in Poland.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/synagoga-stara",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "gucci": {
+          "value": "After a fire, Matteo Gucci of Florence led the restoration in the 16th century; the last fire was in 1773.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/synagoga-stara",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Exact 1557/1570 years not on the page; do not publish."
+        },
+        "kosciuszko": {
+          "value": "Tadeusz Kościuszko spoke in front of the synagogue, calling on Jews to fight for their common homeland.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/synagoga-stara",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Year not on the page (1794 usually cited)."
+        },
+        "ww2": {
+          "value": "The synagogue was plundered and destroyed in World War II and reopened after renovation in the 1950s; its permanent exhibition covers the history and culture of Kraków's Jews.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/synagoga-stara",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "remuh-synagogue-and-cemetery": {
+      "officialName": "Synagoga Remuh i Cmentarz Remuh (Gmina Wyznaniowa Żydowska w Krakowie)",
+      "officialUrl": "https://gwzkrakow.pl/en/cemeteries/",
+      "geoApprox": {
+        "value": {
+          "lat": 50.05267222,
+          "lng": 19.94725833
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3ARemuh%20Synagogue%20of%20Kazimierz%2C%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Remuh Synagogue of Kazimierz, Kraków. Cemetery: Category:Remuh Cemetery in Kraków 50.0525, 19.94694444."
+      },
+      "practical": {
+        "address": {
+          "value": "ul. Szeroka 40, 31-053 Kraków",
+          "source": "https://gwzkrakow.pl/en/cemeteries/",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "cemetery": {
+            "value": "Sunday-Friday 9:00-16:00; closed on Saturdays and Jewish holidays.",
+            "source": "https://gwzkrakow.pl/en/cemeteries/",
+            "checked": "2026-10-31",
+            "status": "verified-online",
+            "note": "Published by the Jewish Community of Kraków (© 2026). No seasonal hours."
+          },
+          "synagogue": {
+            "value": null,
+            "source": null,
+            "checked": "2026-10-31",
+            "status": "to-recheck",
+            "note": "No synagogue visiting hours on the community site opened today."
+          }
+        },
+        "closed": {
+          "value": "Saturday (Shabbat) and Jewish holidays.",
+          "source": "https://gwzkrakow.pl/en/cemeteries/",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "tickets": {
+          "value": null,
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "VisitMalopolska says entry rules and prices may change; no price on an official page."
+        },
+        "booking": null,
+        "rules": {
+          "value": "The synagogue is an active place of prayer.",
+          "source": "https://visitmalopolska.pl/obiekt/-/poi/synagoga-i-cmentarz-remuh",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Head-covering rule not found on an official page; to confirm."
+        },
+        "timeToAllow": null
+      },
+      "facts": {
+        "synagogue1558": {
+          "value": "A wooden synagogue built here in 1556 burned and was rebuilt in brick two years later; it was founded by the merchant Israel Isserles.",
+          "source": "https://visitmalopolska.pl/obiekt/-/poi/synagoga-i-cmentarz-remuh",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "VisitMalopolska Polish page."
+        },
+        "remuhName": {
+          "value": "'Remuh' (Remu) is an acronym of the Hebrew for Rabbi Moses Isserles, who is buried in the cemetery.",
+          "source": "https://visitmalopolska.pl/obiekt/-/poi/synagoga-i-cmentarz-remuh",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Burial from https://gwzkrakow.pl/en/cemeteries/."
+        },
+        "cemetery": {
+          "value": "Burials took place from the mid-16th to the late 18th century; the oldest preserved gravestone dates from 1552. The Austrian authorities closed the cemetery in 1800.",
+          "source": "https://gwzkrakow.pl/en/cemeteries/",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "restoration": {
+          "value": "The cemetery was almost destroyed in World War II; restoration began in 1959.",
+          "source": "https://gwzkrakow.pl/en/cemeteries/",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "wall": {
+          "value": "Gravestone fragments were set into the wall on the Szeroka side, forming a 'wailing wall'.",
+          "source": "https://visitmalopolska.pl/obiekt/-/poi/synagoga-i-cmentarz-remuh",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "szeroka-street": {
+      "officialName": "Ulica Szeroka",
+      "officialUrl": "https://narowery.visitmalopolska.pl/obiekt/-/poi/ulica-szeroka-krakow",
+      "geoApprox": {
+        "value": null,
+        "source": null,
+        "checked": "2026-10-31",
+        "status": "to-recheck",
+        "note": "No Commons category with coordinates found (tried 'Szeroka Street in Kraków'). Approximate: between Old Synagogue (50.051392, 19.948572) and Remuh (50.05267, 19.94726)."
+      },
+      "practical": {
+        "address": {
+          "value": "Ulica Szeroka, Kazimierz, 31-053 Kraków",
+          "source": "https://narowery.visitmalopolska.pl/obiekt/-/poi/ulica-szeroka-krakow",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Postcode from the Old Synagogue/Remuh addresses."
+        },
+        "hours": {
+          "value": "Public street, open at all times.",
+          "source": "https://narowery.visitmalopolska.pl/obiekt/-/poi/ulica-szeroka-krakow",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "closed": null,
+        "tickets": {
+          "value": "Free.",
+          "source": "https://narowery.visitmalopolska.pl/obiekt/-/poi/ulica-szeroka-krakow",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "mainSquare": {
+          "value": "Szeroka was the main square of the Jewish town.",
+          "source": "https://narowery.visitmalopolska.pl/obiekt/-/poi/ulica-szeroka-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "bawol1340": {
+          "value": "It was part of the village of Bawół, joined to Kazimierz in 1340; Jewish settlement here began in the late 15th century.",
+          "source": "https://narowery.visitmalopolska.pl/obiekt/-/poi/ulica-szeroka-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "synagogues": {
+          "value": "The Old Synagogue stands at no. 24; the Remuh Synagogue and cemetery at no. 40; the Popper Synagogue at no. 16 houses the Austeria bookshop.",
+          "source": "https://narowery.visitmalopolska.pl/obiekt/-/poi/ulica-szeroka-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "festivalConcert": {
+          "value": "The final concert of the Jewish Culture Festival takes place here every year.",
+          "source": "https://narowery.visitmalopolska.pl/obiekt/-/poi/ulica-szeroka-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "corpus-christi-basilica": {
+      "officialName": "Bazylika Bożego Ciała (Kanonicy Regularni Laterańscy)",
+      "officialUrl": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-bozego-ciala-w-krakowie",
+      "geoApprox": {
+        "value": {
+          "lat": 50.04979167,
+          "lng": 19.94493611
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3ACorpus%20Christi%20church%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Corpus Christi church in Kraków"
+      },
+      "practical": {
+        "address": {
+          "value": "ul. Bożego Ciała 26, 31-059 Kraków",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-bozego-ciala-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "value": null,
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "No official visiting hours found; active parish church."
+        },
+        "closed": null,
+        "tickets": {
+          "value": null,
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Presumed free; not stated."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "founded1340": {
+          "value": "Casimir the Great founded the brick church around 1340; it was consecrated in 1401 and building went on until 1477. The tower was finished in 1566-1582.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-bozego-ciala-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "canons": {
+          "value": "Władysław Jagiełło brought in the Canons Regular of the Lateran.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-bozego-ciala-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "boatPulpit": {
+          "value": "The 18th-century pulpit is shaped like a boat.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-bozego-ciala-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "altar1637": {
+          "value": "The main altar (1637) is from Baltazar Kuncz's workshop, with paintings by Tommaso Dolabella.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-bozego-ciala-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "basilica2005": {
+          "value": "Pope John Paul II made it a minor basilica in 2005.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-bozego-ciala-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "organ": {
+          "value": "It has had Kraków's largest organ since 1957.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bazylika-bozego-ciala-w-krakowie",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Superlative from a regional portal; avoid in copy unless confirmed by the parish."
+        }
+      }
+    },
+    "father-bernatek-footbridge": {
+      "officialName": "Kładka Ojca Bernatka",
+      "officialUrl": "https://krakow.pl/data/newsletterdp/834.pdf",
+      "geoApprox": {
+        "value": {
+          "lat": 50.0465,
+          "lng": 19.9476
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AFather%20Bernatek%20footbridge%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Father Bernatek footbridge in Kraków"
+      },
+      "practical": {
+        "address": {
+          "value": "Over the Vistula between Kazimierz (ul. Nadwiślańska side per the opening notice) and Podgórze.",
+          "source": "https://krakow.pl/data/newsletterdp/834.pdf",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Inferred from the 2010 press bulletin."
+        },
+        "hours": {
+          "value": "Public footbridge, open at all times.",
+          "source": "https://krakow.pl/data/newsletterdp/834.pdf",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "closed": null,
+        "tickets": {
+          "value": "Free.",
+          "source": "https://krakow.pl/data/newsletterdp/834.pdf",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "opened2010": {
+          "value": "The mayor opened the footbridge on 30 September 2010.",
+          "source": "https://krakow.pl/data/newsletterdp/834.pdf",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "City press office bulletin, 29 Sep 2010."
+        },
+        "length": {
+          "value": "The footbridge is 145 m long.",
+          "source": "https://krakow.pl/data/newsletterdp/834.pdf",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "City bulletin says 145 m; a hotel guide (lead) says 130 m. Conflict."
+        },
+        "links": {
+          "value": "It links Kazimierz and Podgórze, near the site of the former Franz Joseph Bridge.",
+          "source": "https://krakow.pl/data/newsletterdp/834.pdf",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "acrobats": {
+          "value": "Jerzy Kędziora's nine balancing acrobat figures were shown on the footbridge in 2016 as an exhibition, 'Między wodą a niebem', planned to run until 12 December.",
+          "source": "https://www.radiokrakow.pl/aktualnosci/kultura/rzezby-balansujacych-jerzego-kedziory-nad-wisla",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Radio Kraków (public regional radio), 8 Sep 2016. Whether the figures are still there is not confirmed by an official source."
+        },
+        "bernatek": {
+          "value": null,
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Who Father Laetus Bernatek was (Brothers Hospitallers/Bonifratrzy friar) is not stated on any page opened today."
+        },
+        "padlocks": {
+          "value": "Couples fix padlocks to the railings.",
+          "source": "https://www.qhotels.pl/en/q-hotel-krakow-bronowice/attractions-of-krakow/father-bernatek-footbridge",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Hotel guide; lead only."
+        }
+      }
+    },
+    "schindlers-factory": {
+      "officialName": "Fabryka Emalia Oskara Schindlera (Muzeum Krakowa)",
+      "officialUrl": "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory",
+      "geoApprox": {
+        "value": {
+          "lat": 50.0475,
+          "lng": 19.961778
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AOskar%20Schindler%27s%20Emalia%20factory%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Oskar Schindler's Emalia factory in Kraków"
+      },
+      "practical": {
+        "address": {
+          "value": "ul. Lipowa 4, 30-702 Kraków",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "value": "Mon 10:00-15:00; Tue-Sun 9:00-20:00. Last entry 1.5 hours before closing.",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Dec 18 open until 14:00; Dec 26 10:00-18:00; Dec 31 10:00-15:00 (year not shown, read as 2026). No separate winter timetable."
+        },
+        "closed": {
+          "value": "First Tuesday of each month. Upcoming closed days: 1, 3, 11 November; 1, 24, 25 December.",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "3 Nov and 1 Dec 2026 are the first Tuesdays."
+        },
+        "tickets": {
+          "value": "Normal 60 PLN, reduced 45 PLN, family (max 4) 120 PLN. Free on Monday. English guided tour 90/75 PLN. Ticket also covers the Eagle Pharmacy and Pomorska Street within 7 days.",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "booking": {
+          "value": "Timed entry: enter within 15 minutes of the time on the ticket. Online sale up to 90 days ahead, closing 6 hours before the visit; personal online tickets need an original ID. Box office sells same-day only, max 5 per person. Free Monday tickets cannot be booked ahead and are limited.",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Museum-wide hours page: individual online tickets go on sale at 9:00, group at 8:00."
+        },
+        "timeToAllow": {
+          "value": "At least 1.5 hours.",
+          "source": "https://visitkrakow.com/guide-to-oskar-schindlers-enamel-factory-museum/",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "visitkrakow.com guide; the museum page gives no duration."
+        }
+      },
+      "facts": {
+        "exhibition": {
+          "value": "The permanent exhibition, 'Kraków under Nazi Occupation 1939-1945', is in the former administration building of Schindler's factory.",
+          "source": "https://krakow.pl/instcbi/15664/inst/11543/981/Muzeum-Krakowa-Fabryka-Emalia-Oskara-Schindlera.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "krakow.pl page dated 2021-11-10; exhibition title from the museum branch page."
+        },
+        "opened2010": {
+          "value": "The museum opened in 2010.",
+          "source": "https://memorialmuseums.org/eng/denkmaeler/view/1541/Oskar-Schindler's-Enamel-Factory",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "memorialmuseums.org (Topography of Terror Foundation portal) and visitkrakow.com; museum page does not state it."
+        },
+        "schindler1939": {
+          "value": "Oskar Schindler came to Kraków in 1939 and took over an enamel factory, where he employed Jewish forced labourers.",
+          "source": "https://memorialmuseums.org/eng/denkmaeler/view/1541/Oskar-Schindler's-Enamel-Factory",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Secondary portal; confirm on a Muzeum Krakowa page."
+        },
+        "saved": {
+          "value": "More than 1,100 people he employed survived.",
+          "source": "https://memorialmuseums.org/eng/denkmaeler/view/1541/Oskar-Schindler's-Enamel-Factory",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "memorialmuseums.org says 'more than 1,100'; visitkrakow.com says 'over a thousand'. Use no exact number."
+        },
+        "plaszow": {
+          "value": "The exhibition tells Schindler's story and that of the Jewish prisoners from the Płaszów camp he saved.",
+          "source": "https://krakow.pl/instcbi/15664/inst/11543/981/Muzeum-Krakowa-Fabryka-Emalia-Oskara-Schindlera.html",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "ghetto-heroes-square": {
+      "officialName": "Plac Bohaterów Getta",
+      "officialUrl": "https://karnet.krakowculture.pl/en/3817-krakow-tadeusz-pankiewiczs-pharmacy-in-krakow-ghetto",
+      "geoApprox": {
+        "value": {
+          "lat": 50.04666667,
+          "lng": 19.95416667
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AMonument%20at%20the%20Ghetto%20Heroes%20Square%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Monument at the Ghetto Heroes Square in Kraków. Point is the chairs memorial on the square."
+      },
+      "practical": {
+        "address": {
+          "value": "Plac Bohaterów Getta, 30-547 Kraków (Podgórze)",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/eagle-pharmacy",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Postcode from the Eagle Pharmacy address (pl. Bohaterów Getta 18)."
+        },
+        "hours": {
+          "value": "Public square, open at all times.",
+          "source": "https://karnet.krakowculture.pl/en/3817-krakow-tadeusz-pankiewiczs-pharmacy-in-krakow-ghetto",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "closed": null,
+        "tickets": {
+          "value": "Free.",
+          "source": "https://karnet.krakowculture.pl/en/3817-krakow-tadeusz-pankiewiczs-pharmacy-in-krakow-ghetto",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "formerPlacZgody": {
+          "value": "The square was called Plac Zgody during the war; it was later renamed Plac Bohaterów Getta.",
+          "source": "https://karnet.krakowculture.pl/en/3817-krakow-tadeusz-pankiewiczs-pharmacy-in-krakow-ghetto",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "chairs2005": {
+          "value": "In 2005 the square received a memorial of chair sculptures designed by Kraków architects Piotr Lewicki and Kazimierz Łatak.",
+          "source": "https://karnet.krakowculture.pl/en/3817-krakow-tadeusz-pankiewiczs-pharmacy-in-krakow-ghetto",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Number of chairs not given on the page."
+        },
+        "deportations": {
+          "value": "Deportations and killings in the ghetto took place mainly on this square, then Plac Zgody, used as the ghetto's Umschlagplatz.",
+          "source": "https://tvn24.pl/krakow/krakow-marsz-pamieci-w-80-rocznice-likwidacji-getta-w-podgorzu-6818868",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "TVN24 (major media), 12 Mar 2023. The Eagle Pharmacy history page confirms deportations on Zgody Square in 1942."
+        },
+        "ghetto": {
+          "value": "The Germans set up the ghetto in Podgórze on 3 March 1941 and liquidated it on 13-14 March 1943.",
+          "source": "https://dzieje.pl/node/155986",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "dzieje.pl (portal of the Museum of Polish History, PAP dispatch, 10 Mar 2024); TVN24 (12 Mar 2023) gives the same dates."
+        },
+        "numbers": {
+          "value": "Nearly 17,000 Kraków Jews were confined in the ghetto; at liquidation about 8,000 were driven to Płaszów, about 3,000 sent to Auschwitz and about 2,000 murdered on the spot.",
+          "source": "https://tvn24.pl/krakow/krakow-marsz-pamieci-w-80-rocznice-likwidacji-getta-w-podgorzu-6818868",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "TVN24 figures; the same article also says about 9,000 people were in the ghetto at liquidation. Inconsistent; do not publish numbers without a museum source."
+        }
+      }
+    },
+    "pharmacy-under-the-eagle": {
+      "officialName": "Apteka pod Orłem (Muzeum Krakowa)",
+      "officialUrl": "https://www.muzeumkrakowa.pl/en/branches/eagle-pharmacy",
+      "geoApprox": {
+        "value": null,
+        "source": null,
+        "checked": "2026-10-31",
+        "status": "to-recheck",
+        "note": "No Commons category found (tried several names). Next to the chairs memorial on Plac Bohaterów Getta (50.04667, 19.95417)."
+      },
+      "practical": {
+        "address": {
+          "value": "pl. Bohaterów Getta 18, 30-547 Kraków",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/eagle-pharmacy",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "value": "Wed-Sun 9:00-17:00.",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/eagle-pharmacy",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Dec 18 open until 14:00."
+        },
+        "closed": {
+          "value": "Monday and Tuesday; 1, 11 November; 24, 25, 26, 31 December.",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/eagle-pharmacy",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "tickets": {
+          "value": "Normal 22 PLN, reduced 16 PLN, family (max 4) 44 PLN. Free on Wednesday. Included with a Schindler's Factory ticket within 7 days.",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/eagle-pharmacy",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Inclusion from the museum-wide hours page."
+        },
+        "booking": {
+          "value": "Online ticket shop via the museum.",
+          "source": "https://www.muzeumkrakowa.pl/en/branches/eagle-pharmacy",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "No booking rule stated for this branch."
+        },
+        "timeToAllow": null
+      },
+      "facts": {
+        "onlyPharmacy": {
+          "value": "The pharmacy on Zgody Square was the only one inside the ghetto, and its owner, Tadeusz Pankiewicz, was the only Pole allowed to stay there permanently.",
+          "source": "https://muzeumkrakowa.pl/en/branches/history-of-the-eagle-pharmacy",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "pankiewicz": {
+          "value": "Józef Pankiewicz owned the pharmacy from 1909; his son Tadeusz (1908-1993) ran it from 1934.",
+          "source": "https://muzeumkrakowa.pl/en/branches/history-of-the-eagle-pharmacy",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "help": {
+          "value": "Staff hid people from deportation, supplied medicines, smuggled food and carried messages; during the 1942 deportations they gave free dressings and medicines to the injured.",
+          "source": "https://muzeumkrakowa.pl/en/branches/history-of-the-eagle-pharmacy",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "righteous1983": {
+          "value": "Pankiewicz received the Righteous Among the Nations medal in 1983; his memoir 'The Cracow Ghetto Pharmacy' came out in 1947.",
+          "source": "https://karnet.krakowculture.pl/en/3817-krakow-tadeusz-pankiewiczs-pharmacy-in-krakow-ghetto",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "museum": {
+          "value": "A memorial room opened in 1983; it became a branch of the Historical Museum of the City of Kraków in 2003.",
+          "source": "https://karnet.krakowculture.pl/en/3817-krakow-tadeusz-pankiewiczs-pharmacy-in-krakow-ghetto",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "ghetto": {
+          "value": "The Germans set up the ghetto in Podgórze on 3 March 1941 and liquidated it on 13-14 March 1943.",
+          "source": "https://dzieje.pl/node/155986",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "dzieje.pl (portal of the Museum of Polish History, PAP dispatch, 10 Mar 2024); TVN24 (12 Mar 2023) gives the same dates."
+        }
+      }
+    },
+    "ghetto-wall-fragment": {
+      "officialName": "Fragment muru getta (ul. Lwowska 25-29)",
+      "officialUrl": "https://dzieje.pl/node/155986",
+      "geoApprox": {
+        "value": {
+          "lat": 50.044665,
+          "lng": 19.957549
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AKrak%C3%B3w%20Ghetto%20wall%20fragment%20at%20Lwowska%20Street",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Kraków Ghetto wall fragment at Lwowska Street"
+      },
+      "practical": {
+        "address": {
+          "value": "ul. Lwowska 25-29, Kraków (Podgórze)",
+          "source": "https://dzieje.pl/node/155986",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "value": "Outdoor street-side wall, visible at all times.",
+          "source": "https://dzieje.pl/node/155986",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "closed": null,
+        "tickets": {
+          "value": "Free.",
+          "source": "https://dzieje.pl/node/155986",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "fragment": {
+          "value": "Preserved sections of the ghetto wall stand between the buildings at ul. Lwowska 25-29.",
+          "source": "https://dzieje.pl/node/155986",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "plaque": {
+          "value": "A plaque in Polish and Hebrew reads (in Polish): 'Tu żyli, cierpieli i ginęli z rąk hitlerowskich oprawców. Stąd wiodła ich ostatnia droga do obozów zagłady.' and 'Fragment murów getta żydowskiego 1941-1943'.",
+          "source": "https://dzieje.pl/node/155986",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Translation: 'Here they lived, suffered and died at the hands of the Nazi murderers. From here their last road led to the death camps.' Check the wording on site before quoting."
+        },
+        "ghetto": {
+          "value": "The Germans set up the ghetto in Podgórze on 3 March 1941 and liquidated it on 13-14 March 1943.",
+          "source": "https://dzieje.pl/node/155986",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "dzieje.pl (portal of the Museum of Polish History, PAP dispatch, 10 Mar 2024); TVN24 (12 Mar 2023) gives the same dates."
+        },
+        "tombstoneShape": {
+          "value": null,
+          "source": null,
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Tombstone-shaped top of the wall is widely described but not confirmed on a page opened today."
+        }
+      }
+    },
+    "czartoryski-museum": {
+      "officialName": "Muzeum Książąt Czartoryskich (MNK)",
+      "officialUrl": "https://mnk.pl/en/branch/mnk-czartoryski-museum",
+      "geoApprox": {
+        "value": {
+          "lat": 50.0646408,
+          "lng": 19.9399667
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3ACzartoryski%20Museum",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Czartoryski Museum"
+      },
+      "practical": {
+        "address": {
+          "value": "ul. Pijarska 15, 31-015 Kraków",
+          "source": "https://mnk.pl/en/branch/mnk-czartoryski-museum",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "value": "Tue-Sun 10:00-18:00; last admission 1 hour before closing.",
+          "source": "https://mnk.pl/branch/mnk-czartoryski-museum/tickets-information",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Same page shows an undated '2024 - opening hours will be changed in following days' notice with no details."
+        },
+        "closed": {
+          "value": "Monday",
+          "source": "https://mnk.pl/branch/mnk-czartoryski-museum/tickets-information",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "tickets": {
+          "value": "Normal 65 PLN, concession 50 PLN, family 130 PLN (max 4, at least one child under 16), pupils and students aged 7-26 PLN 1. Free every Tuesday. Audio guide PLN 10.",
+          "source": "https://mnk.pl/branch/mnk-czartoryski-museum/tickets-information",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Normal/reduced also on the branch page (65/50)."
+        },
+        "booking": {
+          "value": "Timed tickets valid for a set date and time; buy online in advance at bilety.mnk.pl.",
+          "source": "https://mnk.pl/branch/mnk-czartoryski-museum/tickets-information",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "timeToAllow": null
+      },
+      "facts": {
+        "ladyWithAnErmine": {
+          "value": "Leonardo da Vinci's 'Lady with an Ermine' hangs on the palace's second floor with Rembrandt's 'Landscape with the Good Samaritan'.",
+          "source": "https://mnk.pl/en/branch/mnk-czartoryski-museum",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Painting date (c. 1489-1490) not on the pages opened."
+        },
+        "founded1801": {
+          "value": "Princess Izabela Czartoryska began the collection in 1801 and showed it at Puławy, in the Temple of the Sibyl and, from 1809, the Gothic House.",
+          "source": "https://mnk.pl/en/branch/mnk-czartoryski-museum/about-the-branch",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "toKrakow1876": {
+          "value": "After 1831 the collection went to Paris; it came back to Poland in 1876 for the planned Kraków museum.",
+          "source": "https://mnk.pl/en/branch/mnk-czartoryski-museum/about-the-branch",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "statePurchase2016": {
+          "value": "The Polish government bought the collection for the National Museum in Kraków on 29 December 2016.",
+          "source": "https://mnk.pl/en/branch/mnk-czartoryski-museum/about-the-branch",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "reopened2019": {
+          "value": "The museum reopened on 20 December 2019 after renovation.",
+          "source": "https://mnk.pl/en/branch/mnk-czartoryski-museum/about-the-branch",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Page states it in the future tense; branch page says reopening in 2019-2023."
+        },
+        "raphaelLost": {
+          "value": "Raphael's 'Portrait of a Young Man' was lost in World War II.",
+          "source": "https://mnk.pl/en/branch/mnk-czartoryski-museum/about-the-branch",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "st-florians-street": {
+      "officialName": "Ulica Floriańska",
+      "officialUrl": "https://krakow.pl/instcbi/1218/inst/10948/783/Ulica-Florianska.html",
+      "geoApprox": {
+        "value": {
+          "lat": 50.0633,
+          "lng": 19.9402
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AFloria%C5%84ska%20Street%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Floriańska Street in Kraków. Street; single point."
+      },
+      "practical": {
+        "address": {
+          "value": "Ulica Floriańska, from the Florian Gate to the Main Market Square.",
+          "source": "https://narowery.visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-florianska-krakow",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Descriptive."
+        },
+        "hours": {
+          "value": "Public street, open at all times.",
+          "source": "https://narowery.visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-florianska-krakow",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "closed": null,
+        "tickets": {
+          "value": "Free.",
+          "source": "https://narowery.visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-florianska-krakow",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "laidOut": {
+          "value": "Laid out in the second half of the 13th century, it was a key part of the Royal Route to Wawel.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10948/783/Ulica-Florianska.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "krakow.pl page dated 2021-09-16. VisitMalopolska: monarchs, royal guests and diplomats entered the city this way."
+        },
+        "paving": {
+          "value": "It was one of the first streets to be paved; by the end of the 15th century most houses were brick or stone.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10948/783/Ulica-Florianska.html",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "matejko41": {
+          "value": "No. 41 was Jan Matejko's house, where he was born and died; it is now a museum.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10948/783/Ulica-Florianska.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "Born and died: VisitMalopolska."
+        },
+        "podRoza14": {
+          "value": "No. 14, Pod Różą, is described as Kraków's oldest hotel; Tsar Alexander I stayed there.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10948/783/Ulica-Florianska.html",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Superlative ('oldest hotel'); avoid in copy."
+        },
+        "jamaMichalika45": {
+          "value": "At no. 45 Jan Michalik opened a cafe known as Jama Michalika, where the Zielony Balonik cabaret performed.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10948/783/Ulica-Florianska.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "VisitMalopolska: Poland's first literary cabaret; named 'cave' for its lack of windows."
+        },
+        "pharmacyMuseum25": {
+          "value": "No. 25 holds the Museum of Pharmacy.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10948/783/Ulica-Florianska.html",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "chain17": {
+          "value": "A piece of the chain once used to close the street at night survives at no. 17.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10948/783/Ulica-Florianska.html",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "grodzka-street": {
+      "officialName": "Ulica Grodzka",
+      "officialUrl": "https://krakow.pl/instcbi/1218/inst/10971/783/Ulica-Grodzka.html",
+      "geoApprox": {
+        "value": {
+          "lat": 50.05767,
+          "lng": 19.93808
+        },
+        "source": "https://commons.wikimedia.org/w/api.php?action=query&prop=coordinates&titles=Category%3AGrodzka%20Street%20in%20Krak%C3%B3w",
+        "checked": "2026-10-31",
+        "status": "verified-online",
+        "note": "Commons Category:Grodzka Street in Kraków. Street; single point."
+      },
+      "practical": {
+        "address": {
+          "value": "Ulica Grodzka, from the Main Market Square south toward Wawel.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10971/783/Ulica-Grodzka.html",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Descriptive."
+        },
+        "hours": {
+          "value": "Public street, open at all times.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10971/783/Ulica-Grodzka.html",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "closed": null,
+        "tickets": {
+          "value": "Free.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10971/783/Ulica-Grodzka.html",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "oldest": {
+          "value": "One of Kraków's oldest streets, it existed before the 1257 town charter.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10971/783/Ulica-Grodzka.html",
+          "checked": "2026-10-31",
+          "status": "verified-online",
+          "note": "krakow.pl page dated 2021-09-16; '1257' added from the Main Market Square fact."
+        },
+        "tradeRoute": {
+          "value": "It was part of an early medieval north-south trade route, later the salt road to Wieliczka and Hungary.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10971/783/Ulica-Grodzka.html",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "okol": {
+          "value": "It first ended at the walls of Okół, a settlement between Wawel and the town; Okół was joined to Kraków in the 14th century.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10971/783/Ulica-Grodzka.html",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "widened19c": {
+          "value": "After a great 19th-century fire, rebuilt houses between the Rynek and Plac Dominikański were set back, widening the street by several metres.",
+          "source": "https://krakow.pl/instcbi/1218/inst/10971/783/Ulica-Grodzka.html",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "royalRoute": {
+          "value": "It forms part of the Royal Route from the Florian Gate to Wawel, past the Dominican and Franciscan friaries and St Andrew's Church.",
+          "source": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/droga-krolewska",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    },
+    "vistula-boulevards": {
+      "officialName": "Bulwary Wiślane",
+      "officialUrl": "https://visitmalopolska.pl/en/obiekt/-/poi/bulwary-wislane-krakow",
+      "geoApprox": {
+        "value": null,
+        "source": null,
+        "checked": "2026-10-31",
+        "status": "to-recheck",
+        "note": "No Commons category found (tried 'Vistula Boulevards in Kraków', 'Czerwieński Boulevard in Kraków'). Use a point on Bulwar Czerwieński below Wawel."
+      },
+      "practical": {
+        "address": {
+          "value": "Both banks of the Vistula below Wawel; Bulwar Czerwieński runs between the Dębnicki and Grunwaldzki bridges.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bulwary-wislane-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "hours": {
+          "value": "Public riverside, open at all times.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bulwary-wislane-krakow",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "closed": null,
+        "tickets": {
+          "value": "Free.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bulwary-wislane-krakow",
+          "checked": "2026-10-31",
+          "status": "to-recheck",
+          "note": "Implicit."
+        },
+        "booking": null,
+        "timeToAllow": null
+      },
+      "facts": {
+        "built1907": {
+          "value": "The boulevards were built in 1907-1913 on both banks, designed by engineer Roman Ingarden.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bulwary-wislane-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "czerwienski": {
+          "value": "Bulwar Czerwieński, between the Dębnicki and Grunwaldzki bridges, is the busiest section, below Wawel.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bulwary-wislane-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "barges": {
+          "value": "Food and drink are sold on barges moored along the banks.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bulwary-wislane-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "manggha": {
+          "value": "On the right bank, Bulwar Poleski has the Manggha museum, whose terrace looks across to Wawel.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bulwary-wislane-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        },
+        "cycling": {
+          "value": "The Vistula cycle route along the boulevards is part of EuroVelo.",
+          "source": "https://visitmalopolska.pl/en/obiekt/-/poi/bulwary-wislane-krakow",
+          "checked": "2026-10-31",
+          "status": "verified-online"
+        }
+      }
+    }
+  },
+  "blocked": [
+    "https://commons.wikimedia.org/w/api.php (WebFetch: not on allowlist; curl: HTTP 429 rate limit, shared with a parallel agent's lookups) - 26 of 29 sites filled after retries",
+    "https://wawel.krakow.pl/en (root URL not on WebFetch allowlist; subpages found via search opened fine)",
+    "https://www.britannica.com/place/Krakow-Poland (not on allowlist)",
+    "https://przystanekhistoria.pl/pa2/teksty/127207,Jak-Niemcy-zalozyli-getto-dla-Zydow-w-Krakowie.pdf and https://krakow.ipn.gov.pl/pl4/aktualnosci/140311,78-rocznica-likwidacji-krakowskiego-getta.pdf (IPN PDFs: WebFetch returned binary, curl 403)",
+    "https://mariacki.com/wp-content/uploads/regulamin_bazylika_a3_ang.pdf (St Mary's visitor rules PDF, not read)",
+    "curl (Bash) to mariacki.com, muzeumkrakowa.pl, visitkrakow.com, wawel.krakow.pl: proxy 403; all reads done via WebFetch",
+    "No official site found for: Franciscan friary (St Francis Basilica hours), parish of Sts Peter and Paul (pendulum times), Corpus Christi parish, St Andrew's (Poor Clares), Remuh Synagogue visiting hours/price"
+  ],
+  "notes": [
+    "Statuses: verified-online = official or public-institution page opened 2026-10-31 (site operator, krakow.pl, Muzeum Krakowa, MNK, Wawel, UJ, katedra-wawelska.pl, mariacki.com, gwzkrakow.pl, Karnet/KBF city culture portal, VisitMalopolska regional portal run by the Marshal's Office, culture.pl/Adam Mickiewicz Institute, dzieje.pl/Museum of Polish History, POLIN collections). to-recheck = secondary source (visitkrakow.com guide, memorialmuseums.org, TVN24, Radio Kraków, hotel guide), conflicting sources, undated page with doubtful values, or an implicit value (free public space, open at all times).",
+    "geoApprox: Commons category coordinates read through the Commons API (curl, rate-limited, with retries; partly reused from a parallel agent's search output in the scratchpad). Missing for szeroka-street, pharmacy-under-the-eagle, vistula-boulevards (no matching category).",
+    "Seasonal flags (winter 2026/27): 1 Nov All Saints' Day: all Museum of Krakow branches closed (Rynek Underground, Town Hall Tower, Barbican/Walls, Old Synagogue, Schindler's Factory, Eagle Pharmacy) and Wawel Castle closed. 11 Nov Independence Day: Museum of Krakow branches closed; Wawel only Castle 2nd floor and Armoury open, ticket offices closed (online free tickets only).",
+    "Seasonal flags: St Mary's Bugle Tower closed November to April. Dragon's Den closed after 31 October (spring date for 2027 not published). Wawel Hill closes 17:30 November-March (18:00 otherwise). Barbican season conflict: Karnet says April-October only; Muzeum Krakowa branch page shows Tue-Sun with no season (notice on 30 Oct 2026 shows it open). Check in November.",
+    "Free November 2026 at Wawel: Castle 2nd floor (State Rooms), Castle Underground (Lost Wawel), Between the Walls free Tue-Sun 9:00-17:00; Castle 1st floor free on Mondays 10:00-16:00; Crown Treasury and Armoury paid. Free tickets limited, max 5 per person, Monday tickets only at ticket offices.",
+    "Dec 24-26 and Jan 1: Rynek Underground, Schindler's Factory, Old Synagogue, Eagle Pharmacy closed 24-25 Dec (Pharmacy also 26 and 31 Dec; Old Synagogue also 10 and 31 Dec); Dec 26 reduced hours (Rynek Underground 10-18, Schindler 10-18, Old Synagogue 10-17); Dec 31 short day (Rynek Underground and Schindler 10-15); Dec 18 early close at several branches (14:00). Wawel Cathedral closed to visitors on Christmas Eve and Christmas Day, and Good Friday to Easter Sunday. Wawel Reservations Office closed 1 Jan, 24-25 Dec. 1 Jan 2027 hours for Museum of Krakow not yet published (a 2025 notice covered 31 Dec, 1 Jan, 6 Jan).",
+    "Monthly closures: Rynek Underground closed the second Monday (9 Nov, 14 Dec 2026). Schindler's Factory closed the first Tuesday (3 Nov, 1 Dec 2026). Remuh Cemetery closed Saturdays and Jewish holidays.",
+    "Free days: Rynek Underground Tue; Town Hall Tower Mon; Old Synagogue Mon; Schindler's Factory Mon (no advance booking, limited); Eagle Pharmacy Wed; Czartoryski Museum Tue; Wawel Mondays (selected exhibitions) and Free November; Collegium Maius Wed 13:30-17:00 unguided. MNK Sukiennice gallery: no free day listed.",
+    "Price notes: Schindler's Factory normal 60 PLN; Czartoryski 65 PLN (students 7-26 PLN 1); Wawel Castle 1st+2nd floor 95 PLN; Rynek Underground 45 PLN; St Mary's basilica 20 PLN and tower 20 PLN; Wawel Cathedral 25 PLN (from 1 Jan 2026). Karnet (city culture portal) still lists old prices for the Barbican (18 PLN) and Dragon's Den (9 PLN): do not use Karnet for prices. Collegium Maius prices (17/26 PLN) are on an undated page and look low.",
+    "Holocaust-related Sites (Schindler's Factory, Ghetto Heroes Square, Eagle Pharmacy, ghetto wall, Old Synagogue, Remuh): victim numbers are to-recheck (TVN24 figures inconsistent); dates of the ghetto (3 Mar 1941 - 13/14 Mar 1943) verified via dzieje.pl. Use the museums' wording when drafting."
+  ]
+}

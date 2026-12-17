@@ -1,0 +1,183 @@
+/* Text styles and shared pieces from Figma "QuickGuide Portal", Design System v2 (page 08).
+   Sizes are the Figma text styles; mobile sizes follow the 390 px screens on page 11. */
+@import './tokens.css';
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--qg-color-bg-page);
+  color: var(--qg-color-text-primary);
+  font-family: var(--qg-font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; }
+button { font: inherit; color: inherit; }
+
+/* ---------- Text styles ---------- */
+h1, h2, h3, h4 { font-family: var(--qg-font-heading); font-weight: 700; margin: 0; color: var(--qg-color-text-primary); }
+.display-xl { font-family: var(--qg-font-heading); font-weight: 700; font-size: 80px; line-height: 0.96; letter-spacing: -0.03em; }
+.heading-xl { font-family: var(--qg-font-heading); font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -0.02em; }
+.heading-l { font-family: var(--qg-font-heading); font-weight: 700; font-size: 34px; line-height: 1.05; letter-spacing: -0.02em; }
+.heading-m { font-family: var(--qg-font-heading); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; }
+.heading-s { font-family: var(--qg-font-heading); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; }
+.heading-xs { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+.lead { font-size: 20px; line-height: 1.5; }
+.body-l { font-size: 18px; line-height: 1.6; }
+.body-m { font-size: 15px; line-height: 1.5; }
+.body-s { font-size: 13px; line-height: 1.4; }
+.caption { font-size: 12px; line-height: 1.3; color: var(--qg-color-text-secondary); }
+.title-m { font-size: 16px; font-weight: 700; line-height: 1.25; }
+.title-s { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.label-m { font-size: 14px; font-weight: 600; line-height: 1.2; }
+.label-s { font-size: 12px; font-weight: 600; line-height: 1.2; }
+.overline { font-size: 12px; font-weight: 700; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qg-color-text-accent); }
+.overline.muted { color: var(--qg-color-text-secondary); }
+.muted { color: var(--qg-color-text-secondary); }
+
+@media (max-width: 720px) {
+  .display-xl { font-size: 34px; line-height: 1.05; letter-spacing: -0.02em; }
+  .heading-xl { font-size: 28px; line-height: 1.1; }
+  .heading-l { font-size: 28px; line-height: 1.1; }
+  .lead { font-size: 15px; }
+  .body-l { font-size: 16px; line-height: 1.65; }
+}
+
+/* ---------- Layout ---------- */
+.container { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--qg-gutter); }
+:root { --qg-gutter: 80px; }
+@media (max-width: 1100px) { :root { --qg-gutter: 40px; } }
+@media (max-width: 720px) { :root { --qg-gutter: 20px; } }
+.reading { max-width: var(--qg-reading-width); }
+.stack > * + * { margin-top: var(--qg-spacing-16); }
+.section { padding-top: var(--qg-spacing-96); }
+@media (max-width: 720px) { .section { padding-top: var(--qg-spacing-48); } }
+
+/* Section header: title + subline on the left, "All …" link on the right (Figma section heads). */
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--qg-spacing-24); margin-bottom: var(--qg-spacing-24); }
+.section-head .sub { margin-top: var(--qg-spacing-8); font-size: 18px; line-height: 1.6; color: var(--qg-color-text-secondary); }
+.more-link {
+  display: inline-flex; align-items: center; gap: var(--qg-spacing-6); flex-shrink: 0;
+  color: var(--qg-color-text-accent); font-weight: 600; font-size: 14px; line-height: 1.2; text-decoration: none;
+}
+.more-link.strong { font-weight: 700; font-size: 16px; line-height: 1.25; }
+.more-link:hover { text-decoration: underline; }
+@media (max-width: 720px) {
+  .section-head { align-items: center; margin-bottom: var(--qg-spacing-12); }
+  .section-head .sub { font-size: 15px; }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--qg-spacing-8);
+  padding: var(--qg-spacing-14) var(--qg-spacing-24);
+  border-radius: var(--qg-radius-md); border: 1.5px solid transparent;
+  font: 700 16px/1.25 var(--qg-font-body); text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.btn-primary { background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); }
+.btn-secondary { background: var(--qg-color-bg-page); color: var(--qg-color-text-primary); border-color: var(--qg-color-border-strong); }
+.btn-inverse { background: var(--qg-color-bg-page); color: var(--qg-color-text-primary); }
+.btn-block { width: 100%; }
+
+/* ---------- Chips and tags ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: var(--qg-spacing-6);
+  padding: var(--qg-spacing-8) var(--qg-spacing-14);
+  border-radius: var(--qg-radius-full); border: 1px solid var(--qg-color-border-strong);
+  background: var(--qg-color-bg-page); color: var(--qg-color-text-primary);
+  font-size: 14px; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap;
+}
+.chip.selected { background: var(--qg-color-bg-inverse); border-color: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); }
+.tag {
+  display: inline-flex; align-items: center; gap: var(--qg-spacing-6); align-self: flex-start;
+  padding: var(--qg-spacing-6) var(--qg-spacing-12); border-radius: var(--qg-radius-full);
+  background: var(--qg-color-bg-page); color: var(--qg-color-text-primary);
+  font-size: 12px; font-weight: 600; line-height: 1.2; white-space: nowrap;
+}
+.tag.glass { background: var(--qg-color-overlay-glass); color: var(--qg-color-text-inverse); font-size: 14px; padding: var(--qg-spacing-6) var(--qg-spacing-14); }
+
+/* ---------- Cards ---------- */
+.card {
+  border: 1px solid var(--qg-color-border-default);
+  border-radius: var(--qg-radius-xl);
+  padding: var(--qg-spacing-20);
+  background: var(--qg-color-bg-page);
+}
+
+/* Text / Short Answer */
+.short-answer {
+  display: grid; gap: var(--qg-spacing-10);
+  background: var(--qg-color-bg-sky); border-radius: var(--qg-radius-xl);
+  padding: var(--qg-spacing-24) var(--qg-spacing-28);
+}
+.short-answer .answer { font-size: 20px; line-height: 1.5; }
+@media (max-width: 720px) {
+  .short-answer { padding: var(--qg-spacing-16) var(--qg-spacing-20); }
+  .short-answer .answer { font-size: 16px; }
+}
+
+/* Inverse band (Explore band, Ask band): navy is a rare accent, one per page. */
+.band-inverse {
+  background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse);
+  border-radius: var(--qg-radius-2xl);
+}
+.band-inverse .muted { color: var(--qg-color-text-inverse-muted); }
+.band-inverse h2, .band-inverse h3 { color: var(--qg-color-text-inverse); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link:focus { position: fixed; top: 8px; left: 8px; width: auto; height: auto; clip: auto; margin: 0; padding: 8px 12px; background: var(--qg-color-bg-page); z-index: 100; }
+
+:focus-visible { outline: 3px solid var(--qg-color-accent-sun); outline-offset: 2px; }
+
+/* Long text inside Markdown bodies */
+.prose p + p { margin-top: var(--qg-spacing-16); }
+
+/* ---------- Simple pages (Cities, About, Write, Ask, Privacy, 404) ---------- */
+.display-l { font-family: var(--qg-font-heading); font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: -0.03em; }
+@media (max-width: 720px) { .display-l { font-size: 34px; line-height: 1.05; letter-spacing: -0.02em; } }
+.page-top { padding-top: var(--qg-spacing-48); }
+.split-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: var(--qg-spacing-64); align-items: center; }
+.split-hero .copy { display: grid; gap: var(--qg-spacing-16); align-content: center; }
+.split-hero .lead { color: var(--qg-color-text-secondary); }
+.split-hero .split-photo { display: block; height: 440px; border-radius: var(--qg-radius-2xl); overflow: hidden; }
+@media (max-width: 900px) {
+  .split-hero { grid-template-columns: minmax(0, 1fr); gap: var(--qg-spacing-24); }
+  .split-hero .split-photo { height: 240px; }
+}
+@media (max-width: 720px) { .page-top { padding-top: var(--qg-spacing-24); } }
+
+/* Index items: number, title, one line (Figma "IndexItem"). */
+.index-list { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--qg-spacing-24); }
+.index-list li { display: grid; gap: var(--qg-spacing-6); align-content: start; padding-top: var(--qg-spacing-16); border-top: 2px solid var(--qg-color-border-default); }
+.index-list .num { font-family: var(--qg-font-heading); font-weight: 700; font-size: 22px; line-height: 1.15; color: var(--qg-color-accent-sun); }
+.index-list .title { font-size: 18px; font-weight: 700; line-height: 1.25; }
+.index-list .text { font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+@media (max-width: 900px) { .index-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Form fields (Ask, Write) */
+.field { display: grid; gap: var(--qg-spacing-6); }
+.field > span { font-size: 14px; font-weight: 600; line-height: 1.2; }
+.field input, .field textarea {
+  width: 100%; padding: var(--qg-spacing-14) var(--qg-spacing-16); border: 1.5px solid var(--qg-color-border-strong);
+  border-radius: var(--qg-radius-md); font: 400 15px/1.5 var(--qg-font-body); color: var(--qg-color-text-primary); background: var(--qg-color-bg-page);
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--qg-color-text-secondary); }
+.btn[disabled], .btn[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+.form-note { font-size: 12px; line-height: 1.3; color: var(--qg-color-text-secondary); }
+
+/* Orange text on tinted panels (sky, warm, surface-2…4) uses text/accent-strong: text/accent is under 4.5:1 there. */
+.on-tint .overline, .on-tint a, .short-answer .overline { color: var(--qg-text-accent-strong); }

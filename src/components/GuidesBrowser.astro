@@ -1,0 +1,431 @@
+---
+// Guides browser for /guides (all cities, Figma V2 · D21 371:4334 / mobile 21 374:2192) and /<city>/guides
+// (V2 · D5 321:2412 / mobile 05). One page, two views:
+// - "All types": featured bento, then one section per guide type in filter order, each with an "All … guides" link.
+// - One type (?type=decide): Figma V2 · D22 (372:4578): featured guide + note, the full grid of that type,
+//   then tiles for the other types with their counts.
+// The city select goes to /guides or /<city>/guides and keeps the type. Without JS every view is in the page
+// and the "All types" view shows; with JS the chips and links switch views and update the URL.
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import TilePhoto from './TilePhoto.astro';
+import CardPlace from './CardPlace.astro';
+import RowPlace from './RowPlace.astro';
+import { GUIDE_TYPE, GUIDE_TYPES, type GuideCard, type GuideType } from '../lib/data';
+
+interface Props {
+  guides: GuideCard[];
+  /** One city, or undefined for all cities. */
+  city?: { id: string; name: string };
+  /** Cities that have guides, for the select and the "Guides by city" row. */
+  cities: { id: string; name: string; country: string; photo: GuideCard['photo']; guides: number; sites: number }[];
+  /** Quick tip for the Plan for section (City Guide inspiration tip). */
+  tip?: { text: string; about: string };
+  title: string;
+  lead: string;
+}
+const { guides, city, cities, tip, title, lead } = Astro.props;
+const base = city ? `/${city.id}/guides` : '/guides';
+const where = city ? city.name : '';
+
+// Section sublines and type-page leads (Figma D21/D22 copy).
+const SUB: Record<GuideType, string> = {
+  decide: 'Two famous places, one day. Which is worth the ticket.',
+  'plan-for': 'A cruise stop, a Sunday, a rainy day, a layover.',
+  'eat-and-shop': 'When people eat, what to order and what to bring home.',
+  'get-there': 'Airport, station and port, with times and prices.',
+  story: 'The history behind what you’ll see, to read or listen to.',
+};
+const TYPE_LEAD: Record<GuideType, string> = {
+  decide: 'Two famous places and one day. Which one is worth your ticket, and which one you can see from outside.',
+  'plan-for': 'A cruise stop, a Sunday, a closed door. How to plan the day around it.',
+  'eat-and-shop': 'When people eat, what to order and what to bring home.',
+  'get-there': 'Airport, station and port, with times and prices.',
+  story: 'The history behind what you’ll see, to read or listen to.',
+};
+// Note next to the featured guide on a type page (Figma D22 "How we decide"), only where the guides follow it.
+const NOTE: Partial<Record<GuideType, { over: string; text: string }>> = {
+  decide: { over: 'How these guides decide', text: 'Each one compares what you see, how long it takes, what it costs and how far it is from the rest of your day.' },
+  'plan-for': { over: 'How these guides plan', text: 'Each one starts from the hours you have and the doors that are closed that day.' },
+};
+
+const sections = GUIDE_TYPES.map((t) => ({ type: t, items: guides.filter((g) => g.type === t) })).filter((s) => s.items.length > 0);
+const [leadGuide, ...rest] = guides;
+const side = rest.slice(0, 2);
+const read = (g: GuideCard) => (g.readMinutes ? `${g.readMinutes} min read` : undefined);
+// All cities: the city is the overline; one city: the type, or the area on a type page.
+const over = (g: GuideCard) => (city ? `${GUIDE_TYPE[g.type]}${g.readMinutes ? ` · ${g.readMinutes} min` : ''}` : g.cityName);
+const typeOver = (g: GuideCard) => (city ? (g.area ?? GUIDE_TYPE[g.type]) : g.cityName);
+const plural = (n: number) => `${n} guide${n === 1 ? '' : 's'}`;
+// Tonal steps for a row of flat tiles: 2 → base + step 4; 3 → base, 2, 4; 4 → steps 1–4.
+const steps = (n: number) => (n <= 1 ? ['step-1'] : n === 2 ? ['step-1', 'step-4'] : n === 3 ? ['step-1', 'step-2', 'step-4'] : ['step-1', 'step-2', 'step-3', 'step-4']);
+---
+
+<div class:list={["gb", { "one-city": !!city }]} data-type="" data-guides data-base={base} data-where={where} data-title={title} data-lead={lead} data-leads={JSON.stringify(TYPE_LEAD)}>
+  <header class="container head">
+    <h1 class="display" data-h1 tabindex="-1">{title}</h1>
+    <p class="lead" data-lead>{lead}</p>
+    <div class="filters">
+      <label class="select">
+        <Icon name="map-pin" size={18} />
+        <span class="visually-hidden">City</span>
+        <select data-city-select>
+          <option value="/guides" selected={!city}>All cities</option>
+          {cities.map((c) => <option value={`/${c.id}/guides`} selected={city?.id === c.id}>{c.name}</option>)}
+        </select>
+        <Icon name="chevron-down" size={16} />
+      </label>
+      <span class="divider" aria-hidden="true"></span>
+      <ul class="chips-row" aria-label="Guide types">
+        <li><a class="chip selected" href={base} data-type="" aria-current="true">All types</a></li>
+        {sections.map((s) => <li><a class="chip" href={`${base}?type=${s.type}`} data-type={s.type}>{GUIDE_TYPE[s.type]}</a></li>)}
+      </ul>
+      <p class="count caption" data-count aria-live="polite">{plural(guides.length)}</p>
+    </div>
+  </header>
+
+  <div data-view="">
+    {
+      leadGuide && (
+        <section class="container featured" aria-label="Featured guides">
+          <TilePhoto size="L" as="h2" class="f-lead" href={leadGuide.href} photo={leadGuide.photo} tag={city ? `${GUIDE_TYPE[leadGuide.type]}${leadGuide.readMinutes ? ` · ${leadGuide.readMinutes} min read` : ''}` : undefined} title={leadGuide.title} body={leadGuide.lead} linkLabel="Read the guide" />
+          {side.length > 0 && (
+            <div class="f-side">
+              {side.map((g, i) => (
+                <a class:list={['f-text', 'on-tint', i === 0 ? 'step-1' : 'step-4']} href={g.href}>
+                  <span class="overline">{city ? `${GUIDE_TYPE[g.type]}${g.readMinutes ? ` · ${g.readMinutes} min read` : ''}` : `${GUIDE_TYPE[g.type]} · ${g.cityName}`}</span>
+                  <span class="f-main"><span class="f-title">{g.title}</span>{g.teaser && <span class="f-body">{g.teaser}</span>}</span>
+                  <span class="f-link">Read the guide<Icon name="arrow-right" size={16} /></span>
+                </a>
+              ))}
+            </div>
+          )}
+        </section>
+      )
+    }
+
+    {
+      sections.map((s) => (
+        <section class="container section" id={s.type} aria-labelledby={`${s.type}-title`}>
+          <div class="section-head">
+            <div>
+              <h2 id={`${s.type}-title`} class="heading-l">{GUIDE_TYPE[s.type]}</h2>
+              <p class="sub">{SUB[s.type]}</p>
+            </div>
+            <a class="more-link strong" href={`${base}?type=${s.type}`} data-type={s.type}>
+              <span class="desktop-text">All {GUIDE_TYPE[s.type]} guides</span><span class="mobile-text">All</span><Icon name="arrow-right" size={18} class="desktop-icon" />
+            </a>
+          </div>
+          {s.type === 'plan-for' ? (
+            <div class:list={['plan', { 'no-tip': !tip }]}>
+              <div class="plan-rows">
+                {s.items.map((g) => <RowPlace href={g.href} photo={g.photo} overline={over(g)} title={g.title} meta={g.teaser} />)}
+              </div>
+              {tip && (
+                <div class="plan-tip on-tint">
+                  <p class="overline">Quick tip</p>
+                  <p class="plan-quote">“{tip.text}”</p>
+                  <p class="caption">{tip.about}</p>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div class="cards">
+              {s.items.map((g) => <CardPlace href={g.href} photo={g.photo} overline={over(g)} title={g.title} meta={city ? g.teaser : read(g)} />)}
+            </div>
+          )}
+        </section>
+      ))
+    }
+
+    {
+      !city && cities.length > 0 && (
+        <section class="container section" aria-labelledby="by-city-title">
+          <div class="section-head">
+            <div>
+              <h2 id="by-city-title" class="heading-l">Guides by city</h2>
+              <p class="sub">Each city has its own guides page.</p>
+            </div>
+            <a class="more-link strong" href="/cities"><span class="desktop-text">All cities</span><span class="mobile-text">All</span><Icon name="arrow-right" size={18} class="desktop-icon" /></a>
+          </div>
+          <ul class="city-grid">
+            {cities.map((c) => (
+              <li>
+                <a class="city-row" href={`/${c.id}/guides`}>
+                  <span class="city-thumb"><Photo photo={c.photo} credit={false} sizes="56px" /></span>
+                  <span class="city-text">
+                    <span class="city-name">{c.name}</span>
+                    <span class="city-country">{c.country}</span>
+                    <span class="city-meta">{plural(c.guides)} · {c.sites} sites</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+
+  {
+    sections.map((s) => {
+      const [first, ...more] = s.items;
+      const note = NOTE[s.type];
+      const others = sections.filter((o) => o.type !== s.type);
+      const tones = steps(others.length);
+      return (
+        <div data-view={s.type} hidden>
+          <section class="container featured type-featured" aria-label={`Featured ${GUIDE_TYPE[s.type]} guide`}>
+            <TilePhoto size="L" as="h2" class="f-lead" href={first.href} photo={first.photo} title={first.title} body={first.lead} linkLabel="Read the guide" />
+            {note && (
+              <div class="note note-d on-tint">
+                <p class="overline">{note.over}</p>
+                <p class="note-text">{note.text}</p>
+                <span />
+              </div>
+            )}
+          </section>
+          {more.length > 0 && (
+            <section class="container section" aria-labelledby={`all-${s.type}`}>
+              <h2 id={`all-${s.type}`} class="heading-l grid-title">All {GUIDE_TYPE[s.type]} guides</h2>
+              <div class="cards grid">
+                {more.map((g) => <CardPlace href={g.href} photo={g.photo} overline={typeOver(g)} title={g.title} meta={read(g)} />)}
+              </div>
+              <div class="rows-m">
+                {more.map((g) => <RowPlace href={g.href} photo={g.photo} overline={typeOver(g)} title={g.title} meta={read(g)} />)}
+              </div>
+            </section>
+          )}
+          {note && (
+            <div class="container note-m">
+              <div class="note on-tint">
+                <p class="overline">{note.over}</p>
+                <p class="note-text">{note.text}</p>
+              </div>
+            </div>
+          )}
+          {others.length > 0 && (
+            <section class="container section" aria-labelledby={`other-${s.type}`}>
+              <div class="section-head">
+                <div>
+                  <h2 id={`other-${s.type}`} class="heading-l">{city ? `Other ${city.name} guides` : 'Other kinds of guides'}</h2>
+                  <p class="sub">{city ? 'The same city, other kinds of questions.' : 'Other kinds of questions, in every city.'}</p>
+                </div>
+              </div>
+              <div class="others">
+                {others.map((o, i) => (
+                  <a class:list={['other', 'on-tint', tones[i]]} href={`${base}?type=${o.type}`} data-type={o.type}>
+                    <span class="overline">{GUIDE_TYPE[o.type]}</span>
+                    <span class="other-count">{plural(o.items.length)}</span>
+                    <span class="f-body">{SUB[o.type]}</span>
+                    <span class="f-link">Open<Icon name="arrow-right" size={16} /></span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      );
+    })
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-guides]').forEach((root) => {
+    const base = root.dataset.base!;
+    const where = root.dataset.where || '';
+    const views = [...root.querySelectorAll<HTMLElement>('[data-view]')];
+    const chips = [...root.querySelectorAll<HTMLAnchorElement>('.chips-row [data-type]')];
+    const h1 = root.querySelector<HTMLElement>('[data-h1]')!;
+    const leadEl = root.querySelector<HTMLElement>('[data-lead]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const select = root.querySelector<HTMLSelectElement>('[data-city-select]')!;
+    const crumbType = document.querySelector<HTMLElement>('[data-crumb-type]');
+    const crumbGuides = document.querySelector<HTMLAnchorElement>('[data-crumb-guides]');
+    const LEADS: Record<string, string> = JSON.parse(root.dataset.leads || '{}');
+    const total = count.textContent;
+    const docTitle = document.title;
+    const suffix = docTitle.includes(' | ') ? ` | ${docTitle.split(' | ').pop()}` : '';
+    const known = new Set(views.map((v) => v.dataset.view));
+
+    function show(type: string, push: boolean) {
+      if (!known.has(type)) type = '';
+      views.forEach((v) => (v.hidden = v.dataset.view !== type));
+      root.dataset.type = type;
+      chips.forEach((c) => {
+        const on = c.dataset.type === type;
+        c.classList.toggle('selected', on);
+        if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+      });
+      const chip = chips.find((c) => c.dataset.type === type);
+      const label = chip?.textContent?.trim() || '';
+      if (type) {
+        h1.textContent = where ? `${label}: ${where} guides` : `${label} guides`;
+        leadEl.textContent = LEADS[type] || root.dataset.lead!;
+        const n = root.querySelectorAll(`[data-view="${type}"] .f-lead, [data-view="${type}"] .grid .place`).length;
+        count.textContent = `${n} guide${n === 1 ? '' : 's'}`;
+        document.title = `${h1.textContent}${suffix}`;
+      } else {
+        h1.textContent = root.dataset.title!;
+        leadEl.textContent = root.dataset.lead!;
+        count.textContent = total;
+        document.title = docTitle;
+      }
+      if (crumbType) { crumbType.hidden = !type; crumbType.querySelector('[aria-current]')!.textContent = label; }
+      if (crumbGuides) { if (type) crumbGuides.removeAttribute('aria-current'); else crumbGuides.setAttribute('aria-current', 'page'); }
+      for (const o of select.options) o.value = o.value.split('?')[0] + (type ? `?type=${type}` : '');
+      if (push) {
+        const url = type ? `${base}?type=${type}` : base;
+        if (location.pathname + location.search !== url) history.pushState({ type }, '', url);
+      }
+    }
+
+    root.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-type]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      show(a.dataset.type!, true);
+      root.scrollIntoView({ block: 'start' });
+      // The link may sit in a view that is now hidden: keep keyboard focus on the page heading.
+      if (!a.closest('.chips-row')) h1.focus({ preventScroll: true });
+    });
+    // Navigate on a pointer pick or Enter; arrow keys only move through the options (WCAG 3.2.2).
+    let keyed = false;
+    const go = () => { if (select.selectedOptions[0] && !select.selectedOptions[0].defaultSelected) location.href = select.value; };
+    select.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); go(); }
+      else if (e.key.startsWith('Arrow') || e.key === 'Home' || e.key === 'End' || e.key.length === 1) keyed = true;
+    });
+    select.addEventListener('change', () => { if (!keyed) go(); keyed = false; });
+    addEventListener('popstate', () => show(new URLSearchParams(location.search).get('type') || '', false));
+    show(new URLSearchParams(location.search).get('type') || '', false);
+  });
+</script>
+
+<style>
+  .mobile-text { display: none; }
+  .head { display: grid; gap: var(--qg-spacing-16); padding-top: var(--qg-spacing-48); }
+  .display:focus { outline: none; }
+  .display { font-family: var(--qg-font-heading); font-weight: 700; font-size: 64px; line-height: 0.98; letter-spacing: -0.03em; }
+  .lead { max-width: 760px; font-size: 18px; line-height: 1.6; color: var(--qg-color-text-secondary); }
+  .filters { display: flex; align-items: center; flex-wrap: wrap; gap: var(--qg-spacing-8); margin-top: var(--qg-spacing-32); }
+  .select { position: relative; display: inline-flex; align-items: center; gap: var(--qg-spacing-6); padding: 0 var(--qg-spacing-12); height: 36px; border: 1px solid var(--qg-color-border-default); border-radius: var(--qg-radius-full); background: var(--qg-color-bg-page); color: var(--qg-color-text-primary); }
+  .select select { appearance: none; border: 0; background: transparent; font: 600 14px/1.2 var(--qg-font-body); color: inherit; padding-right: var(--qg-spacing-4); cursor: pointer; }
+  .select:focus-within { outline: 3px solid var(--qg-color-accent-sun); outline-offset: 2px; }
+  .select select:focus { outline: none; }
+  .divider { width: 1px; height: 24px; background: var(--qg-color-border-default); margin: 0 var(--qg-spacing-4); }
+  .chips-row { list-style: none; display: flex; flex-wrap: wrap; gap: var(--qg-spacing-8); }
+  .chips-row .chip { text-decoration: none; }
+  .count { margin-left: auto; font-size: 14px; }
+  .featured { display: grid; grid-template-columns: minmax(0, 1fr) 476px; gap: var(--qg-spacing-24); padding-top: var(--qg-spacing-48); }
+  .featured:not(:has(.f-side, .note)) { grid-template-columns: 1fr; }
+  .featured :global(.f-lead) { min-height: 520px; }
+  .type-featured { grid-template-columns: minmax(0, 1fr) 420px; }
+  .type-featured :global(.f-lead) { min-height: 460px; }
+  .f-side { display: grid; grid-template-rows: 1fr 1fr; gap: var(--qg-spacing-16); }
+  .f-text, .other, .note { display: flex; flex-direction: column; justify-content: center; gap: var(--qg-spacing-10); padding: var(--qg-spacing-28); border-radius: var(--qg-radius-2xl); color: inherit; text-decoration: none; }
+  .step-1 { background: var(--qg-color-bg-surface); }
+  .step-2 { background: var(--qg-color-bg-surface-2); }
+  .step-3 { background: var(--qg-color-bg-surface-3); }
+  .step-4 { background: var(--qg-color-bg-surface-4); }
+  .f-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; }
+  .f-text:hover .f-title, .other:hover .other-count { text-decoration: underline; text-underline-offset: 3px; }
+  .f-body { font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .f-link { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); font-size: 16px; font-weight: 700; color: var(--qg-text-accent-strong); }
+  .note { justify-content: space-between; background: var(--qg-color-bg-warm); }
+  .note-text { font-family: var(--qg-font-heading); font-weight: 700; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--qg-spacing-24); }
+  .cards.grid { row-gap: var(--qg-spacing-40); }
+  .grid-title { margin-bottom: var(--qg-spacing-24); }
+  .plan { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--qg-spacing-24); }
+  .plan.no-tip { grid-template-columns: 1fr; }
+  .plan-rows { display: grid; align-content: start; gap: var(--qg-spacing-16); }
+  .plan-tip { display: flex; flex-direction: column; justify-content: space-between; gap: var(--qg-spacing-16); padding: var(--qg-spacing-28); border-radius: var(--qg-radius-2xl); background: var(--qg-color-bg-warm); }
+  .plan-quote { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; }
+  .others { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--qg-spacing-24); }
+  .other { min-height: 220px; justify-content: space-between; }
+  .other-count { font-family: var(--qg-font-heading); font-weight: 700; font-size: 20px; line-height: 1.2; margin-top: auto; }
+  .city-grid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--qg-spacing-24); }
+  .city-row { display: flex; align-items: center; gap: var(--qg-spacing-16); height: 100%; padding: var(--qg-spacing-14) var(--qg-spacing-16); border: 1px solid var(--qg-color-border-default); border-radius: var(--qg-radius-lg); text-decoration: none; color: inherit; }
+  .city-thumb { flex-shrink: 0; width: 56px; height: 56px; border-radius: var(--qg-radius-full); overflow: hidden; }
+  .city-text { display: grid; gap: var(--qg-spacing-2); min-width: 0; }
+  .city-name { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .city-country { font-size: 12px; line-height: 1.3; color: var(--qg-color-text-secondary); }
+  .city-meta { font-size: 12px; line-height: 1.3; color: var(--qg-text-accent-strong); }
+  a.city-row:hover { border-color: var(--qg-color-border-strong); }
+  a.city-row:hover .city-name { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1100px) {
+    .featured, .type-featured, .plan { grid-template-columns: 1fr; }
+    .cards, .others, .city-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .desktop-text, .more-link :global(.desktop-icon) { display: none; }
+    .mobile-text { display: inline; }
+    .head { padding-top: var(--qg-spacing-16); gap: var(--qg-spacing-12); }
+    .display { font-size: 38px; line-height: 1.02; }
+    .lead { font-size: 15px; }
+    .filters { margin-top: var(--qg-spacing-8); flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--qg-gutter)); padding-inline: var(--qg-gutter); scrollbar-width: none; }
+    .filters .select, .chips-row li { flex-shrink: 0; }
+    .chips-row .chip, .select { min-height: 44px; display: inline-flex; align-items: center; }
+    .chips-row { flex-wrap: nowrap; }
+    .divider, .count { display: none; }
+    .featured { padding-top: var(--qg-spacing-24); }
+    .featured :global(.f-lead) { min-height: 420px; }
+    .f-side { display: none; }
+    .f-text, .other, .note { padding: var(--qg-spacing-20); }
+    .other { min-height: 0; }
+    .cards:not(.grid) { display: flex; overflow-x: auto; gap: var(--qg-spacing-12); margin-inline: calc(-1 * var(--qg-gutter)); padding-inline: var(--qg-gutter); scrollbar-width: none; }
+    .cards:not(.grid) > :global(*) { flex: 0 0 62%; }
+    .cards.grid { grid-template-columns: 1fr 1fr; gap: var(--qg-spacing-16); row-gap: var(--qg-spacing-24); }
+    .others, .city-grid { grid-template-columns: 1fr; gap: var(--qg-spacing-12); }
+    .plan-tip { padding: var(--qg-spacing-20); }
+  }
+  /* Figma D21/D22/D5 spacing and type (qa-ui, PR #46). */
+  .gb :global(.section) { padding-top: var(--qg-spacing-56); }
+  .filters { margin-top: var(--qg-spacing-40); }
+  .featured { padding-top: var(--qg-spacing-56); }
+  .gb:not([data-type=""]) .filters { margin-top: var(--qg-spacing-72, 72px); }
+  .gb:not([data-type=""]) .featured { padding-top: var(--qg-spacing-88, 88px); }
+  .divider { margin: 0; }
+  .gb[data-type=""] .count { visibility: hidden; }
+  .gb :global(.place-photo) { aspect-ratio: 3 / 2; }
+  .gb:not(.one-city) .f-side { grid-template-rows: 128px 128px; align-content: start; }
+  .f-text { padding: var(--qg-spacing-24); justify-content: space-between; }
+  .f-main { display: grid; gap: var(--qg-spacing-6); }
+  .f-title { font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .type-featured { grid-template-columns: minmax(0, 1fr) 416px; }
+  .note-text { font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .cards.grid { row-gap: var(--qg-spacing-32); }
+  .other { min-height: 272px; }
+  .rows-m, .note-m { display: none; }
+  @media (max-width: 1100px) { .type-featured { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) {
+    .gb :global(.section) { padding-top: var(--qg-spacing-32); }
+    .gb :global(.section-head) { margin-bottom: 14px; }
+    .gb :global(.section-head .sub) { display: none; }
+    .gb :global(.section-head h2) { font-size: 22px; line-height: 1.15; }
+    .display { font-size: 34px; line-height: 1.05; }
+    .filters, .gb:not([data-type=""]) .filters { display: grid; gap: var(--qg-spacing-12); margin: var(--qg-spacing-8) 0 0; padding: 0; overflow: visible; }
+    .select { width: 100%; min-height: 40px; }
+    .select select { flex: 1; }
+    .chips-row { overflow-x: auto; flex-wrap: nowrap; margin-inline: calc(-1 * var(--qg-gutter)); padding-inline: var(--qg-gutter); scrollbar-width: none; }
+    .gb:not([data-type=""]) .count { display: block; margin: 0; }
+    .gb[data-type=""] .count { display: none; }
+    .featured, .gb:not([data-type=""]) .featured { padding-top: 20px; }
+    .featured :global(.f-lead) { min-height: 400px; }
+    .one-city .f-side { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: minmax(210px, auto); gap: var(--qg-spacing-12); }
+    .one-city .f-text { padding: var(--qg-spacing-16); gap: var(--qg-spacing-12); }
+    .one-city .f-link { font-size: 14px; }
+    .one-city .featured { gap: var(--qg-spacing-12); }
+    .cards:not(.grid) > :global(*) { flex: 0 0 200px; }
+    .one-city .cards:not(.grid) > :global(*) { flex: 0 0 150px; }
+    .gb :global(.place-title) { font-size: 15px; }
+    .city-row { padding: 11px 16px; }
+    .cards.grid, .note-d { display: none; }
+    .rows-m { display: grid; gap: var(--qg-spacing-12); }
+    .note-m { display: block; padding-top: var(--qg-spacing-32); }
+    .note-m .note { min-height: 210px; }
+    .note-text { font-family: var(--qg-font-body); font-size: 16px; line-height: 1.25; }
+    .other { min-height: 210px; }
+  }
+</style>

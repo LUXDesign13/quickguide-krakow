@@ -1,0 +1,24 @@
+// Cloudflare Workers Static Assets: the site is static (Astro build → dist/). A small Worker script
+// (worker/index.js) runs only for /audio/* so audio answers byte-range requests and the player can seek.
+// Deployed by Workers Builds on every push to main; every PR branch gets a preview URL.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "quickguide-krakow",
+  "compatibility_date": "2026-10-29",
+  "main": "./worker/index.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Everything else is served straight from the assets; only audio goes through the script.
+    "run_worker_first": ["/audio/*"],
+    // Astro builds /about as about.html (build.format: 'file'); serve it at /about without a trailing slash.
+    "html_handling": "drop-trailing-slash",
+    // Unknown URLs get our 404 page with a real 404 status.
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true },
+  // Worker Previews: each PR branch gets its own Preview URL (npx wrangler preview in Workers Builds).
+  // The site has no vars or bindings other than ASSETS, so Previews need no separate settings and the block stays empty.
+  // Preview URLs are on workers.dev, so public/_headers keeps them out of search (X-Robots-Tag: noindex).
+  "previews": {}
+}

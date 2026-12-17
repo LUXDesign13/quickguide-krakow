@@ -1,0 +1,115 @@
+{
+  "_comment": "Figma frames for each site page (file eN2SC6FMcOq0wcnm994AYA, desktop page 10 'v2 · Desktop', mobile page 11 'v2 · Mobile'). The qa-ui agent compares qa-report screenshots with these. Pages without a frame are checked against the rules only.",
+  "fileKey": "eN2SC6FMcOq0wcnm994AYA",
+  "pages": {
+    "/": {
+      "desktop": "296:2120",
+      "mobile": "297:2905",
+      "name": "Home (Inspiration bento from content, Figma 297:2075)"
+    },
+    "/barcelona": {
+      "desktop": "288:137",
+      "mobile": "290:170",
+      "name": "City Guide"
+    },
+    "/barcelona/la-pedrera": {
+      "desktop": "320:2244",
+      "mobile": "326:914",
+      "name": "Site (any Site page uses this layout)"
+    },
+    "/barcelona/explore/one-day": {
+      "desktop": "710:7965",
+      "desktopPhotos": "715:9326",
+      "desktopFolded": "715:9915",
+      "mobile": "634:4819",
+      "name": "Explore, site 1 selected (mobile V2.1 · 03; reading 03b 634:5100, end of Site 03b-2 641:5184, gallery 03c 646:5095)"
+    },
+    "/barcelona/explore/one-day#site-2": {
+      "desktop": "710:7965",
+      "name": "Explore, site 2 (site 1 visited); desktop V2.2 layout, the selected site at the top of the list"
+    },
+    "/barcelona/explore/one-day#site-3": {
+      "desktop": "710:7965",
+      "name": "Explore, site 3; desktop V2.2 layout"
+    },
+    "/cities": {
+      "desktop": "324:2977",
+      "mobile": "328:1400",
+      "name": "Cities"
+    },
+    "/ask": {
+      "desktop": "324:3193",
+      "mobile": "328:1498",
+      "name": "Ask for a new city (modal in Figma, a page on the site)"
+    },
+    "/about": {
+      "desktop": "325:3277",
+      "mobile": "329:1477",
+      "name": "About"
+    },
+    "/privacy": {
+      "desktop": "340:3741",
+      "mobile": "341:1683",
+      "name": "Privacy"
+    },
+    "/write": {
+      "desktop": "340:3817",
+      "mobile": "341:1712",
+      "name": "Write for QuickGuide"
+    },
+    "/404": {
+      "desktop": "340:3632",
+      "mobile": "341:1644",
+      "name": "404"
+    },
+    "/guides": {
+      "desktop": "371:4334",
+      "mobile": "374:2192",
+      "name": "Guides, all cities: featured, one section per type with 'All … guides', Guides by city"
+    },
+    "/inspirations": {
+      "desktop": "322:2663",
+      "mobile": "328:1132",
+      "name": "Inspirations: bento-4a featured, Stories, Lists, Tips, Audio stories"
+    },
+    "/guides?type=decide": {
+      "desktop": "372:4578",
+      "mobile": "374:2368",
+      "name": "Guides of one type (all cities). D22 is drawn for one city; the all-cities variant uses the same layout"
+    },
+    "/barcelona/guides": {
+      "desktop": "321:2412",
+      "mobile": "326:1078",
+      "name": "Barcelona guides hub (same component as /guides)"
+    },
+    "/barcelona/guides?type=plan-for": {
+      "desktop": "372:4578",
+      "mobile": "374:2368",
+      "name": "Barcelona guides of one type (Figma D22 template)"
+    },
+    "/inspirations?city=barcelona": {
+      "desktop": "372:4803",
+      "mobile": "373:2242",
+      "name": "Inspirations for one city (filter on /inspirations)"
+    },
+    "/inspirations/gaudi-building-by-building": {
+      "desktop": "322:2911",
+      "mobile": "328:1279",
+      "name": "One Inspiration (story or list)"
+    }
+  },
+  "knownDifferences": [
+    "Photos are placeholders where a Site, city or City Guide has no licensed photo yet.",
+    "Sections without content are hidden on purpose: City Guide Activities, Food & drink, Overview, Practical tips cards, Barcelona guides, Shopping, Inspiration; Site short answer, Along the Way, Related reading; audio player.",
+    "Ask and Write forms are not connected: the submit button is disabled with a note.",
+    "Explore map is a schematic picture with the Figma pin positions until MapLibre.",
+    "Cities: cities without a guide show 'Guide in progress' and no params line (user decision 2026-10-30).",
+    "Privacy text: only statements true today (no analytics, no location).",
+    "Text strings come from content files, so they may differ from the Figma sample copy.",
+    "Guides: only types that have guides show (today Decide and Plan for), so the Eat & shop, Get there and Story layouts of D21 are not on the site yet. The type view's note tile has no 'QuickGuide team' line (no authorship claims).",
+    "Guides /guides (all cities): the Plan for row has no Quick tip tile, because a tip belongs to one City Guide; on /<city>/guides the city's tip shows. Card / Place on guides pages uses the Figma 3:2 photo; other pages keep 4:3 until checked.",
+    "Inspirations: sections show only items not already in the featured collage, and a section with no such items is hidden (its chip still opens the full list). Tips have no 'QuickGuide team' line; the tip names its place instead.",
+    "Audio tiles: the 'Audio · N min' chip sits above the title, not top-left, because the photo credit (licence requirement) takes the top-right corner. Photo credit pills on photo tiles are not in Figma.",
+    "Mobile filter chips and city select are 44 px tall (Figma 35) for touch targets, the same on /guides and /inspirations. Mobile gutter stays the site-wide 20 px (Figma 16)."
+  ]
+}

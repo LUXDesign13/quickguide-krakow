@@ -1,0 +1,55 @@
+---
+// Figma "Row / Place": square photo, overline, title, meta, chevron. Used for guides, Along the Way, food rows.
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  href?: string;
+  photo?: { file: string; alt: string; credit: string; creditUrl?: string } | null;
+  overline?: string;
+  title: string;
+  /** Place kind for the drawn cover when there is no photo. */
+  kind?: string;
+  meta?: string;
+  number?: number;
+}
+const { href, photo, kind, overline, title, meta, number } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag class="row" href={href}>
+  <span class="row-photo">
+    <Photo photo={photo} kind={kind} credit={false} sizes="112px" />
+    {number !== undefined && <span class="row-num">{number}</span>}
+  </span>
+  <span class="row-text">
+    {overline && <span class="overline">{overline}</span>}
+    <span class="row-title">{title}</span>
+    {meta && <span class="caption">{meta}</span>}
+  </span>
+  {href && <Icon name="chevron-right" size={20} class="row-chev" />}
+</Tag>
+
+<style>
+  .row {
+    display: flex; align-items: center; gap: var(--qg-spacing-20);
+    padding: var(--qg-spacing-12) var(--qg-spacing-16) var(--qg-spacing-12) var(--qg-spacing-12);
+    border: 1px solid var(--qg-color-border-default); border-radius: var(--qg-radius-xl);
+    background: var(--qg-color-bg-page); text-decoration: none; color: inherit;
+  }
+  .row-photo { position: relative; flex-shrink: 0; width: 112px; height: 112px; border-radius: var(--qg-radius-lg); overflow: hidden; }
+  .row-num {
+    position: absolute; top: 8px; left: 8px; width: 24px; height: 24px; border-radius: var(--qg-radius-full);
+    display: grid; place-items: center; background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse);
+    font-size: 12px; font-weight: 600;
+  }
+  .row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--qg-spacing-4); }
+  .row-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .row :global(.row-chev) { flex-shrink: 0; color: var(--qg-color-text-secondary); }
+  a.row:hover .row-title { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 720px) {
+    .row { gap: var(--qg-spacing-12); padding: var(--qg-spacing-8) var(--qg-spacing-12) var(--qg-spacing-8) var(--qg-spacing-8); border-radius: var(--qg-radius-lg); }
+    .row-photo { width: 72px; height: 72px; border-radius: var(--qg-radius-sm); }
+    .row-title { font-family: var(--qg-font-body); font-size: 15px; line-height: 1.3; letter-spacing: 0; }
+  }
+</style>

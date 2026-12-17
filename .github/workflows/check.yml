@@ -1,0 +1,25 @@
+# Runs on every pull request: the site must build (schemas pass) before the user merges.
+# Content lint is reported but does not block, because stub facts are expected in phase 0.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: SEO/GEO audit of the built site
+        run: npm run audit:seo
+      - name: Content lint
+        run: npm run lint:content
+        continue-on-error: true

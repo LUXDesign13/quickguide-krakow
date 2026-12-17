@@ -1,0 +1,181 @@
+# Kraków hero photos (Photo editor, 2026-10-31). One `photo` per Site slug, schema: src/content.config.ts.
+# `city` = City Guide hero for content/cities/krakow/city.yaml (not the city card; public/photos/cities/krakow.jpg is unchanged).
+# Author, licence, date and categories were read from each file's Commons record through the Commons API
+# (WebFetch to commons.wikimedia.org is blocked in this session; Pexels key not set, so Commons only). Every image was downloaded and looked at.
+# Files: Commons 1920 px thumbnail, cropped where noted, resized to 1600 px wide JPEG q82. -480w/-960w variants written.
+
+florian-gate-and-barbican:
+  - file: /photos/krakow/florian-gate-and-barbican-1.jpg
+    alt: "The round red-brick Barbican with its seven turrets, seen from Basztowa Street, with the Florian Gate tower rising behind the trees"
+    credit: "Jeremiah Z. Cockroach / Wikimedia Commons, CC BY-SA 4.0"
+    creditUrl: https://creativecommons.org/licenses/by-sa/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Barbican,_Florian_Gate_and_Planty_Park,_Basztowa_Street,_Old_Town,_Krak%C3%B3w,_Poland.jpg
+    license: cc-by-sa-4.0
+    checked: 2026-10-31
+    note: "Taken 2025-10-08; categories Barbakan in Kraków, Florian Gate in Kraków, Planty. Shows both Sites in one frame (Barbican in front, gate tower behind), daylight, a few walkers far off. Rejected: Scotch Mist Florian Gate 20 (café umbrellas with a beer logo in front), Florian Gate 12 (painting market and people as the subject), Kraków Barbican 2018 - 03 (night shot). Basztowa 5802x3616 version (Zygmunt Put) has tram wires and traffic in front. Not cropped."
+
+kanonicza-street:
+  - file: /photos/krakow/kanonicza-street-1.jpg
+    alt: "Kanonicza Street in sunshine, a cobbled lane of canons' houses with sgraffito walls on the left and a terracotta-red facade on the right"
+    credit: "Taxiarchos228 / Wikimedia Commons, CC BY 3.0"
+    creditUrl: https://creativecommons.org/licenses/by/3.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Krakau_-_Ulica_Kanonicza.jpg
+    license: cc-by-3.0
+    checked: 2026-10-31
+    note: "Taken 2010-03-20; categories Kanonicza Street in Kraków, 21 Kanonicza Street. Blue sky, street almost empty, a few walkers far off. Older photo; the street front is unchanged in Gerd Eichmann's 2014 and Zygmunt Put's 2020 photos. Rejected: Eichmann 2014 set (wet weather, umbrellas, families with children facing the camera), Mach240390 roof view (street hard to read), Put 2020 (narrow, in shade). Not cropped."
+
+wawel-cathedral:
+  - file: /photos/krakow/wawel-cathedral-1.jpg
+    alt: "Wawel Cathedral from the outer courtyard under a blue sky: the green-copper clock tower, the brick Sigismund tower and the golden dome chapel"
+    credit: "Kgbo / Wikimedia Commons, CC BY-SA 4.0"
+    creditUrl: https://creativecommons.org/licenses/by-sa/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Wawel_Cathedral,_Wawel_hill,_Krak%C3%B3w,_Poland,_2019.jpg
+    license: cc-by-sa-4.0
+    checked: 2026-10-31
+    note: "Taken 2019-09-11; categories Wawel Cathedral - views from the Outer Courtyard, Wawel. Cathedral fills the frame in clear light; visitors small at the foot. Rejected: Konsek 2015 (overcast, group sitting in front), Dieglop 2018 (grey sky, bare trees), C messier 2023 (cathedral smaller, castle wing at left; good fallback), Lloyd Tudor 2026 (chapels only, no towers), Pudelek 2014 and Lestat 2008 (CC BY-SA 3.0 pl and 3.0, fine but the towers are smaller). Not cropped."
+
+wawel-castle:
+  - file: /photos/krakow/wawel-castle-1.jpg
+    alt: "The Renaissance arcaded courtyard of Wawel Castle, three tiers of arches and slim columns under a red roof, with an empty paved court below"
+    credit: "Kgbo / Wikimedia Commons, CC BY-SA 4.0"
+    creditUrl: https://creativecommons.org/licenses/by-sa/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Wawel_Castle_Courtyard,_Krak%C3%B3w,_Poland,_2022,_01.jpg
+    license: cc-by-sa-4.0
+    checked: 2026-10-31
+    note: "Taken 2022-05-04; category Wawel Castle Courtyard. The castle's best-known part, and a different picture from the cathedral Site photo. Whole three-storey court, four tiny walkers, blue sky. Rejected: Lloyd Tudor 2026 (tilted, harsh light, cut off), Silar External Courtyard (colored art installation as subject, people in it), Olszewski, Kgbo and Hałun river views (castle tiny, river is the subject), Hennig and Mehling dawn shots (dark). Some temporary fencing is visible at the foot of the arcades. Not cropped."
+
+wawel-dragon:
+  - file: /photos/krakow/wawel-dragon-1.jpg
+    alt: "The bronze Wawel Dragon statue standing on its rock against the red-brick wall of Wawel hill, framed by autumn trees"
+    credit: "Diether / Wikimedia Commons, CC BY-SA 3.0"
+    creditUrl: https://creativecommons.org/licenses/by-sa/3.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Smok_Wawelski_02.jpg
+    license: cc-by-sa-3.0
+    checked: 2026-10-31
+    note: "Taken 2008-11-01; category Wawel Dragon monument. The statue is the only subject, no people, overcast sky. Fire is not lit in this frame. Rejected: Babiesan (fire lit, but cropped through the base and only 1771 px), Falk2 2012 (tourists posing at the base), Agatefilm 2014 (from above, statue half hidden by branches), Syced CC0 and Maliszewska 2006 (scaffolding or grey, branches in front). Not cropped."
+
+st-francis-basilica:
+  - file: /photos/krakow/st-francis-basilica-1.jpg
+    alt: "Looking up the chancel of St. Francis Basilica: tall stained glass windows on both sides and the gilded Gothic altar at the end"
+    credit: "Thomas Ledl / Wikimedia Commons, CC BY 4.0"
+    creditUrl: https://creativecommons.org/licenses/by/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Francis_Church,_Krakow,_Interior_4.jpg
+    license: cc-by-4.0
+    checked: 2026-10-31
+    note: "Taken 2024-08-06; category Interior of the Church of St. Francis in Kraków. The one wide view that shows the painted chancel, the Wyspiański-era windows and the altar together; no people. Wide-angle, so the lines curve at the edges. Rejected: Lowdown 2026 and Kgbo 2022 (a donation terminal and a notice sign as subject), Dwxn 2023 (card-payment screen), Ledl Interior 1 (wall pattern only), Bulsa (angled painting), DIMSFIKAS God the Creator window, CC BY-SA 3.0 (strong but a single window), Mach240390 exterior (cars and tram wires in front), Cockroach exterior 2025 (good fallback for the facade). Not cropped."
+
+st-marys-basilica:
+  - file: /photos/krakow/st-marys-basilica-1.jpg
+    alt: "The brick west front of St. Mary's Basilica with its two unequal towers, seen from above the Main Market Square in clear evening light"
+    credit: "Ingo Mehling / Wikimedia Commons, CC BY-SA 4.0"
+    creditUrl: https://creativecommons.org/licenses/by-sa/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Krakow_-_Rynek,_St.Mary_Basilica.jpg
+    license: cc-by-sa-4.0
+    checked: 2026-10-31
+    note: "Taken 2019-10-17; category Saint Mary Basilica in Kraków - views from southwest. Both towers (taller one with the spire, shorter one with the dome) fully in frame; the crowd below is tiny. Colors are strong, probably lightly edited. Rejected: Kozlenko 2018 (yellow advertising flags beside the church), Kozlenko 2017 (billboard with a face), Kozlenko 2019 (people close, walking toward the camera), Silar Hauptmarkt (crowd faces as subject), Scotch Mist and Wieże (towers only, tops). Not cropped."
+
+main-market-square:
+  - file: /photos/krakow/main-market-square-1.jpg
+    alt: "The Main Market Square on a partly cloudy day, with St. Mary's Basilica at left, café umbrellas along the far side and the wide paved square in front"
+    credit: "Maksym Kozlenko / Wikimedia Commons, CC BY-SA 4.0"
+    creditUrl: https://creativecommons.org/licenses/by-sa/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:2017-05-31_Rynek_Krak%C3%B3w_2.jpg
+    license: cc-by-sa-4.0
+    checked: 2026-10-31
+    note: "Taken 2017-05-31; category Old Town Market Square in Kraków. Shows the square's size and the house fronts, people tiny. Wide frame (about 1.9:1). The Cloth Hall is not in this frame, so the Cloth Hall Site uses another photo. Rejected: Silar 2022-2024 shots (close crowds and faces, a dance group, a costumed group from behind), Silar 0143 (street view, two people as subject), Kozlenko 2018 Rynek (carriage and people close). Not cropped."
+
+cloth-hall:
+  - file: /photos/krakow/cloth-hall-1.jpg
+    alt: "The Cloth Hall's long arcaded front and ornate attic on the Main Market Square, with the Mickiewicz monument and an almost empty square in early morning"
+    credit: "Igor123121 / Wikimedia Commons, CC BY 4.0"
+    creditUrl: https://creativecommons.org/licenses/by/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall,_3_Main_Market_Square,_Old_Town,_Krak%C3%B3w,_Poland.jpg
+    license: cc-by-4.0
+    checked: 2026-10-31
+    note: "Taken 2025-08-25 at 07:38; category Sukiennice exterior. Whole west front, with the Matejko-era attic and arcade, nobody in frame. Overcast sky. Rejected: Bahnfrend 2024 (blue sky, but a man and child walk toward the camera in the foreground), Macieklew 2025 and Kgbo 2019 (carriage and crowd), Scotch Mist and Tężycki interiors (shop stalls, dark), Mascaron and plaque close-ups. Not cropped."
+
+collegium-maius:
+  - file: /photos/krakow/collegium-maius-1.jpg
+    alt: "The Gothic arcaded courtyard of Collegium Maius with its stone well in the center, brick walls, a stair to the upper gallery and a bay window"
+    credit: "Chris Olszewski / Wikimedia Commons, CC BY-SA 4.0"
+    creditUrl: https://creativecommons.org/licenses/by-sa/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Collegium_Maius,_Krak%C3%B3w,_2024,_18.jpg
+    license: cc-by-sa-4.0
+    checked: 2026-10-31
+    note: "Taken 2024-09-02; category Courtyard of the Collegium Maius (Kraków). Whole courtyard from the gallery in sun, with nobody in it; the clock bay is out of frame. Wide-angle phone shot, slightly curved at the edges. Rejected: Olszewski 2024 (22) (a group sitting at the left edge), Olszewski 2019 (visitors around the well), Eckert 2020 (overcast, two visitors), Mehling clock close-up (clock only), Olszewski 2024 (03) is a plaque. Not cropped."
+
+plac-nowy:
+  - file: /photos/krakow/plac-nowy-1.jpg
+    alt: "The round brick market hall on Plac Nowy in Kazimierz, with its low green roof and lantern, seen from the southeast under a blue sky"
+    credit: "Mach240390 / Wikimedia Commons, CC BY 4.0"
+    creditUrl: https://creativecommons.org/licenses/by/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:PlacNowy-Okr%C4%85glak-POL,_Krak%C3%B3w.jpg
+    license: cc-by-4.0
+    checked: 2026-10-31
+    note: "Taken 2020-05-20; category 4b New Square in Kraków, description 'okrąglak, view from the southeast'. The hall is clear and the square is empty (spring 2020, so no market stalls; the white stall numbers are painted on the ground). Rejected: Dwxn 2023 and the night shots (stall crowds, faces, shop signs), Zygmunt Put 2011 (hall far away behind cafe tables), Aparat999 2021 (overcast, car and road signs), Cancre-style close-up with a traffic sign, the Plac Nowy mural (map, not the hall). Not cropped."
+
+remuh-synagogue:
+  - file: /photos/krakow/remuh-synagogue-1.jpg
+    alt: "The street gate to the Remuh Synagogue and cemetery on Szeroka Street, with a stone arch carrying a Hebrew inscription and a pediment with two lions"
+    credit: "Zygmunt Put / Wikimedia Commons, CC BY-SA 4.0"
+    creditUrl: https://creativecommons.org/licenses/by-sa/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Remuh_Synagogue_and_Cemetery,_gate,_40_Szeroka_street,_Kazimierz,_Krak%C3%B3w,_Poland.jpg
+    license: cc-by-sa-4.0
+    checked: 2026-10-31
+    note: "Taken 2015-10-19; categories Remuh Synagogue of Kazimierz, Remuh Cemetery in Kraków. The gate is how the synagogue shows from the street (the prayer house is behind it). Calm, nobody in frame. Cropped about 11% from the left and 5% from the right of the original to remove a bistro sign and part of a car; crop disclosed here. Rejected: Haklai 2017 and Bjoertvedt 2018 (tour group, car and golf cart, bistro sign as subject), Cockroach 2025 and Put 2012 (the cemetery: grey, headstones as subject; use only if the text is about the cemetery), Igor123121 2025 (a close shot of the gate with notices)."
+
+old-synagogue:
+  - file: /photos/krakow/old-synagogue-1.jpg
+    alt: "The Old Synagogue on Szeroka Street seen from the square: a Renaissance brick hall with an arched attic behind a row of gabled annexes"
+    credit: "Jeremiah Z. Cockroach / Wikimedia Commons, CC BY-SA 4.0"
+    creditUrl: https://creativecommons.org/licenses/by-sa/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Old_Synagogue,_24_Szeroka_Street,_Kazimierz,_Krak%C3%B3w,_Poland.jpg
+    license: cc-by-sa-4.0
+    checked: 2026-10-31
+    note: "Taken 2025-05-07; category Old Synagogue of Kazimierz, Kraków. Whole street front, empty square, cloudy light. Rejected: Almbauer 2022 (good blue sky, but a visitor is at the door), Eichmann 2014 and Didam 2018 (walkers and a heart graffiti nearby), Konsek 2015 (parked cars in front), Falk2 (wall and grass, building hidden). Not cropped."
+
+ghetto-heroes-square:
+  - file: /photos/krakow/ghetto-heroes-square-1.jpg
+    alt: "One of the bronze Empty Chairs at Ghetto Heroes Square in Podgórze, with more chairs scattered across the paved square and a pale apartment block behind"
+    credit: "Ingo Mehling / Wikimedia Commons, CC BY-SA 4.0"
+    creditUrl: https://creativecommons.org/licenses/by-sa/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Krakow_-_Plac_Bohaterow_Getta_-_2.jpg
+    license: cc-by-sa-4.0
+    checked: 2026-10-31
+    note: "Taken 2019-10-17; description 'Empty Chairs Monument at Plac Bohaterów Getta', category Bohaterów Getta Square in Kraków. Chair monument as the subject, clear sky, two distant walkers. Cropped about 9% from the right to remove a shop sign at the edge; crop disclosed here. Rejected: Mach240390 2016 (tour group in the middle), Eckert 2020 and Bjoertvedt close-ups (chairs only, no square), Didam 2018 (good alternative, chairs tiny), Stella T98 and Minderbinder (office tower or pedestrians and a logo)."
+
+schindlers-factory:
+  - file: /photos/krakow/schindlers-factory-1.jpg
+    alt: "The long, curved white facade of the former Oskar Schindler enamel factory on Lipowa Street, seen from the road under a clear blue sky"
+    credit: "Andrzej Otrębski / Wikimedia Commons, CC BY-SA 4.0"
+    creditUrl: https://creativecommons.org/licenses/by-sa/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Krakow_Fabryka_Schindlera.jpg
+    license: cc-by-sa-4.0
+    checked: 2026-10-31
+    note: "Taken 2021-07-27; category Oskar Schindler's Emalia factory in Kraków. The whole administration block in evening sun, calm; two walkers tiny near the door. Two tourist carts stand at the curb (small 'City Tour' lettering on the left one, not the subject) and a café umbrella is at the right edge. Rejected: Spudgun67 CC0 (close, two walkers in front of the entrance), Pymouss 2024 (queue of visitors along the wall), BugWarp 2024 (parked vans in front), Bjoertvedt 2018 (grey sky, carts and a hanging banner), Grycuk 2019 (queue). Not cropped."
+
+city:
+  - file: /photos/cities/krakow-guide.jpg
+    alt: "Aerial view over Kraków on a clear autumn day: Wawel hill at left, the Old Town roofs and Planty trees, and the Vistula bank at lower left"
+    credit: "Ingo Mehling / Wikimedia Commons, CC BY-SA 4.0"
+    creditUrl: https://creativecommons.org/licenses/by-sa/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Krakow_-_Wawel_and_Old_Town_from_balloon.jpg
+    license: cc-by-sa-4.0
+    checked: 2026-10-31
+    note: "Taken 2019-10-17 from a captive balloon; categories Aerial photographs of Kraków, Panoramas of Kraków, Wawel. Whole-city view with no single Site as the subject; different from the city card (Wawel Cathedral from the courtyard) and from the wawel-castle and wawel-cathedral photos. Dark balloon shadow visible at lower center, minor. Rejected: Hałun 2020 Krakus Mound view (hazy), Hałun 2014 (power plant chimneys dominate), Kozlenko view from Wawel (rooftops, no landmark), Otrębski river panorama (very wide, city tiny). Not cropped."

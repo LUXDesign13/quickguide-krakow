@@ -1,0 +1,235 @@
+---
+// One Inspiration (story or list): /inspirations/<slug> — Figma V2 · D8 (322:2911), mobile V2 · 08 (328:1279).
+// Photo hero (tag, title, body) → reading column: updated date, the first section of the text, the numbered
+// places, the audio tile, the rest of the text, "See them on the map" (Explore) and sources; sidebar: On this
+// page + Quick tip → More inspiration. Only reviewed/published stories and lists get a page.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import RowPlace from '../../components/RowPlace.astro';
+import TilePhoto from '../../components/TilePhoto.astro';
+import InspirationTile from '../../components/InspirationTile.astro';
+import { firstPhoto, formatDate, isLive, getCity, getExploreVariants, getInspirationCards, getPlace, getSites } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const items = (await getCollection('inspirations')).filter((i) => isLive(i.data.status) && (i.data.type === 'story' || i.data.type === 'list'));
+  return items.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const cityId = d.city.id;
+const city = await getCity(cityId);
+if (!city) throw new Error(`Inspiration ${entry.id}: unknown city ${cityId}`);
+const { headings } = await render(entry);
+const html = entry.rendered?.html ?? '';
+// The places and the audio sit after the first section: split the HTML at the second H2.
+const cut = html.indexOf('<h2', html.indexOf('<h2') + 3);
+const [first, second] = cut > 0 ? [html.slice(0, cut), html.slice(cut)] : [html, ''];
+const h2s = headings.filter((h) => h.depth === 2);
+
+const sites = await getSites(cityId);
+const places = [];
+for (const p of d.places) {
+  const site = p.site ? sites.find((s) => s.data.slug === p.site) : undefined;
+  const place = p.place ? await getPlace(cityId, p.place) : undefined;
+  if (p.site && !site) throw new Error(`Inspiration ${entry.id}: unknown site ${p.site}`);
+  if (p.place && !place) throw new Error(`Inspiration ${entry.id}: unknown place ${p.place}`);
+  places.push({
+    name: p.name ?? site?.data.name ?? place?.data.name ?? '',
+    area: p.area ?? site?.data.area ?? place?.data.area,
+    line: p.line,
+    href: site && (site.data.status === 'reviewed' || site.data.status === 'published') ? `/${cityId}/${site.data.slug}` : undefined,
+    photo: site ? firstPhoto(site) : place ? firstPhoto(place) : null,
+    kind: place?.data.kind,
+    site: p.site,
+  });
+}
+
+const cards = await getInspirationCards();
+const me = cards.find((c) => c.id === entry.id)!;
+const audioCard = me.audio ? { ...me, type: 'audio' as const, href: undefined, title: me.audio.title, overline: `Audio${me.audio.seconds ? ` · ${Math.max(1, Math.round(me.audio.seconds / 60))} min` : ''}` } : undefined;
+const photo = me.photo;
+
+// "See them on the map": how many of the places are Sites of an Explore walk.
+const variants = await getExploreVariants(cityId);
+const v = variants.find((x) => x.data.variant === (d.explore ?? 'one-day')) ?? variants[0];
+const stops = v ? v.data.parts.flatMap((p) => p.stops.map((s) => s.site)) : [];
+const onWalk = places.filter((p) => p.site && stops.includes(p.site)).length;
+const exploreTitle = v ? v.data.title.split('·')[0].trim() : '';
+
+const toc = [
+  ...h2s.slice(0, 1).map((h) => ({ id: h.slug, label: h.text })),
+  places.length > 0 && { id: 'places', label: d.type === 'list' ? 'The list' : `The ${places.length} places` },
+  audioCard && { id: 'listen', label: 'Listen' },
+  ...h2s.slice(1).map((h) => ({ id: h.slug, label: h.text })),
+  onWalk > 0 && { id: 'explore', label: 'On the map' },
+  { id: 'more', label: 'More inspiration' },
+].filter((t): t is { id: string; label: string } => Boolean(t));
+
+const more = cards.filter((c) => c.id !== entry.id && c.type !== 'tip' && !(c.audio && me.audio && c.audio.file === me.audio.file)).slice(0, 4);
+const sourceLinks = d.sources.length ? d.sources : [...new Set(Object.values(d.facts).map((f) => f.source).filter((x): x is string => !!x))].map((url) => ({ title: new URL(url).hostname.replace(/^www\./, '') + new URL(url).pathname.replace(/\/$/, ''), url }));
+const tag = `${d.type === 'story' ? 'Story' : 'List'}${d.readMinutes ? ` · ${d.readMinutes} min read` : ''}`;
+const url = `https://quickguide.app/inspirations/${d.slug}`;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, dateModified: d.updated.toISOString().slice(0, 10), about: { '@type': 'City', name: city.data.name }, mainEntityOfPage: url },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inspirations', item: 'https://quickguide.app/inspirations' },
+      { '@type': 'ListItem', position: 2, name: city.data.name, item: `https://quickguide.app/inspirations?city=${cityId}` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+  ...(places.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: d.title, itemListElement: places.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, ...(p.href ? { url: `https://quickguide.app${p.href}` } : {}) })) }] : []),
+];
+---
+
+<Base title={d.title} description={d.description!} jsonLd={jsonLd} back={{ href: '/inspirations', label: 'Inspirations', title: 'Inspiration' }}>
+  <div class="ip">
+    <nav class="container crumbs" aria-label="Breadcrumb">
+      <a href="/inspirations">Inspirations</a><span aria-hidden="true">/</span><a href={`/inspirations?city=${cityId}`}>{city.data.name}</a><span aria-hidden="true">/</span><span aria-current="page">{d.title}</span>
+    </nav>
+
+    <div class="container hero-wrap">
+      <TilePhoto size="L" as="h1" class="hero" photo={photo} tag={tag} title={d.title} body={d.body} />
+    </div>
+
+    <div class="container layout">
+      <div class="main">
+        <p class="caption">Updated {formatDate(d.updated)}</p>
+        <div class="prose i-body" set:html={first} />
+
+        {
+          places.length > 0 && (
+            <section id="places" class="block" aria-labelledby="places-title">
+              <h2 id="places-title" class="heading-m">{d.type === 'list' ? 'The list' : `The ${places.length} places`}</h2>
+              <ol class="places">
+                {places.map((p, i) => (
+                  <li><RowPlace href={p.href} photo={p.photo} kind={p.kind} overline={`${i + 1} · ${p.area ?? city.data.name}`} title={p.name} meta={p.line} /></li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+
+        {audioCard && <div id="listen" class="listen"><InspirationTile item={audioCard} variant="audio" /></div>}
+
+        {second && <div class="prose i-body" set:html={second} />}
+
+        {
+          onWalk > 0 && v && (
+            <div class="band" id="explore">
+              <div class="band-text">
+                <p class="overline band-over">See them on the map</p>
+                <p class="band-title">{onWalk === places.length ? `All ${places.length} are sites in Explore · ${exploreTitle}.` : `${onWalk} of the ${places.length} are sites in Explore · ${exploreTitle}.`}</p>
+              </div>
+              <a class="btn btn-inverse band-btn" href={`/${cityId}/explore/${v.data.variant}`}><Icon name="map" size={18} />Open Explore</a>
+            </div>
+          )
+        }
+
+        {
+          sourceLinks.length > 0 && (
+            <section class="sources" aria-labelledby="i-sources">
+              <h2 id="i-sources" class="sources-title">Sources</h2>
+              <ul>{sourceLinks.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ul>
+            </section>
+          )
+        }
+      </div>
+
+      <aside class="side">
+        <nav class="toc" aria-label="On this page">
+          <p class="overline toc-over">On this page</p>
+          <ul>{toc.map((t, i) => <li><a class:list={{ active: i === 0 }} href={`#${t.id}`}>{t.label}</a></li>)}</ul>
+        </nav>
+        {
+          d.quickTip && (
+            <div class="tip on-tint">
+              <p class="overline">Quick tip</p>
+              <p class="tip-text">“{d.quickTip.text}”</p>
+              <p class="caption">{d.quickTip.about}</p>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+
+    {
+      more.length > 0 && (
+        <section class="container section" id="more" aria-labelledby="more-title">
+          <div class="section-head">
+            <h2 id="more-title" class="heading-l">More inspiration</h2>
+            <a class="more-link strong" href="/inspirations">All inspirations<Icon name="arrow-right" size={18} /></a>
+          </div>
+          <div class="more">{more.map((c) => <InspirationTile item={c} variant="card" />)}</div>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: var(--qg-spacing-8); padding-top: var(--qg-spacing-48); font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumbs [aria-current] { color: var(--qg-color-text-primary); }
+  .hero-wrap { padding-top: var(--qg-spacing-40); }
+  .ip :global(.place-photo) { aspect-ratio: 3 / 2; }
+  .ip :global(.hero) { min-height: 600px; }
+  .layout { display: grid; grid-template-columns: 720px 496px; justify-content: space-between; align-items: start; padding-top: var(--qg-spacing-48); }
+  .main { display: flex; flex-direction: column; gap: var(--qg-spacing-32); min-width: 0; }
+  .side { position: sticky; top: var(--qg-spacing-24); display: grid; gap: var(--qg-spacing-24); }
+  .i-body { font-size: 18px; line-height: 1.6; }
+  .i-body :global(h2) { font-family: var(--qg-font-heading); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 var(--qg-spacing-16); }
+  .i-body :global(p + p) { margin-top: var(--qg-spacing-16); }
+  .i-body :global(a) { color: var(--qg-color-text-accent); }
+  .block { display: grid; gap: var(--qg-spacing-16); }
+  .block h2 { font-family: var(--qg-font-heading); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; }
+  .places { list-style: none; display: grid; gap: var(--qg-spacing-12); }
+  .listen :global(.audio) { min-height: 272px; }
+  .band { display: flex; align-items: center; gap: var(--qg-spacing-24); padding: var(--qg-spacing-24) var(--qg-spacing-28); border-radius: var(--qg-radius-2xl); background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); }
+  .band-text { flex: 1; min-width: 0; display: grid; gap: var(--qg-spacing-6); }
+  .band-over { color: var(--qg-color-accent-sun); }
+  .band-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .band-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: var(--qg-spacing-8); }
+  .sources { display: grid; gap: var(--qg-spacing-8); }
+  .sources-title { font-size: 16px; font-weight: 700; }
+  .sources ul { padding-left: var(--qg-spacing-20); display: grid; gap: var(--qg-spacing-4); font-size: 14px; overflow-wrap: anywhere; }
+  .toc ul { list-style: none; display: grid; margin-top: var(--qg-spacing-8); border-left: 2px solid var(--qg-color-border-default); }
+  .toc-over { color: var(--qg-color-text-secondary); }
+  .toc a { display: block; margin-left: -2px; padding: var(--qg-spacing-6) var(--qg-spacing-12); border-left: 2px solid transparent; font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); text-decoration: none; }
+  .toc a:hover { color: var(--qg-color-text-primary); }
+  .toc a.active { border-left-color: var(--qg-color-accent-sun); color: var(--qg-color-text-primary); font-weight: 600; }
+  .tip { display: grid; gap: var(--qg-spacing-6); padding: var(--qg-spacing-20) var(--qg-spacing-24); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-warm); }
+  .tip-text { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .ip :global(.section) { padding-top: var(--qg-spacing-56); }
+  .more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--qg-spacing-24); }
+  .more > :global(.audio) { min-height: 0; }
+  @media (max-width: 1280px) { .layout { grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--qg-spacing-40); } }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: minmax(0, 1fr); row-gap: var(--qg-spacing-24); }
+    .side { position: static; }
+    .toc { display: none; }
+    .more { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .crumbs { display: none; }
+    .hero-wrap { padding-top: var(--qg-spacing-16); }
+    .ip :global(.hero) { min-height: 400px; }
+    .main { gap: var(--qg-spacing-24); }
+    .i-body { font-size: 16px; line-height: 1.65; }
+    .i-body :global(h2), .block h2 { font-size: 22px; }
+    .band { flex-direction: column; align-items: stretch; padding: var(--qg-spacing-20); }
+    .band-btn { justify-content: center; }
+    .ip :global(.section) { padding-top: var(--qg-spacing-32); }
+    .ip :global(.section-head h2) { font-size: 22px; }
+    .ip :global(.section-head .more-link) { display: none; }
+    .listen :global(.audio) { min-height: 200px; }
+    .places { gap: var(--qg-spacing-20); }
+    .side { display: none; }
+    .more { display: flex; overflow-x: auto; gap: var(--qg-spacing-12); margin-inline: calc(-1 * var(--qg-gutter)); padding-inline: var(--qg-gutter); scrollbar-width: none; }
+    .more > :global(*) { flex: 0 0 150px; }
+  }
+</style>

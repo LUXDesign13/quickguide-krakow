@@ -1,0 +1,70 @@
+---
+// A photo slot from the Figma layouts. With a licensed photo (Site/place `photos`) it renders the image
+// with its credit in the corner; without one it renders a neutral placeholder of the same size.
+// Never an AI image of a real place (CLAUDE.md), so the Figma placeholder photos are not shipped.
+// The credit here is plain text (photos often sit inside links); the linked credit with the licence is on
+// the page's Sources block and on /credits.
+interface Props {
+  photo?: { file: string; alt: string; credit: string; creditUrl?: string } | null;
+  /** dark = under a text scrim (tiles, heroes); light = cards and rows. */
+  tone?: 'dark' | 'light';
+  class?: string;
+  eager?: boolean;
+  /** Hide the corner credit on very small thumbnails (the credit is still on the page and on /credits). */
+  credit?: boolean;
+  /** Where the credit sits: top (photo tiles with text on the scrim below) or bottom (cards with a tag on top). */
+  creditAt?: 'top' | 'bottom';
+  /** How wide the photo is drawn, for srcset (e.g. "56px", "(max-width: 720px) 50vw, 25vw"). */
+  sizes?: string;
+  /** Place kind (cafe, tapas, market…): without a photo, a drawn cover for that kind instead of the gray box. */
+  kind?: string;
+}
+import Cover from './Cover.astro';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+const { photo, tone = 'light', class: className, eager = false, credit = true, sizes = '100vw', creditAt = 'top', kind } = Astro.props;
+
+// Smaller copies made by `npm run photos:variants` (name-480w.jpg, name-960w.jpg next to the original).
+let srcset: string | undefined;
+if (photo && photo.file.startsWith('/') && /\.jpe?g$/i.test(photo.file)) {
+  const parts = [480, 960]
+    .map((w) => ({ w, file: photo.file.replace(/\.jpe?g$/i, `-${w}w.jpg`) }))
+    .filter((v) => existsSync(join('public', v.file)))
+    .map((v) => `${v.file} ${v.w}w`);
+  if (parts.length) srcset = [...parts, `${photo.file} 1600w`].join(', ');
+}
+---
+
+{
+  photo ? (
+    <span class:list={['photo-wrap', className]}>
+      <img class="photo" src={photo.file} srcset={srcset} sizes={srcset ? sizes : undefined} alt={photo.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      {credit && <small class:list={['photo-credit', { bottom: creditAt === 'bottom' }]}>{photo.credit}</small>}
+    </span>
+  ) : kind ? (
+    <Cover kind={kind} class={className} />
+  ) : (
+    <span class:list={['photo', 'placeholder', tone, className]} aria-hidden="true" />
+  )
+}
+
+<style>
+  .photo-wrap { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; }
+  .photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .photo-credit {
+    position: absolute; top: 8px; right: 8px; max-width: calc(100% - 16px);
+    padding: 2px 6px; border-radius: 4px; background: rgba(8, 13, 26, 0.55); color: #fff;
+    font-size: 10px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .photo-credit.bottom { top: auto; bottom: 8px; }
+  .placeholder.light {
+    background:
+      radial-gradient(120% 90% at 20% 15%, var(--qg-color-bg-surface) 0%, transparent 60%),
+      linear-gradient(140deg, var(--qg-color-bg-surface-2), var(--qg-color-bg-surface-4));
+  }
+  .placeholder.dark {
+    background:
+      radial-gradient(100% 80% at 80% 10%, #2b3d63 0%, transparent 60%),
+      linear-gradient(160deg, #24365a 0%, var(--qg-color-bg-inverse) 70%);
+  }
+</style>

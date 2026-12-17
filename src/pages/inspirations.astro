@@ -1,0 +1,297 @@
+---
+// Inspirations: /inspirations — Figma V2 · D7 (322:2663), mobile V2 · 07 (328:1132); one city: ?city=barcelona
+// (D23 372:4803 / mobile 23 373:2242); one type: ?type=story|list|tip|audio. Stories and lists have their own
+// page (/inspirations/<slug>, D8); tips and audio are tiles. Filters run in the browser; without JS everything shows.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import InspirationTile from '../components/InspirationTile.astro';
+import InspirationBento from '../components/InspirationBento.astro';
+import { INSPIRATION_LABEL, INSPIRATION_TYPES, getCities, getInspirationCards, type InspirationCard, type InspirationType } from '../lib/data';
+
+const items = await getInspirationCards();
+const cityIds = [...new Set(items.map((i) => i.cityId))];
+const cities = (await getCities()).filter((c) => cityIds.includes(c.id)).map((c) => ({ id: c.id, name: c.data.name }));
+
+// Featured collage, Figma bento-4a: A main story/list (photo), B a list or story (split), C a tip, D an audio tile.
+const withPhoto = (i: InspirationCard) => !!i.photo && !!i.href;
+const A = items.find((i) => i.main && withPhoto(i)) ?? items.find((i) => i.type === 'story' && withPhoto(i)) ?? items.find(withPhoto);
+const B = items.find((i) => i !== A && i.type === 'list' && withPhoto(i)) ?? items.find((i) => i !== A && withPhoto(i));
+const C = items.find((i) => i.type === 'tip');
+const D = items.find((i) => i.type === 'audio');
+const inBento = new Set([A, B, C, D].filter(Boolean).map((i) => i!.id));
+const rest = (t: InspirationType) => items.filter((i) => i.type === t && !inBento.has(i.id));
+const byType = (t: InspirationType) => items.filter((i) => i.type === t);
+const types = INSPIRATION_TYPES.filter((t) => byType(t).length > 0);
+
+const HEAD: Record<InspirationType, { title: string; sub: string; all: string }> = {
+  story: { title: 'Stories', sub: '', all: 'All stories' },
+  list: { title: 'Lists', sub: 'Short lists you can do in an afternoon.', all: 'All lists' },
+  tip: { title: 'Tips', sub: 'One-line advice that saves you time or money.', all: 'All tips' },
+  audio: { title: 'Audio stories', sub: 'Two to five minutes. Listen on the spot or before you go.', all: 'All audio' },
+};
+const warm = (n: number) => (n <= 1 ? ['step-1'] : n === 2 ? ['step-1', 'step-4'] : n === 3 ? ['step-1', 'step-2', 'step-4'] : ['step-1', 'step-2', 'step-3', 'step-4']);
+const stories = rest('story');
+const title = 'Inspirations';
+const lead = 'Stories, lists, quick tips and audio from European cities, to help you decide what to see first.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Inspirations',
+  hasPart: items.filter((i) => i.href).map((i) => ({ '@type': 'Article', headline: i.title, url: `https://quickguide.app${i.href}` })),
+};
+---
+
+<Base title="Inspirations: city stories, lists, tips and audio" description="Stories, lists, quick tips and audio from European cities, to help you decide what to see first. Free, no app, no sign-up." jsonLd={jsonLd}>
+  <div class="ins" data-ins data-type="" data-city="" data-title={title} data-lead={lead}>
+    <header class="container head">
+      <h1 class="display" data-h1 tabindex="-1">{title}</h1>
+      <p class="lead" data-lead>{lead}</p>
+      <div class="filters">
+        <label class="select">
+          <Icon name="map-pin" size={18} />
+          <span class="visually-hidden">City</span>
+          <select data-city-select>
+            <option value="">All cities</option>
+            {cities.map((c) => <option value={c.id}>{c.name}</option>)}
+          </select>
+          <Icon name="chevron-down" size={16} />
+        </label>
+        <span class="divider" aria-hidden="true"></span>
+        <ul class="chips-row" aria-label="Inspiration types">
+          <li><a class="chip selected" href="/inspirations" data-type="" aria-current="true">All</a></li>
+          {types.map((t) => <li><a class="chip" href={`/inspirations?type=${t}`} data-type={t}>{INSPIRATION_LABEL[t]}</a></li>)}
+        </ul>
+      </div>
+    </header>
+
+    <div data-view="">
+      {items.length > 0 && <section class="container featured" aria-label="Featured"><InspirationBento items={items} level="h2" /></section>}
+
+      {
+        stories.length > 0 && (
+          <section class="container section" aria-labelledby="stories-title" data-sec>
+            <div class="section-head">
+              <div><h2 id="stories-title" class="heading-l">{HEAD.story.title}</h2></div>
+              <a class="more-link strong" href="/inspirations?type=story" data-type="story"><span class="desktop-text">{HEAD.story.all}</span><span class="mobile-text">All</span><Icon name="arrow-right" size={18} class="desktop-icon" /></a>
+            </div>
+            {stories.length === 1 ? (
+              <div data-c={stories[0].cityId}><InspirationTile item={stories[0]} variant="photo-L" class="s-one" /></div>
+            ) : stories.length === 2 ? (
+              <div class="two">{stories.map((s) => <div data-c={s.cityId}><InspirationTile item={s} variant="photo-M" /></div>)}</div>
+            ) : (
+              <div class="stories3">
+                <div class="stack">{stories.slice(1, 3).map((s, i) => <div data-c={s.cityId}><InspirationTile item={s} variant="text" tone={i === 0 ? 'step-1' : 'step-4'} /></div>)}</div>
+                <div data-c={stories[0].cityId}><InspirationTile item={stories[0]} variant="photo-L" class="s-big" /></div>
+              </div>
+            )}
+          </section>
+        )
+      }
+
+      {
+        rest('list').length > 0 && (
+          <section class="container section" aria-labelledby="lists-title" data-sec>
+            <div class="section-head">
+              <div><h2 id="lists-title" class="heading-l">{HEAD.list.title}</h2><p class="sub">{HEAD.list.sub}</p></div>
+              <a class="more-link strong" href="/inspirations?type=list" data-type="list"><span class="desktop-text">{HEAD.list.all}</span><span class="mobile-text">All</span><Icon name="arrow-right" size={18} class="desktop-icon" /></a>
+            </div>
+            <div class="cards">{rest('list').slice(0, 4).map((l) => <div data-c={l.cityId}><InspirationTile item={l} variant="card" /></div>)}</div>
+          </section>
+        )
+      }
+
+      {
+        rest('tip').length > 0 && (
+          <section class="container section" aria-labelledby="tips-title" data-sec>
+            <div class="section-head">
+              <div><h2 id="tips-title" class="heading-l">{HEAD.tip.title}</h2><p class="sub">{HEAD.tip.sub}</p></div>
+              <a class="more-link strong" href="/inspirations?type=tip" data-type="tip"><span class="desktop-text">{HEAD.tip.all}</span><span class="mobile-text">All</span><Icon name="arrow-right" size={18} class="desktop-icon" /></a>
+            </div>
+            <div class="row3" role="region" aria-label="Quick tips" tabindex="0">{rest('tip').slice(0, 3).map((t, i, a) => <div data-c={t.cityId}><InspirationTile item={t} variant="tip" tone={warm(a.length)[i]} /></div>)}</div>
+          </section>
+        )
+      }
+
+      {
+        rest('audio').length > 0 && (
+          <section class="container section" aria-labelledby="audio-title" data-sec>
+            <div class="section-head">
+              <div><h2 id="audio-title" class="heading-l">{HEAD.audio.title}</h2><p class="sub">{HEAD.audio.sub}</p></div>
+              <a class="more-link strong" href="/inspirations?type=audio" data-type="audio"><span class="desktop-text">{HEAD.audio.all}</span><span class="mobile-text">All</span><Icon name="arrow-right" size={18} class="desktop-icon" /></a>
+            </div>
+            <div class="audio-row">
+              {rest('audio').slice(0, 3).map((a) => <div data-c={a.cityId}><InspirationTile item={a} variant="audio" /></div>)}
+              <div class="good on-tint">
+                <p class="overline">Good to know</p>
+                <p class="good-title">Every audio story is free and plays right on the page. No app needed.</p>
+                <p class="caption">Tap play and keep walking. Each story runs two to six minutes.</p>
+                <a class="good-link" href="/inspirations?type=audio" data-type="audio">All audio<Icon name="arrow-right" size={16} /></a>
+              </div>
+            </div>
+          </section>
+        )
+      }
+    </div>
+
+    {
+      types.map((t) => (
+        <div data-view={t} hidden>
+          <section class="container section first" aria-labelledby={`all-${t}`}>
+            <h2 id={`all-${t}`} class="heading-l grid-title">{HEAD[t].all}</h2>
+            <div class:list={['grid', `grid-${t}`]}>
+              {byType(t).map((i, n, a) => (
+                <div data-c={i.cityId}>
+                  <InspirationTile item={i} variant={t === 'tip' ? 'tip' : t === 'audio' ? 'audio' : 'card'} tone={warm(Math.min(a.length, 4))[n % 4]} />
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      ))
+    }
+  </div>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-ins]');
+  if (root) {
+    const h1 = root.querySelector<HTMLElement>('[data-h1]')!;
+    const select = root.querySelector<HTMLSelectElement>('[data-city-select]')!;
+    const views = [...root.querySelectorAll<HTMLElement>('[data-view]')];
+    const chips = [...root.querySelectorAll<HTMLAnchorElement>('.chips-row [data-type]')];
+    const known = new Set(views.map((v) => v.dataset.view));
+    const cityName = (id: string) => [...select.options].find((o) => o.value === id)?.textContent || '';
+    const docTitle = document.title;
+
+    function apply(type: string, city: string, push: boolean) {
+      if (!known.has(type)) type = '';
+      if (![...select.options].some((o) => o.value === city)) city = '';
+      root!.dataset.type = type;
+      root!.dataset.city = city;
+      select.value = city;
+      views.forEach((v) => (v.hidden = v.dataset.view !== type));
+      chips.forEach((c) => {
+        const on = c.dataset.type === type;
+        c.classList.toggle('selected', on);
+        if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+        c.href = `/inspirations${qs(c.dataset.type!, city)}`;
+      });
+      root!.querySelectorAll<HTMLElement>('[data-c]').forEach((el) => (el.hidden = !!city && el.dataset.c !== city));
+      root!.querySelectorAll<HTMLElement>('[data-sec]').forEach((s) => (s.hidden = !s.querySelector('[data-c]:not([hidden])')));
+      const label = chips.find((c) => c.dataset.type === type)?.textContent?.trim();
+      const where = city ? cityName(city) : '';
+      const leadEl = root!.querySelector<HTMLElement>('[data-lead]')!;
+      if (city && !type) { leadEl.textContent = `Stories, lists, quick tips and audio about ${where}. For the full city guide, open `; const a = document.createElement('a'); a.href = `/${city}`; a.textContent = where; leadEl.append(a, '.'); } else leadEl.textContent = root!.dataset.lead!;
+      h1.textContent = type ? `${where ? `${where}: ` : ''}${label}` : where ? `${where} inspirations` : root!.dataset.title!;
+      document.title = type || city ? `${h1.textContent} | QuickGuide` : docTitle;
+      if (push) {
+        const url = `/inspirations${qs(type, city)}`;
+        if (location.pathname + location.search !== url) history.pushState({}, '', url);
+      }
+    }
+    const qs = (type: string, city: string) => {
+      const p = new URLSearchParams();
+      if (city) p.set('city', city);
+      if (type) p.set('type', type);
+      const s = p.toString();
+      return s ? `?${s}` : '';
+    };
+    const fromUrl = () => { const p = new URLSearchParams(location.search); return [p.get('type') || '', p.get('city') || ''] as const; };
+
+    root.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-type]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      apply(a.dataset.type!, root.dataset.city || '', true);
+      root.scrollIntoView({ block: 'start' });
+      if (!a.closest('.chips-row')) h1.focus({ preventScroll: true });
+    });
+    // A pointer pick or Enter applies the city; arrow keys only move through the options (WCAG 3.2.2).
+    let keyed = false;
+    select.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); apply(root.dataset.type || '', select.value, true); }
+      else if (e.key.startsWith('Arrow') || e.key === 'Home' || e.key === 'End' || e.key.length === 1) keyed = true;
+    });
+    select.addEventListener('change', () => { if (!keyed) apply(root.dataset.type || '', select.value, true); keyed = false; });
+    // Tabbing away after browsing the options keeps the filter that is applied.
+    select.addEventListener('blur', () => { select.value = root.dataset.city || ''; keyed = false; });
+    addEventListener('popstate', () => apply(...fromUrl(), false));
+    apply(...fromUrl(), false);
+  }
+</script>
+
+<style>
+  .mobile-text { display: none; }
+  .head { display: grid; gap: var(--qg-spacing-12); padding-top: var(--qg-spacing-48); }
+  .display { font-family: var(--qg-font-heading); font-weight: 700; font-size: 60px; line-height: 1.05; letter-spacing: -0.03em; }
+  .display:focus { outline: none; }
+  .lead { max-width: 760px; font-size: 20px; line-height: 1.5; color: var(--qg-color-text-secondary); }
+  .lead :global(a) { color: var(--qg-color-text-accent); }
+  .filters { display: flex; align-items: center; flex-wrap: wrap; gap: var(--qg-spacing-8); margin-top: 52px; }
+  .select { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); padding: 0 var(--qg-spacing-12); height: 36px; border: 1px solid var(--qg-color-border-default); border-radius: var(--qg-radius-full); background: var(--qg-color-bg-page); color: var(--qg-color-text-primary); }
+  .select select { appearance: none; border: 0; background: transparent; font: 600 14px/1.2 var(--qg-font-body); color: inherit; padding-right: var(--qg-spacing-4); cursor: pointer; }
+  .select:focus-within { outline: 3px solid var(--qg-color-accent-sun); outline-offset: 2px; }
+  .select select:focus { outline: none; }
+  .divider { width: 1px; height: 24px; background: var(--qg-color-border-default); }
+  .chips-row { list-style: none; display: flex; flex-wrap: wrap; gap: var(--qg-spacing-8); }
+  .chips-row .chip { text-decoration: none; }
+  .ins :global(.section) { padding-top: var(--qg-spacing-64); }
+  .ins :global(.place-photo) { aspect-ratio: 3 / 2; }
+  .s-one, .ins :global(.s-one) { min-height: 420px; }
+
+  .featured { padding-top: var(--qg-spacing-64); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--qg-spacing-16); }
+  .stories3 { display: grid; grid-template-columns: 1fr 2fr; gap: var(--qg-spacing-16); }
+  .stack { display: grid; gap: var(--qg-spacing-16); }
+  .stories3 :global(.s-big) { min-height: 480px; height: 100%; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--qg-spacing-24); }
+  .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--qg-spacing-24); }
+  .row3 :global(.tip) { min-height: 272px; padding: 28px; }
+  .row3 :global(.tip-text) { margin-block: auto; }
+  .row3:focus-visible { outline: 3px solid var(--qg-color-accent-sun); outline-offset: 4px; border-radius: var(--qg-radius-lg); }
+  .good-link { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); margin-top: auto; font-size: 16px; font-weight: 700; color: var(--qg-text-accent-strong); text-decoration: none; }
+  .row3 > div > :global(*) { height: 100%; }
+  .audio-row { display: grid; grid-template-columns: 306fr 306fr 306fr 314fr; gap: var(--qg-spacing-16); }
+  .audio-row > div[data-c] > :global(*) { height: 100%; min-height: 272px; }
+  .good { display: flex; flex-direction: column; gap: var(--qg-spacing-10); justify-content: center; padding: var(--qg-spacing-24); border-radius: var(--qg-radius-2xl); background: var(--qg-color-bg-sky); }
+  .good-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; }
+  .grid-title { margin-bottom: var(--qg-spacing-24); }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--qg-spacing-24); row-gap: var(--qg-spacing-32); }
+  .grid-tip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--qg-spacing-16); }
+  .grid-audio > div > :global(*) { min-height: 272px; }
+  .grid > div > :global(*) { height: 100%; }
+
+  @media (max-width: 1100px) {
+    .stories3 { grid-template-columns: 1fr; }
+    .cards, .audio-row, .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .desktop-text, .more-link :global(.desktop-icon) { display: none; }
+    .mobile-text { display: inline; }
+    .ins :global(.section) { padding-top: var(--qg-spacing-32); }
+    .ins :global(.section-head .sub) { display: none; }
+    .ins :global(.section-head h2) { font-size: 22px; line-height: 1.15; }
+    .head { padding-top: var(--qg-spacing-16); gap: var(--qg-spacing-12); }
+    .display { font-size: 34px; line-height: 1.05; }
+    .lead { font-size: 15px; }
+    .filters { display: grid; gap: var(--qg-spacing-12); margin-top: var(--qg-spacing-8); }
+    .select { width: 100%; min-height: 40px; }
+    .select select { flex: 1; }
+    .divider { display: none; }
+    .chips-row { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--qg-gutter)); padding-inline: var(--qg-gutter); scrollbar-width: none; }
+    .chips-row li { flex-shrink: 0; }
+    .chips-row .chip { min-height: 44px; display: inline-flex; align-items: center; }
+    .featured { padding-top: 20px; }
+    .two, .grid-tip { grid-template-columns: 1fr; gap: var(--qg-spacing-12); }
+    .row3 { display: flex; overflow-x: auto; gap: var(--qg-spacing-12); margin-inline: calc(-1 * var(--qg-gutter)); padding-inline: var(--qg-gutter); scrollbar-width: none; }
+    .row3 > div { flex: 0 0 280px; }
+    .row3 :global(.tip) { min-height: 122px; padding: var(--qg-spacing-16); }
+    .s-one, .ins :global(.s-one) { min-height: 340px; }
+    .cards, .audio-row { display: flex; overflow-x: auto; gap: var(--qg-spacing-12); margin-inline: calc(-1 * var(--qg-gutter)); padding-inline: var(--qg-gutter); scrollbar-width: none; }
+    .cards > div { flex: 0 0 150px; }
+    .audio-row > div { flex: 0 0 173px; }
+    .audio-row > div[data-c] > :global(*) { min-height: 210px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--qg-spacing-12); row-gap: var(--qg-spacing-24); }
+  }
+</style>

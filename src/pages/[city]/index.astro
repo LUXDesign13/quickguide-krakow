@@ -1,0 +1,748 @@
+---
+// City Guide (Discover): /barcelona — Figma V2 · D2 (288:137), mobile V2 · 02 (290:170).
+// Section order as in Figma: hero, chips, what to see, Top sites, Explore, Activities, Food & drink, Overview,
+// Practical tips, guides, Shopping, Inspiration. A section renders only when its data exists (city.yaml);
+// guide links and guide tiles render only for reviewed guides. No invented text.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CountryCrumb from '../../components/CountryCrumb.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import TilePhoto from '../../components/TilePhoto.astro';
+import SchematicMap from '../../components/SchematicMap.astro';
+import CardOffer from '../../components/CardOffer.astro';
+import CardPlace from '../../components/CardPlace.astro';
+import RowPlace from '../../components/RowPlace.astro';
+import { GUIDE_TYPE, VISIT_LABEL, firstPhoto, formatDate, getCity, getCityGuides, getExploreVariants, getPlace, getSites } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('cityGuides');
+  return guides.map((g) => ({ params: { city: g.data.city.id }, props: { guide: g } }));
+}
+
+const { guide } = Astro.props;
+const cityId = guide.data.city.id;
+const city = await getCity(cityId);
+if (!city) throw new Error(`City ${cityId} is missing from content/cities.yaml`);
+const name = city.data.name;
+const sites = (await getSites(cityId)).filter((s) => s.data.status !== 'stub');
+const bySlug = new Map(sites.map((s) => [s.data.slug, s]));
+const variants = await getExploreVariants(cityId);
+const firstVariant = variants[0];
+
+// Top sites: the slugs from city.yaml, first one = the large tile. Fallback: route order.
+const routeOrder = firstVariant ? firstVariant.data.parts.flatMap((p) => p.stops.map((s) => s.site)) : [];
+const topSlugs = guide.data.topSites.length > 0 ? guide.data.topSites : routeOrder.slice(0, 5);
+const topSites = topSlugs.map((slug) => bySlug.get(slug)).filter((s) => s !== undefined);
+const [mainSite, ...moreSites] = topSites;
+
+// "from 14:00" + "Lunch" → value "14:00", label "Lunch from" (Figma wording). Labels keep their own capitals.
+function stat(g: { label: string; value: string }) {
+  const m = g.value.match(/^from (.+)$/i);
+  return m ? { value: m[1], label: `${g.label} from` } : { value: g.value, label: g.label };
+}
+// At a glance panel (Figma V2.2 708:5100): short values (≤ 6 characters: 112, €8, Free) are number tiles,
+// everything longer is a fact row, so a long value never sits in display type.
+const glance = guide.data.atAGlance.map(stat);
+const glanceTiles = glance.filter((s) => s.value.length <= 6);
+const glanceRows = glance.filter((s) => s.value.length > 6);
+
+// Hero card: always the same three route numbers from the first Explore walk (sites, km, audio),
+// so every city shows a full card.
+const totals = firstVariant?.data.totals;
+const km = totals?.distance.match(/^(≈\s*)?[\d.,]+\s*km/)?.[0];
+const audioMin = totals?.audio?.match(/^(≈\s*)?\d+\s*min/)?.[0];
+const heroStats = [
+  { value: String(totals?.sites ?? sites.length), label: 'sites to see' },
+  ...(km ? [{ value: km, label: 'on foot' }] : []),
+  ...(audioMin ? [{ value: audioMin, label: 'of audio' }] : []),
+];
+
+// Pins for the Explore band map, in route order.
+const stops = firstVariant ? firstVariant.data.parts.flatMap((p) => p.stops) : [];
+const pins = stops
+  .map((s, i) => (s.pin ? { n: i + 1, x: s.pin.x, y: s.pin.y, href: `/${cityId}/explore/${firstVariant!.data.variant}#site-${i + 1}`, label: bySlug.get(s.site)?.data.name } : null))
+  .filter((p) => p !== null);
+
+// Linked Site or place for a card: its page link (Sites only) and its first photo.
+type Ref = { site?: string; place?: string };
+async function resolve(ref: Ref) {
+  if (ref.site) {
+    const site = bySlug.get(ref.site);
+    return { href: site ? `/${cityId}/${ref.site}` : undefined, photo: site ? firstPhoto(site) : null };
+  }
+  if (ref.place) {
+    const place = await getPlace(cityId, ref.place);
+    return { href: undefined, photo: place ? firstPhoto(place) : null, kind: place?.data.kind };
+  }
+  return { href: undefined, photo: null };
+}
+
+const g = guide.data;
+const activities = await Promise.all(g.activities.map(async (a) => ({ ...a, ...(await resolve(a)) })));
+const food = g.food
+  ? {
+      ...g.food,
+      feature: { ...g.food.feature, ...(await resolve(g.food.feature)) },
+      rows: await Promise.all(g.food.rows.map(async (r) => ({ ...r, ...(await resolve(r)) }))),
+    }
+  : null;
+const shops = g.shopping ? await Promise.all(g.shopping.shops.map(async (r) => ({ ...r, ...(await resolve(r)) }))) : [];
+
+// Guides: only reviewed/published ones are linked or shown.
+const cityGuides = await getCityGuides(cityId);
+const guideBySlug = new Map(cityGuides.map((x) => [x.data.slug, x]));
+const guideHref = (slug?: string) => (slug && guideBySlug.has(slug) ? `/${cityId}/guides/${slug}` : undefined);
+const guidePhoto = (slug: string) => {
+  const x = guideBySlug.get(slug);
+  if (!x) return null;
+  if (x.data.photos[0]) return x.data.photos[0];
+  const first = x.data.sites.map((s) => bySlug.get(s)).find((s) => s && firstPhoto(s));
+  return first ? firstPhoto(first) : null;
+};
+const featured = g.featuredGuides.map((slug) => guideBySlug.get(slug)).filter((x) => x !== undefined);
+const insp = g.inspiration;
+// Label from the guide itself: "Decide · 4 min read".
+const guideLabel = (slug: string) => {
+  const x = guideBySlug.get(slug)!;
+  return `${GUIDE_TYPE[x.data.type]}${x.data.readMinutes ? ` · ${x.data.readMinutes} min read` : ''}`;
+};
+const withLabel = <T extends { guide: string }>(t?: T) => (t && guideHref(t.guide) ? { ...t, label: guideLabel(t.guide) } : undefined);
+const inspTiles = insp ? { decide: withLabel(insp.decide), tip: insp.tip, list: withLabel(insp.list), plan: withLabel(insp.plan) } : null;
+const hasInspiration = !!inspTiles && Object.values(inspTiles).filter(Boolean).length >= 2;
+
+// Sources behind the City Guide numbers.
+const cgFacts = Object.values(g.facts);
+const cgSources = [...new Set(cgFacts.map((f) => f.source).filter((x): x is string => !!x))];
+const cgChecked = cgFacts.length ? new Date(Math.max(...cgFacts.map((f) => f.checked.getTime()))) : null;
+const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+// Same host twice? Add the path so the links can be told apart ("barcelona.cat/internationalwelcome/…").
+const hostCount = cgSources.reduce<Record<string, number>>((m, u) => ((m[hostOf(u)] = (m[hostOf(u)] ?? 0) + 1), m), {});
+const sourceLabel = (url: string) => {
+  const h = hostOf(url);
+  if (hostCount[h] < 2) return h;
+  const path = new URL(url).pathname.replace(/\/$/, '');
+  const full = h + path;
+  return full.length > 56 ? `${full.slice(0, 55)}…` : full;
+};
+
+const nav = [
+  topSites.length > 0 && { id: 'top-sites', label: 'Top sites' },
+  variants.length > 0 && { id: 'explore', label: 'Explore' },
+  activities.length > 0 && { id: 'activities', label: 'Activities' },
+  food && { id: 'food', label: 'Food & drink' },
+  (g.overview || g.atAGlance.length > 0) && { id: 'overview', label: 'Overview' },
+  g.tips.length > 0 && { id: 'tips', label: 'Practical tips' },
+  featured.length > 0 && { id: 'guides', label: 'Guides' },
+  g.shopping && { id: 'shopping', label: 'Shopping' },
+  hasInspiration && { id: 'inspiration', label: 'Inspiration' },
+].filter((n): n is { id: string; label: string } => Boolean(n));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Cities', item: 'https://quickguide.app/cities' },
+      { '@type': 'ListItem', position: 2, name, item: `https://quickguide.app/${cityId}` },
+    ],
+  },
+];
+---
+
+<Base title={guide.data.title} description={guide.data.description} jsonLd={jsonLd} back={{ href: '/cities', label: 'Cities', title: name }}>
+  <div class="cg">
+    <nav class="container crumbs" aria-label="Breadcrumb">
+      <a href="/cities">Cities</a><span aria-hidden="true">/</span><CountryCrumb country={city.data.country} /><span aria-hidden="true">/</span><span aria-current="page">{name}</span>
+    </nav>
+
+    <section class="container hero-wrap">
+      <div class="hero">
+        <Photo photo={firstPhoto(guide)} tone="dark" class="hero-photo" eager />
+        <span class="hero-scrim" aria-hidden="true"></span>
+        <div class="hero-content">
+          <h1 class="hero-title">{name}</h1>
+          {city.data.pitch && <p class="hero-lead">{city.data.pitch}</p>}
+          <p class="hero-updated">Updated {formatDate(guide.data.updated)}</p>
+          {
+            firstVariant && (
+              <a class="btn btn-inverse hero-btn" href={`/${cityId}/explore/${firstVariant.data.variant}`}>
+                <Icon name="map" size={18} />Explore {name}
+              </a>
+            )
+          }
+        </div>
+        <div class="glance-card" aria-label="At a glance">
+          <p class="overline">At a glance</p>
+          <dl class="glance-stats">
+            {
+              heroStats.map((s) => (
+                <div>
+                  <dt class="visually-hidden">{s.label}</dt>
+                  <dd class="g-value">{s.value}</dd>
+                  <dd class="g-label" aria-hidden="true">{s.label}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    {
+      nav.length > 1 && (
+        <nav class="chips-bar" aria-label="On this page">
+          <ul class="container chips-row">
+            {nav.map((n, i) => <li><a class:list={['chip', { selected: i === 0 }]} href={`#${n.id}`}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+      )
+    }
+
+    {
+      guide.data.shortAnswer && (
+        <section class="container what" aria-labelledby="what-to-see">
+          <h2 id="what-to-see" class="heading-l">What to see in {name}?</h2>
+          <div class="short-answer">
+            <p class="overline">Short answer</p>
+            <p class="answer">{guide.data.shortAnswer}</p>
+            <p class="caption">{name} · updated {formatDate(guide.data.updated)}</p>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      mainSite && (
+        <section class="container section" id="top-sites" aria-labelledby="top-sites-title">
+          <div class="section-head">
+            <div>
+              <h2 id="top-sites-title" class="heading-l">Top sites</h2>
+              <p class="sub">Start with these. The places most people come for and a few they miss.</p>
+            </div>
+            {firstVariant && (
+              <a class="more-link strong" href={`/${cityId}/explore/${firstVariant.data.variant}`}>
+                <span class="desktop-text">All {sites.length} sites</span><span class="mobile-text">All {sites.length}</span>
+                <Icon name="arrow-right" size={18} class="desktop-icon" />
+              </a>
+            )}
+          </div>
+          <div class="bento">
+            <TilePhoto
+              size="L"
+              class="bento-main"
+              href={`/${cityId}/${mainSite.data.slug}`}
+              photo={firstPhoto(mainSite)}
+              tag={mainSite.data.area}
+              tagIcon="map-pin"
+              title={mainSite.data.name}
+              body={mainSite.data.hook}
+              meta={[VISIT_LABEL[mainSite.data.visit], mainSite.data.timeToAllow].filter(Boolean).join(' · ')}
+            />
+            {moreSites.slice(0, 4).map((s) => (
+              <TilePhoto
+                size="M"
+                href={`/${cityId}/${s.data.slug}`}
+                photo={firstPhoto(s)}
+                overline={s.data.area}
+                title={s.data.name}
+                meta={VISIT_LABEL[s.data.visit]}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      firstVariant && (
+        <section class="container section" id="explore" aria-labelledby="explore-title">
+          <div class="band-inverse explore">
+            <div class="explore-text">
+              <p class="overline explore-over">Explore {name}</p>
+              <h2 id="explore-title" class="heading-xl">See it all on one map</h2>
+              <p class="body-l muted">Every way to explore puts the sites on one map, with a short story and audio at each one. Go in any order, or follow the route.</p>
+              <p class="overline ways-over">Ways to explore</p>
+              <ul class="variants">
+                {variants.map((v) => (
+                  <li class="variant">
+                    <span class="v-icon" aria-hidden="true"><Icon name="footprints" size={20} /></span>
+                    <span class="v-text">
+                      <a class="v-title" href={`/${cityId}/explore/${v.data.variant}`}>{v.data.title}</a>
+                      <span class="v-meta">
+                        {v.data.totals.sites} sites{v.data.nearby.length > 0 && ` + ${v.data.nearby.length} nearby`} · {v.data.totals.distance} · {v.data.totals.audio}
+                      </span>
+                    </span>
+                    <a class="btn btn-inverse v-btn" href={`/${cityId}/explore/${v.data.variant}`} aria-hidden="true" tabindex="-1">Explore this route</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <SchematicMap class="explore-map" href={`/${cityId}/explore/${firstVariant.data.variant}`} linkLabel={`Open the map of ${firstVariant.data.title} in Explore`} pins={pins} labels={firstVariant.data.schematic?.labels} extras={firstVariant.data.schematic?.extras} />
+          </div>
+        </section>
+      )
+    }
+
+    {
+      activities.length > 0 && (
+        <section class="container section" id="activities" aria-labelledby="activities-title">
+          <div class="section-head">
+            <div>
+              <h2 id="activities-title" class="heading-l">Activities</h2>
+              <p class="sub">Things to do, not only to see.</p>
+            </div>
+          </div>
+          <div class="offers swipe">
+            {activities.map((a) => (
+              <CardOffer href={a.href} photo={a.photo} overline={a.overline} title={a.title} meta={a.meta} price={a.price} url={a.url} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      food && (
+        <section class="container section" id="food" aria-labelledby="food-title">
+          <div class="section-head">
+            <div>
+              <h2 id="food-title" class="heading-l">Food &amp; drink</h2>
+              <p class="sub">When and where locals eat.</p>
+            </div>
+          </div>
+          <div class="food">
+            <TilePhoto
+              size="L"
+              class="food-feature"
+              href={food.feature.href}
+              photo={food.feature.photo}
+              tag={food.feature.tag}
+              tagIcon="utensils"
+              title={food.feature.title}
+              body={food.feature.body}
+            />
+            <div class="food-list">
+              {food.rows.map((r) => <RowPlace href={r.href} photo={r.photo} kind={'kind' in r && r.kind ? r.kind : 'restaurant'} overline={r.overline} title={r.title} meta={r.meta} />)}
+              {food.note && (
+                <p class="food-note"><Icon name="clock" size={20} />{food.note}</p>
+              )}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      (g.overview || g.atAGlance.length > 0) && (
+        <section class="container section" id="overview" aria-labelledby="overview-title">
+          <h2 id="overview-title" class="heading-l">Overview</h2>
+          <div class="overview">
+            {g.overview && (
+              <div class="overview-text">
+                <h3 class="heading-m">{g.overview.heading}</h3>
+                <div class="prose body-l">
+                  {g.overview.body.split(/\n\s*\n/).map((para) => <p>{para.trim()}</p>)}
+                </div>
+              </div>
+            )}
+            {g.atAGlance.length > 0 && (
+              <div class="glance-panel" id="at-a-glance">
+                <h3 class="glance-title">At a glance</h3>
+                {glanceTiles.length > 0 && (
+                  <dl class="glance-grid">
+                    {glanceTiles.map((st) => (
+                      <div class="stat">
+                        <dt class="stat-label">{st.label}</dt>
+                        <dd class="stat-value">{st.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {glanceRows.length > 0 && (
+                  <dl class="glance-rows">
+                    {glanceRows.map((st) => (
+                      <div class="fact-row">
+                        <dt class="fact-label">{st.label}</dt>
+                        <dd class="fact-value">{st.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      g.tips.length > 0 && (
+        <section class="container section" id="tips" aria-labelledby="tips-title">
+          <div class="tips-panel">
+            <div class="section-head">
+              <div>
+                <h2 id="tips-title" class="heading-l">Practical tips</h2>
+                <p class="sub">The short version. Some tips open a full guide.</p>
+              </div>
+            </div>
+            <ul class="tips">
+              {g.tips.map((t) => (
+                <li class="tip-card">
+                  <span class="tip-badge" aria-hidden="true"><Icon name={t.icon as any} size={24} /></span>
+                  <h3 class="tip-title">{t.title}</h3>
+                  <p class="tip-body">{t.body}</p>
+                  {guideHref(t.guide) && (
+                    <a class="more-link tip-link" href={guideHref(t.guide)}>
+                      {t.linkLabel ?? guideBySlug.get(t.guide!)!.data.title}<Icon name="arrow-right" size={18} />
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      featured.length > 0 && (
+        <section class="container section" id="guides" aria-labelledby="guides-title">
+          <div class="section-head">
+            <div>
+              <h2 id="guides-title" class="heading-l">{name} guides</h2>
+              <p class="sub">Short answers to the questions people ask before they go.</p>
+            </div>
+            <a class="more-link strong" href={`/${cityId}/guides`}>All guides<Icon name="arrow-right" size={18} /></a>
+          </div>
+          <div class="guide-rows">
+            {featured.map((x) => (
+              <RowPlace
+                href={`/${cityId}/guides/${x.data.slug}`}
+                photo={guidePhoto(x.data.slug)}
+                overline={`${GUIDE_TYPE[x.data.type]}${x.data.readMinutes ? ` · ${x.data.readMinutes} min` : ''}`}
+                title={x.data.title}
+                meta={x.data.teaser}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      g.shopping && (
+        <section class="container section" id="shopping" aria-labelledby="shopping-title">
+          <div class="section-head">
+            <div>
+              <h2 id="shopping-title" class="heading-l">Shopping</h2>
+              <p class="sub">Shops worth a visit even if you buy nothing.</p>
+            </div>
+          </div>
+          {g.shopping.areas.length > 0 && (
+            <>
+              <h3 class="sub-title">Where to shop</h3>
+              <ol class="areas">
+                {g.shopping.areas.map((a, i) => (
+                  <li class="area">
+                    <span class="area-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <h4 class="area-title">{a.title}</h4>
+                    <p class="area-body">{a.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+          {shops.length > 0 && (
+            <>
+              <h3 class="sub-title">Shops worth the detour</h3>
+              <div class="shops swipe">
+                {shops.map((x) => <CardPlace href={x.href} photo={x.photo} kind={'kind' in x && x.kind ? x.kind : 'shop'} overline={x.overline} title={x.title} meta={x.meta} />)}
+              </div>
+            </>
+          )}
+        </section>
+      )
+    }
+
+    {
+      hasInspiration && inspTiles && (
+        <section class="container section" id="inspiration" aria-labelledby="inspiration-title">
+          <div class="section-head">
+            <div>
+              <h2 id="inspiration-title" class="heading-l">{name} inspiration</h2>
+              <p class="sub">Stories, lists and decisions to help you plan your visit.</p>
+            </div>
+          </div>
+          <div class="insp">
+            <div class="insp-left">
+              {inspTiles.decide && (
+                <a class="insp-split" href={guideHref(inspTiles.decide.guide)}>
+                  <Photo photo={guidePhoto(inspTiles.decide.guide)} class="insp-split-photo" sizes="(max-width: 720px) 100vw, 280px" />
+                  <span class="insp-split-text">
+                    <span class="overline">{inspTiles.decide.label}</span>
+                    <span class="insp-h">{inspTiles.decide.title}</span>
+                    <span class="insp-body">{inspTiles.decide.body}</span>
+                    <span class="insp-link">Read the answer<Icon name="arrow-right" size={16} /></span>
+                  </span>
+                </a>
+              )}
+              <div class="insp-row">
+                {inspTiles.tip && (
+                  <div class="insp-tip on-tint">
+                    <p class="overline">Quick tip</p>
+                    <p class="insp-quote">“{inspTiles.tip.text}”</p>
+                    <p class="caption">{inspTiles.tip.about}</p>
+                  </div>
+                )}
+                {inspTiles.list && (
+                  <a class="insp-list on-tint" href={guideHref(inspTiles.list.guide)}>
+                    <span class="overline">{inspTiles.list.label}</span>
+                    <span class="insp-list-text">
+                      <span class="insp-h3">{inspTiles.list.title}</span>
+                      <span class="insp-body">{inspTiles.list.body}</span>
+                    </span>
+                    <span class="insp-link">Read the guide<Icon name="arrow-right" size={16} /></span>
+                  </a>
+                )}
+              </div>
+            </div>
+            {inspTiles.plan && (
+              <TilePhoto
+                size="L"
+                class="insp-plan"
+                href={guideHref(inspTiles.plan.guide)}
+                photo={guidePhoto(inspTiles.plan.guide)}
+                tag={inspTiles.plan.label}
+                title={inspTiles.plan.title}
+                body={inspTiles.plan.body}
+                linkLabel="Read the plan"
+              />
+            )}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      cgSources.length > 0 && (
+        <section class="container section sources-wrap" aria-labelledby="cg-sources-title">
+          <div class="sources">
+            <h2 id="cg-sources-title" class="sources-title">Sources</h2>
+            <ul>
+              {cgSources.map((u) => <li><a href={u} rel="noopener">{sourceLabel(u)}</a></li>)}
+            </ul>
+            {cgChecked && <p class="caption">Last checked online {formatDate(cgChecked)}</p>}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .crumbs { display: flex; gap: var(--qg-spacing-8); padding-top: var(--qg-spacing-20); font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumbs [aria-current] { color: var(--qg-color-text-primary); }
+
+  .hero-wrap { padding-top: var(--qg-spacing-16); }
+  .hero { position: relative; isolation: isolate; height: 560px; border-radius: var(--qg-radius-2xl); overflow: hidden; color: var(--qg-color-text-inverse); }
+  .hero :global(.hero-photo) { position: absolute; inset: 0; z-index: -2; }
+  .hero-scrim {
+    position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, rgba(8, 13, 26, 0.72), rgba(8, 13, 26, 0)), linear-gradient(180deg, rgba(8, 13, 26, 0), rgba(8, 13, 26, 0.35));
+  }
+  .hero-content { position: absolute; left: 48px; bottom: 48px; width: min(600px, calc(100% - 96px)); display: flex; flex-direction: column; align-items: flex-start; gap: var(--qg-spacing-16); }
+  .hero-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 80px; line-height: 0.96; letter-spacing: -0.03em; color: var(--qg-color-text-inverse); margin: 0; }
+  .hero-lead { font-size: 20px; line-height: 1.5; }
+  .hero-updated { font-size: 12px; line-height: 1.3; color: var(--qg-color-text-inverse-muted); }
+  .hero-btn { display: inline-flex; align-items: center; gap: var(--qg-spacing-8); margin-top: var(--qg-spacing-8); }
+  .glance-card {
+    position: absolute; right: 32px; bottom: 32px; display: grid; gap: var(--qg-spacing-12);
+    padding: var(--qg-spacing-20) var(--qg-spacing-24); border-radius: var(--qg-radius-xl);
+    background: var(--qg-color-bg-surface); color: var(--qg-color-text-primary);
+  }
+  .glance-stats { display: flex; gap: var(--qg-spacing-32); margin: 0; }
+  .glance-stats dd { margin: 0; }
+  .g-value { font-family: var(--qg-font-heading); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; }
+  .g-label { font-size: 12px; line-height: 1.3; color: var(--qg-color-text-secondary); margin-top: var(--qg-spacing-2) !important; }
+
+  .chips-bar { margin-top: var(--qg-spacing-24); border-top: 1px solid var(--qg-color-border-default); border-bottom: 1px solid var(--qg-color-border-default); }
+  .chips-row { list-style: none; display: flex; gap: var(--qg-spacing-8); padding-top: var(--qg-spacing-12); padding-bottom: var(--qg-spacing-12); overflow-x: auto; scrollbar-width: none; }
+  .chips-row li { flex-shrink: 0; }
+
+  .what { padding-top: var(--qg-spacing-48); display: grid; gap: var(--qg-spacing-20); }
+  .what .short-answer { display: grid; gap: var(--qg-spacing-8); }
+
+  .mobile-text { display: none; }
+  .bento { display: grid; grid-template-columns: 700fr 282fr 282fr; grid-template-rows: 292px 292px; gap: var(--qg-spacing-16); }
+  .bento :global(.bento-main) { grid-row: 1 / span 2; }
+
+  .explore { display: flex; align-items: center; gap: var(--qg-spacing-48); padding: var(--qg-spacing-48) var(--qg-spacing-56); }
+  .explore-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--qg-spacing-12); }
+  .explore-over { color: var(--qg-color-accent-sun); }
+  .ways-over { color: var(--qg-color-text-inverse-muted); margin-top: var(--qg-spacing-12); }
+  .variants { list-style: none; display: grid; gap: var(--qg-spacing-12); }
+  .variant {
+    position: relative; display: flex; align-items: center; gap: var(--qg-spacing-16);
+    padding: var(--qg-spacing-16); border-radius: var(--qg-radius-lg); background: var(--qg-color-overlay-glass);
+  }
+  .v-icon { flex-shrink: 0; width: 40px; height: 40px; border-radius: var(--qg-radius-full); display: grid; place-items: center; background: var(--qg-color-accent-sun); color: var(--qg-color-text-inverse); }
+  .v-text { flex: 1; min-width: 0; display: grid; gap: var(--qg-spacing-4); }
+  .v-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; color: var(--qg-color-text-inverse); text-decoration: none; }
+  .v-title::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .variant:hover .v-title { text-decoration: underline; text-underline-offset: 3px; }
+  .v-meta { font-size: 12px; line-height: 1.3; color: var(--qg-color-text-inverse-muted); }
+  .v-btn { flex-shrink: 0; padding: var(--qg-spacing-10) var(--qg-spacing-20); font-size: 14px; }
+  .explore :global(.explore-map) { flex-shrink: 0; width: 460px; height: 420px; }
+
+  /* Activities: Card / Offer, three in a row */
+  .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--qg-spacing-24); }
+
+  /* Food & drink: feature tile + rows + eating-times note */
+  .food { display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: var(--qg-spacing-32); align-items: stretch; }
+  .food :global(.food-feature) { min-height: 520px; }
+  .food-list { display: flex; flex-direction: column; gap: var(--qg-spacing-16); }
+  .food-note { display: flex; align-items: center; gap: var(--qg-spacing-12); padding: var(--qg-spacing-16) var(--qg-spacing-20); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-warm); font-size: 13px; line-height: 1.4; }
+  .food-note :global(svg) { flex-shrink: 0; }
+
+  /* Overview: reading column + At a glance panel */
+  .overview { display: flex; align-items: flex-start; gap: var(--qg-spacing-96); margin-top: var(--qg-spacing-24); }
+  .overview-text { width: 100%; max-width: 720px; display: grid; gap: var(--qg-spacing-16); }
+  .glance-panel { flex-shrink: 0; width: 320px; display: grid; gap: var(--qg-spacing-12); padding: var(--qg-spacing-20); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-surface); }
+  .glance-title { font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .glance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--qg-spacing-12); margin: 0; }
+  .stat { display: flex; flex-direction: column; gap: var(--qg-spacing-2); min-height: 75px; padding: var(--qg-spacing-12) var(--qg-spacing-14); border-radius: var(--qg-radius-lg); background: var(--qg-color-bg-page); }
+  .stat dd { margin: 0; }
+  .stat-value { font-family: var(--qg-font-heading); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .stat-label { order: 2; font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .glance-grid > .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .glance-rows { margin: 0; padding: 0 var(--qg-spacing-14); border-radius: var(--qg-radius-lg); background: var(--qg-color-bg-page); }
+  .fact-row { display: grid; gap: var(--qg-spacing-2); padding: var(--qg-spacing-12) 0; }
+  .fact-row + .fact-row { border-top: 1px solid var(--qg-color-border-default); }
+  .fact-label { font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .fact-value { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--qg-color-text-primary); }
+
+  /* Practical tips: gray panel, white cards */
+  .tips-panel { padding: var(--qg-spacing-48); border-radius: var(--qg-radius-2xl); background: var(--qg-color-bg-surface); }
+  .tips { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--qg-spacing-24); }
+  .tip-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--qg-spacing-10); min-height: 231px; padding: var(--qg-spacing-24); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-page); }
+  .tip-badge { width: 44px; height: 44px; border-radius: var(--qg-radius-full); display: grid; place-items: center; background: var(--qg-color-bg-page); color: var(--qg-color-text-primary); }
+  .tip-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .tip-body { font-size: 15px; line-height: 1.5; color: var(--qg-color-text-secondary); }
+  .tip-link { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); font-size: 14px; font-weight: 600; }
+
+  /* Guides: rows, two columns */
+  .guide-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--qg-spacing-16); }
+
+  /* Shopping: numbered areas + shop cards */
+  .sub-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: var(--qg-spacing-24); }
+  .areas { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: var(--qg-spacing-24); }
+  .area { display: grid; align-content: start; gap: var(--qg-spacing-6); padding: var(--qg-spacing-16) var(--qg-spacing-24) var(--qg-spacing-4) 0; border-top: 2px solid var(--qg-color-border-default); }
+  .area-num { font-family: var(--qg-font-heading); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; color: var(--qg-color-accent-sun); }
+  .area-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .area-body { font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .shops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--qg-spacing-24); }
+
+  /* Inspiration bento: split + (tip, list) on the left, large plan tile on the right */
+  .insp { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: var(--qg-spacing-16); min-height: 520px; }
+  .insp-left { display: grid; grid-template-rows: 1fr 1fr; gap: var(--qg-spacing-16); }
+  .insp-split { display: flex; border-radius: var(--qg-radius-2xl); overflow: hidden; background: var(--qg-color-bg-surface); color: inherit; text-decoration: none; }
+  .insp-split :global(.insp-split-photo) { width: 280px; flex-shrink: 0; height: auto; }
+  .insp-split-text { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--qg-spacing-10); padding: var(--qg-spacing-28); }
+  .insp-h { font-family: var(--qg-font-heading); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; }
+  .insp-h3 { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .insp-body { font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .insp-link { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--qg-color-text-accent); }
+  .insp-split:hover .insp-h, .insp-list:hover .insp-h3 { text-decoration: underline; text-underline-offset: 3px; }
+  .insp-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--qg-spacing-16); }
+  .insp-tip { display: flex; flex-direction: column; justify-content: space-between; gap: var(--qg-spacing-12); padding: var(--qg-spacing-28); border-radius: var(--qg-radius-2xl); background: var(--qg-color-bg-warm); }
+  .insp-quote { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .insp-list { display: flex; flex-direction: column; justify-content: space-between; gap: var(--qg-spacing-8); padding: var(--qg-spacing-24); border-radius: var(--qg-radius-2xl); background: var(--qg-color-bg-sky); color: inherit; text-decoration: none; }
+  .insp-list-text { display: grid; gap: var(--qg-spacing-6); }
+  .insp-list .insp-link { color: var(--qg-text-accent-strong); }
+  .insp :global(.insp-plan) { min-height: 520px; }
+
+  .sources-wrap { padding-top: var(--qg-spacing-48); }
+  .sources { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--qg-spacing-8); max-width: 720px; }
+  .sources-title { font-size: 16px; font-weight: 700; }
+  .sources ul { padding-left: var(--qg-spacing-20); display: grid; gap: var(--qg-spacing-4); font-size: 14px; }
+  .sources a { overflow-wrap: anywhere; }
+
+  @media (max-width: 1100px) {
+    .food { grid-template-columns: 1fr; }
+    .food :global(.food-feature) { min-height: 440px; }
+    .overview { flex-direction: column; gap: var(--qg-spacing-32); }
+    .glance-panel { width: 100%; max-width: 480px; }
+    .tips { grid-template-columns: 1fr 1fr; }
+    .guide-rows { grid-template-columns: 1fr; }
+    .areas { grid-template-columns: 1fr 1fr; row-gap: var(--qg-spacing-16); }
+    .shops { grid-template-columns: 1fr 1fr; }
+    .insp { grid-template-columns: 1fr; }
+    .insp :global(.insp-plan) { min-height: 440px; }
+    .bento { grid-template-columns: 1fr 1fr; grid-template-rows: 400px 240px 240px; }
+    .bento :global(.bento-main) { grid-row: auto; grid-column: 1 / span 2; }
+    .explore { flex-direction: column; align-items: stretch; }
+    .explore :global(.explore-map) { width: 100%; }
+  }
+
+  @media (max-width: 720px) {
+    .cg { --qg-gutter: 16px; }
+    .crumbs { display: none; }
+    .hero-wrap { padding-top: var(--qg-spacing-4); }
+    .hero { height: auto; overflow: visible; border-radius: 0; color: var(--qg-color-text-primary); display: grid; gap: var(--qg-spacing-12); }
+    .hero::before { content: none; }
+    .hero :global(.hero-photo), .hero-scrim { position: absolute; inset: 0 0 76px 0; height: auto; border-radius: var(--qg-radius-2xl); }
+    .hero-content { position: relative; left: auto; bottom: auto; width: auto; min-height: 480px; justify-content: flex-end; padding: var(--qg-spacing-20); gap: var(--qg-spacing-10); color: var(--qg-color-text-inverse); }
+    .hero-title { font-size: 44px; line-height: 1; letter-spacing: -0.02em; }
+    .hero-lead { font-size: 15px; line-height: 1.5; }
+    .hero-btn { margin-top: var(--qg-spacing-4); }
+    .glance-card { position: static; padding: 0; background: transparent; }
+    .glance-card .overline { display: none; }
+    .glance-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--qg-spacing-8); }
+    .glance-stats > div { padding: var(--qg-spacing-12); border-radius: var(--qg-radius-md); background: var(--qg-color-bg-surface); }
+    .g-value { font-size: 18px; line-height: 1.2; }
+
+    .chips-bar { margin-top: var(--qg-spacing-12); border: 0; }
+    .what { padding-top: var(--qg-spacing-24); gap: var(--qg-spacing-12); }
+    .what h2 { font-size: 22px; line-height: 1.15; }
+
+    #top-sites, #explore, #at-a-glance { padding-top: var(--qg-spacing-32); }
+    .section-head .heading-l { font-size: 22px; line-height: 1.15; }
+    .section-head .sub, .section-head :global(.desktop-icon), .desktop-text { display: none; }
+    .mobile-text { display: inline; }
+    .bento { grid-template-rows: 400px 210px 210px; gap: var(--qg-spacing-12); }
+
+    .explore { padding: var(--qg-spacing-24) var(--qg-spacing-20); gap: var(--qg-spacing-12); border-radius: var(--qg-radius-2xl); }
+    .explore-text { display: contents; }
+    .explore h2 { font-size: 28px; }
+    .explore .body-l { font-size: 15px; line-height: 1.5; }
+    .explore :global(.explore-map) { order: 4; height: 240px; }
+    .ways-over { order: 5; margin-top: var(--qg-spacing-4); }
+    .variants { order: 6; }
+    .variant { flex-wrap: wrap; }
+    .v-btn { width: 100%; }
+
+    #activities, #food, #overview, #tips, #guides, #shopping, #inspiration { padding-top: var(--qg-spacing-32); }
+    .swipe { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--qg-gutter); gap: var(--qg-spacing-12); margin-inline: calc(-1 * var(--qg-gutter)); padding-inline: var(--qg-gutter); scrollbar-width: none; }
+    .swipe > :global(*) { flex: 0 0 78%; scroll-snap-align: start; }
+    .shops.swipe > :global(*) { flex-basis: 62%; }
+    .offers.swipe { display: flex; }
+    .food :global(.food-feature) { min-height: 400px; }
+    .food-list { gap: var(--qg-spacing-12); }
+    .overview-text :global(.heading-m) { font-size: 22px; }
+    .overview-text .body-l { font-size: 16px; line-height: 1.65; }
+    .stat { background: var(--qg-color-bg-page); }
+    .stat-value { font-size: 22px; }
+    .tips-panel { padding: var(--qg-spacing-20); border-radius: var(--qg-radius-xl); }
+    .tips { grid-template-columns: 1fr; gap: var(--qg-spacing-12); }
+    .tip-card { min-height: 0; padding: var(--qg-spacing-20); }
+    .areas { grid-template-columns: 1fr; }
+    .insp-split { flex-direction: column; }
+    .insp-split :global(.insp-split-photo) { width: 100%; height: 180px; }
+    .insp-split-text { padding: var(--qg-spacing-20); }
+    .insp-row { grid-template-columns: 1fr; }
+    .insp-tip, .insp-list { padding: var(--qg-spacing-20); }
+  }
+</style>

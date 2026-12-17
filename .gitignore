@@ -1,0 +1,15 @@
+node_modules
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+
+# Cloudflare
+.wrangler
+.dev.vars*
+
+# QA run output (npm run qa)
+qa-report/

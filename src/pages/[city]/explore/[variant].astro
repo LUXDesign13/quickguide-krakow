@@ -1,0 +1,926 @@
+---
+// Explore: /barcelona/explore/one-day — Figma V2 · D3 (289:378, 289:895, 289:1380), D3f (416:11978), D3e (325:3398);
+// mobile V2 · 03 (291:204). App-like screen: header with Previous / Next, carousel, list, schematic map.
+// All text is in the HTML (SEO, no-JS); the script only selects a site (#site-N) and syncs carousel, list and map.
+// Each selected site shows its audio track(s) when the MP3 exists (Audio / Player, compact).
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import Photo from '../../../components/Photo.astro';
+import SchematicMap from '../../../components/SchematicMap.astro';
+import GeoMap from '../../../components/GeoMap.astro';
+import AudioPlayer from '../../../components/AudioPlayer.astro';
+import { firstPhoto, getCity, getPlacesNear, getSites, PLACE_KIND } from '../../../lib/data';
+
+export async function getStaticPaths() {
+  const variants = await getCollection('explore');
+  return variants.map((v) => ({ params: { city: v.data.city.id, variant: v.data.variant }, props: { explore: v } }));
+}
+
+const { explore } = Astro.props;
+const d = explore.data;
+const cityId = d.city.id;
+const city = await getCity(cityId);
+if (!city) throw new Error(`City ${cityId} is missing from content/cities.yaml`);
+const name = city.data.name;
+const sites = await getSites(cityId);
+const bySlug = new Map(sites.map((s) => [s.data.slug, s]));
+
+// Every stop must point to an existing Site file: fail the build otherwise.
+const missing = d.parts.flatMap((p) => p.stops).filter((s) => !bySlug.has(s.site));
+if (missing.length) throw new Error(`Explore ${explore.id}: unknown site(s) ${missing.map((m) => m.site).join(', ')}`);
+
+const PRIORITY: Record<'core' | 'optional' | 'bonus', string> = { core: 'Core site', optional: 'Optional', bonus: 'Bonus' };
+const flat = d.parts.flatMap((p) => p.stops);
+const ordered = await Promise.all(
+  flat.map(async (s, i) => {
+    const site = bySlug.get(s.site)!;
+    const { Content } = await render(site);
+    const next = flat[i + 1] ? bySlug.get(flat[i + 1].site)! : null;
+    const along = await getPlacesNear(cityId, s.site);
+    return { ...s, n: i + 1, site, Content, along, nextName: next?.data.name ?? null, nextSite: next };
+  }),
+);
+const total = ordered.length;
+
+// Photos of the walk (V2.1 · 03c): every Site photo in walk order, for the full-screen gallery.
+type GalleryPhoto = { file: string; alt: string; credit: string; creditUrl?: string };
+const slides: { i: number; n: number; name: string; k: number; count: number; photo: GalleryPhoto }[] = [];
+const firstSlide = new Map<number, number>();
+for (const o of ordered) {
+  const photos = (o.site.data.photos ?? []) as GalleryPhoto[];
+  photos.forEach((photo, k) => {
+    if (k === 0) firstSlide.set(o.n, slides.length);
+    slides.push({ i: slides.length, n: o.n, name: o.site.data.name, k: k + 1, count: photos.length, photo });
+  });
+}
+const stopNumber = new Map(ordered.map((o) => [o.site.data.slug, o.n]));
+
+// Nearby places must hang off a numbered stop of this variant, and a linked Site must exist.
+const badNearby = d.nearby.filter((p) => !stopNumber.has(p.nearestStop) || (p.site && !bySlug.has(p.site)));
+if (badNearby.length) throw new Error(`Explore ${explore.id}: nearby place(s) with an unknown stop or site: ${badNearby.map((p) => p.name).join(', ')}`);
+const nearby = d.nearby.map((p) => ({ ...p, stopN: stopNumber.get(p.nearestStop)!, area: bySlug.get(p.nearestStop)!.data.area }));
+
+const pins = ordered.filter((o) => o.pin).map((o) => ({ n: o.n, x: o.pin!.x, y: o.pin!.y, href: `#site-${o.n}`, label: o.site.data.name }));
+// Real map only when every numbered site has coordinates; otherwise the schematic alone.
+const partOf = new Map(d.parts.flatMap((p, i) => p.stops.map((st) => [st.site, i] as const)));
+const geoPins = ordered.every((o) => o.site.data.geo)
+  ? ordered.map((o) => ({ n: o.n, lat: o.site.data.geo!.lat, lng: o.site.data.geo!.lng, label: o.site.data.name, part: partOf.get(o.site.data.slug) ?? 0 }))
+  : [];
+const geoExtras = d.nearby.filter((p) => p.geo).map((p) => ({ lat: p.geo!.lat, lng: p.geo!.lng, label: p.name }));
+const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${q}, ${name}`)}`;
+const shortTitle = d.title.split('·')[0].trim();
+const audioTotal = d.totals.audio.split(' in ')[0];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristTrip',
+  name: `Explore ${name}: ${d.title}`,
+  description: d.summary,
+  itinerary: {
+    '@type': 'ItemList',
+    itemListElement: ordered.map((o) => ({
+      '@type': 'ListItem',
+      position: o.n,
+      item: { '@type': 'TouristAttraction', name: o.site.data.name, url: `https://quickguide.app/${cityId}/${o.site.data.slug}` },
+    })),
+  },
+};
+---
+
+<Base title={`Explore ${name}: ${d.title}`} description={d.summary.slice(0, 155)} jsonLd={jsonLd} bare>
+  <div class="xapp" data-explore data-total={total}>
+    <header class="xh">
+      <a class="xh-back" href={`/${cityId}`}><Icon name="arrow-left" size={20} /><span class="desktop-text">{name}</span><span class="visually-hidden mobile-only">{name} City Guide</span></a>
+      <div class="xh-title">
+        <h1 class="xh-h1"><span class="desktop-text">Explore {name} · {shortTitle}</span><span class="mobile-text">{shortTitle} · <span data-current-n>1</span> of {total}</span></h1>
+      </div>
+      <span class="xh-end desktop-only" aria-hidden="true" />
+      <button class="xh-list mobile-only" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" data-menu-open><Icon name="menu" size={20} /></button>
+    </header>
+
+    <div class="xtop desktop-only">
+      <div class="xview" role="group" aria-label="Show the sites as">
+        <button type="button" class="xview-btn" data-view="list" aria-pressed="true"><Icon name="list" size={18} />List</button>
+        <button type="button" class="xview-btn" data-view="photos" aria-pressed="false"><Icon name="image" size={18} />Photos</button>
+      </div>
+      <button type="button" class="xfold" data-fold aria-expanded="true" aria-controls="route-list"><Icon name="panel-left-close" size={18} /><span class="xfold-text">Hide list</span></button>
+    </div>
+
+    <div class="xrail desktop-only" hidden>
+      <button type="button" class="xrail-open" data-unfold aria-expanded="false" aria-controls="route-list"><Icon name="panel-left-open" size={20} />List</button>
+      <span class="xrail-num" data-current-n>1</span>
+      <span class="xrail-name" data-current-name />
+    </div>
+
+    <div class="xcar-wrap">
+      <div class="xsheet-head mobile-only">
+        <p class="xsheet-count">Site <span data-current-n>1</span> of {total} · swipe or tap a pin</p>
+        <button class="xall" type="button" data-all aria-expanded="false" aria-controls="route-list"><Icon name="list" size={18} />All sites</button>
+      </div>
+      <ol class="xcar" data-carousel aria-label="Sites in order">
+        {
+          ordered.map((o) => (
+            <li>
+              <a class="xcard" href={`#site-${o.n}`} data-card={o.n}>
+                <span class="xcard-photo">
+                  <Photo photo={firstPhoto(o.site)} creditAt="bottom" sizes="200px" />
+                  <span class="xcard-num">{o.n}</span>
+                </span>
+                <span class="xcard-name">{o.site.data.name}</span>
+                {o.site.data.timeToAllow && <span class="xcard-meta">{o.site.data.timeToAllow}</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <button class="xcar-arrow prev" type="button" data-scroll="-1" aria-label="Scroll sites back"><Icon name="chevron-left" size={20} /></button>
+      <button class="xcar-arrow next" type="button" data-scroll="1" aria-label="Scroll sites forward"><Icon name="chevron-right" size={20} /></button>
+    </div>
+
+    <div class="xbody">
+      <div class="xlist" id="route-list" data-list>
+        <p class="xcount caption desktop-only">{total} on the route{nearby.length > 0 && ` · ${nearby.length} more nearby`}</p>
+        <p class="xintro">{d.summary}</p>
+        <p class="xtotals caption">{d.totals.duration} · {d.totals.distance} · {d.totals.transit} · audio {d.totals.audio} · tickets {d.totals.tickets}. Walking times are estimates.</p>
+        {
+          d.dayVariants.length > 0 && (
+            <div class="xdays" data-days>
+              <p class="overline muted xdays-over">Which day?</p>
+              <div class="xdays-chips" role="group" aria-label="Which day are you walking?">
+                <button type="button" class="chip selected" data-day="" aria-pressed="true">Other days</button>
+                {d.dayVariants.map((v) => (
+                  <button type="button" class="chip" data-day={v.id} data-skip={v.skip.join(' ')} aria-pressed="false">{v.label}</button>
+                ))}
+              </div>
+              {d.dayVariants.map((v) => (
+                <p class="xday-note on-tint" data-day-note={v.id}>
+                  <strong>{v.label}:</strong> {v.note}
+                </p>
+              ))}
+            </div>
+          )
+        }
+        <ol class="stops">
+          {
+            ordered.map((o) => (
+              <li class="stop" id={`site-${o.n}`} data-stop={o.n} data-stop-slug={o.site.data.slug} data-name={o.site.data.name} data-meta={o.site.data.timeToAllow ?? ''} data-next-name={o.nextName ?? ''} data-next-leg={o.next ? o.next.text.replace(/ walk$/, '') : ''}>
+                <span class="s-num" aria-hidden="true">{o.n}</span>
+                <span class="s-photo"><Photo photo={firstPhoto(o.site)} credit={false} /></span>
+                <div class="s-text">
+                  <p class="overline s-over"><span class="s-visited">Visited · </span><span class="s-skipped">Not today · </span>{PRIORITY[o.priority]}</p>
+                  <h2 class="s-name"><a href={`/${cityId}/${o.site.data.slug}`}>{o.site.data.name}</a></h2>
+                  {o.site.data.timeToAllow && <p class="s-meta">{o.site.data.timeToAllow}</p>}
+                  <p class="s-next">
+                    <Icon name="info" size={14} />
+                    {o.nextName ? `Next: ${o.nextName}${o.next ? ` · ${o.next.text}` : ''}` : 'Last site'}
+                  </p>
+                </div>
+                <a class="s-chev" href={`#site-${o.n}`} aria-label={`Show ${o.site.data.name}`}><Icon name="chevron-right" size={20} /></a>
+                {firstSlide.has(o.n) && (
+                  <button class="s-gal mobile-only" type="button" data-gallery-open={firstSlide.get(o.n)} aria-haspopup="dialog" aria-controls="walk-gallery">
+                    <Photo photo={firstPhoto(o.site)} sizes="(max-width: 900px) 100vw, 520px" />
+                    <span class="s-gal-count"><Icon name="image" size={14} />1 / {o.site.data.photos!.length} · Photos</span>
+                  </button>
+                )}
+                <div class="s-detail">
+                  {o.site.data.hook && <p class="s-hook">{o.site.data.hook}</p>}
+                  <div class="s-story"><o.Content /></div>
+                  <button class="s-more mobile-only" type="button" aria-expanded="false" data-more>Read more<Icon name="chevron-down" size={16} /></button>
+                  {o.site.data.audio.filter((t) => t.file).map((t) => (
+                    <AudioPlayer compact src={t.file!} seconds={t.seconds} title={t.title ?? o.site.data.name} />
+                  ))}
+                  {o.note && <p class="s-note">{o.note}</p>}
+                  {o.along.length > 0 && (
+                    <div class="s-along">
+                      <p class="overline s-along-over">Along the Way</p>
+                      <ul>
+                        {o.along.map((p) => (
+                          <li>
+                            <span class="s-along-kind">{PLACE_KIND[p.data.kind] ?? p.data.kind}</span>
+                            {p.data.officialUrl ? <a class="s-along-name" href={p.data.officialUrl} rel="noopener">{p.data.name}</a> : <span class="s-along-name">{p.data.name}</span>}
+                            {p.data.why && <span class="s-along-why">{p.data.why}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <p class="s-links">
+                    <a href={`/${cityId}/${o.site.data.slug}`}><Icon name="headphones" size={18} />Open the site page</a>
+                    <a href={mapsUrl(o.site.data.officialName ?? o.site.data.name)} rel="noopener"><Icon name="navigation" size={18} />Open in Maps</a>
+                  </p>
+                  <p class:list={['s-leg', { 'has-wnext': o.nextSite }]}>{o.nextName ? `Next: ${o.nextName}${o.next ? ` · ${o.next.text}` : ''}` : 'Last site on the route'}</p>
+                  {o.nextSite && (
+                    <div class="s-wnext mobile-only">
+                      <p class="overline s-wnext-over">Where you go next</p>
+                      <a class="s-wnext-row" href={`#site-${o.n + 1}`}>
+                        <span class="s-wnext-photo"><Photo photo={firstPhoto(o.nextSite)} credit={false} sizes="72px" /></span>
+                        <span class="s-wnext-text">
+                          <span class="s-wnext-leg">Site {o.n + 1}{o.next ? ` · ${o.next.text}` : ''}</span>
+                          <span class="s-wnext-name">{o.nextSite.data.name}</span>
+                          {o.nextSite.data.timeToAllow && <span class="s-wnext-meta">{o.nextSite.data.timeToAllow}</span>}
+                        </span>
+                        <Icon name="chevron-right" size={20} />
+                      </a>
+                      <button class="s-wnext-map" type="button" data-pair={o.n}>Show both on the map ↑</button>
+                    </div>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        {
+          nearby.length > 0 && (
+            <section class="more" aria-labelledby="more-title">
+              <h2 id="more-title" class="more-h">More places nearby · {nearby.length}</h2>
+              <p class="caption more-sub">Not on the route and not numbered. Add one if you have time; the map shows them as small rings.</p>
+              <ul class="more-list">
+                {nearby.map((p) => (
+                  <li class="more-item">
+                    <span class="more-photo"><Photo /></span>
+                    <span class="more-text">
+                      <span class="overline">Not on the route{p.area ? ` · ${p.area}` : ''}</span>
+                      {p.site ? <a class="more-name" href={`/${cityId}/${p.site}`}>{p.name}</a> : <span class="more-name">{p.name}</span>}
+                      <span class="caption">{p.distanceLabel ? `${p.distanceLabel} from site ${p.stopN}` : `Near site ${p.stopN}`}</span>
+                    </span>
+                    <a class="more-maps" href={mapsUrl(p.name)} rel="noopener" aria-label={`Open ${p.name} in Maps`}><Icon name="navigation" size={18} /></a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <section class="finish" id="finish" aria-labelledby="finish-title">
+          <p class="overline">You made it</p>
+          <h2 id="finish-title" class="finish-h">You’ve seen all {total} sites</h2>
+          <dl class="finish-stats">
+            <div><dt>sites</dt><dd>{total}</dd></div>
+            <div><dt>on foot</dt><dd>{d.totals.distance.replace(/ on foot$/, '')}</dd></div>
+            <div><dt>of audio</dt><dd>{audioTotal}</dd></div>
+          </dl>
+          <a class="btn btn-primary finish-btn" href={`/${cityId}`}><Icon name="arrow-left" size={18} />Back to the {name} guide</a>
+        </section>
+      </div>
+
+      <div class="xmap" data-pin-click>
+        <SchematicMap class="xsmap" pins={pins} labels={d.schematic?.labels} extras={d.schematic?.extras} controls legend />
+        {geoPins.length > 0 && <GeoMap pins={geoPins} extras={geoExtras} />}
+      </div>
+    </div>
+
+    <div class="xsheet-bar">
+      <p class="xbar-site desktop-only"><span class="xbar-name" data-current-name /><span class="xbar-meta" data-current-meta /></p>
+      <a class="btn btn-secondary" href="#site-1" data-prev aria-disabled="true" aria-label="Previous site"><Icon name="arrow-left" size={18} /><span class="xbar-prev-text">Previous</span></a>
+      <span class="xbar-count desktop-only"><span data-current-n>1</span> / {total}</span>
+      <a class="btn btn-primary" href="#site-2" data-next><Icon name="arrow-right" size={18} /><span class="lbl-m">Next site</span><span class="lbl-d" data-next-label>Next site</span></a>
+    </div>
+
+    {
+      slides.length > 0 && (
+        <dialog class="gal" id="walk-gallery" aria-label="Photos of the walk" data-gallery>
+          <div class="gal-top">
+            <button class="gal-close" type="button" data-gallery-close aria-label="Close the photos"><Icon name="x" size={22} /></button>
+            <div class="gal-title" aria-live="polite">
+              <p class="gal-name" data-gal-name />
+              <p class="gal-meta" data-gal-meta />
+            </div>
+          </div>
+          <div class="gal-track" data-gal-track tabindex="0" aria-label="Photos, swipe for the next one">
+            {slides.map((s) => (
+              <figure class="gal-slide" data-slide={s.i} data-site={s.n} data-k={s.k} data-count={s.count} data-name={s.name}>
+                <div class="gal-img"><Photo photo={s.photo} credit={false} sizes="100vw" /></div>
+                <figcaption>
+                  <span class="gal-cap">{s.photo.alt}</span>
+                  <span class="gal-credit">Photo: {s.photo.credit}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <div class="gal-dots" data-gal-dots aria-hidden="true" />
+          <p class="overline gal-over">Photos of the walk</p>
+          <ol class="gal-strip" data-gal-strip>
+            {ordered.filter((o) => firstSlide.has(o.n)).map((o) => (
+              <li>
+                <button type="button" class="gal-thumb" data-gal-jump={firstSlide.get(o.n)} data-site={o.n} aria-label={`${o.n} · ${o.site.data.name}`}>
+                  <Photo photo={firstPhoto(o.site)} credit={false} sizes="64px" />
+                  <span class="gal-num">{o.n}</span>
+                </button>
+                <span class="gal-tag" data-gal-tag={o.n} />
+              </li>
+            ))}
+          </ol>
+          <button class="gal-next" type="button" data-gal-next hidden><span data-gal-next-text /><Icon name="chevron-right" size={20} /></button>
+          <script type="application/json" data-gal-legs set:html={JSON.stringify(Object.fromEntries(ordered.map((o) => [o.n, o.next?.text ?? ''])))} />
+        </dialog>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  const app = document.querySelector<HTMLElement>('[data-explore]');
+  if (app) {
+    const total = Number(app.dataset.total);
+    app.classList.add('js');
+    const list = app.querySelector<HTMLElement>('[data-list]')!;
+    const carousel = app.querySelector<HTMLElement>('[data-carousel]')!;
+    const stops = [...app.querySelectorAll<HTMLElement>('[data-stop]')];
+    const mobile = matchMedia('(max-width: 900px)');
+    const header = app.querySelector<HTMLElement>('.xh')!;
+    const mapBox = app.querySelector<HTMLElement>('.xmap');
+    // Mobile: "reading" once the map has scrolled out of view (V2.1 · 03b). On the map view nothing jumps.
+    let mapInView = true;
+    if (mapBox && 'IntersectionObserver' in window) {
+      new IntersectionObserver(
+        ([e]) => {
+          mapInView = e.isIntersecting;
+          header.classList.toggle('solid', !e.isIntersecting);
+        },
+        { rootMargin: '-72px 0px 0px 0px' },
+      ).observe(mapBox);
+    }
+    // Put the Site name just under the header, so nothing is hidden by the header or the bar.
+    function toReadingPosition(el: HTMLElement) {
+      const target = el.matches('.stop') ? (el.querySelector<HTMLElement>('.s-name') ?? el) : el;
+      const top = target.getBoundingClientRect().top + window.scrollY - header.offsetHeight - 16;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+
+    function select(n: number, scroll = true) {
+      n = Math.min(Math.max(n, 1), total);
+      app!.querySelectorAll('[data-current-n]').forEach((el) => (el.textContent = String(n)));
+      stops.forEach((li, i) => {
+        li.classList.toggle('selected', i + 1 === n);
+        li.classList.toggle('visited', i + 1 < n);
+      });
+      app!.querySelectorAll<HTMLElement>('[data-card]').forEach((c) => {
+        const on = Number(c.dataset.card) === n;
+        c.classList.toggle('selected', on);
+        if (on) c.setAttribute('aria-current', 'step');
+        else c.removeAttribute('aria-current');
+        if (!on) return;
+        // Desktop Photos view: the cards stand in one column, the selected one at the top (DS rule).
+        if (!mobile.matches && app!.classList.contains('view-photos')) carousel.parentElement!.scrollTo({ top: c.parentElement!.offsetTop - 12, behavior: scroll ? 'smooth' : 'auto' });
+        else carousel.scrollTo({ left: c.parentElement!.offsetLeft - carousel.clientWidth / 2 + c.clientWidth / 2, behavior: scroll ? 'smooth' : 'auto' });
+      });
+      app!.querySelectorAll<HTMLElement>('.xsmap [data-pin]').forEach((p) => {
+        const k = Number(p.dataset.pin);
+        p.classList.toggle('selected', k === n);
+        p.classList.toggle('visited', k < n);
+      });
+      // The real map (GeoMap) listens for this and moves its pins too.
+      app!.dataset.selected = String(n);
+      app!.dispatchEvent(new CustomEvent('qg:select', { detail: n }));
+      app!.querySelectorAll<HTMLAnchorElement>('[data-prev]').forEach((a) => {
+        a.href = `#site-${Math.max(n - 1, 1)}`;
+        a.setAttribute('aria-disabled', String(n === 1));
+      });
+      app!.querySelectorAll<HTMLAnchorElement>('[data-next]').forEach((a) => {
+        a.href = n < total ? `#site-${n + 1}` : '#finish';
+        const li = stops[n - 1];
+        a.querySelector('.lbl-m')!.textContent = n < total ? 'Next site' : 'Finish';
+        const d = a.querySelector<HTMLElement>('[data-next-label]')!;
+        d.innerHTML = '';
+        if (n < total && li) {
+          d.append(`Next: ${li.dataset.nextName}`);
+          if (li.dataset.nextLeg) {
+            const leg = document.createElement('span');
+            leg.className = 'lbl-leg';
+            leg.textContent = ` · ${li.dataset.nextLeg}`;
+            d.append(leg);
+          }
+        } else d.append('Finish');
+      });
+      const cur = stops[n - 1];
+      app!.querySelectorAll('[data-current-name]').forEach((el) => (el.textContent = cur?.dataset.name ?? ''));
+      app!.querySelectorAll('[data-current-meta]').forEach((el) => (el.textContent = cur?.dataset.meta ?? ''));
+      const li = stops[n - 1];
+      if (!li) return;
+      if (mobile.matches) {
+        if (scroll && !mapInView) requestAnimationFrame(() => toReadingPosition(li));
+      } else {
+        // Desktop: the selected site's name is always at the top of the list panel (DS rule, 2026-10-31).
+        const top = li.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop - 12;
+        list.scrollTo({ top, behavior: scroll ? 'smooth' : 'auto' });
+      }
+    }
+
+    function fromHash(scroll = true) {
+      const m = location.hash.match(/^#site-(\d+)$/);
+      if (m) select(Number(m[1]), scroll);
+      else if (location.hash === '#finish') {
+        select(total, false);
+        stops.forEach((li) => li.classList.add('visited'));
+        stops[total - 1].classList.remove('selected');
+        const f = app!.querySelector<HTMLElement>('#finish');
+        if (f && matchMedia('(max-width: 900px)').matches) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else if (f) list.scrollTo({ top: f.offsetTop - list.offsetTop - 12, behavior: 'smooth' });
+      }
+    }
+
+    // Links to #site-N select without the page jumping.
+    app.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#site-"], a[href="#finish"]');
+      if (!a) return;
+      if (a.getAttribute('aria-disabled') === 'true') {
+        e.preventDefault();
+        return;
+      }
+      e.preventDefault();
+      history.replaceState(null, '', a.getAttribute('href'));
+      fromHash();
+    });
+    // Desktop panel: List | Photos view and the folded state, remembered in this browser.
+    const store = {
+      get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
+      set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
+    };
+    const rail = app.querySelector<HTMLElement>('.xrail');
+    const foldBtn = app.querySelector<HTMLButtonElement>('[data-fold]');
+    const unfoldBtn = app.querySelector<HTMLButtonElement>('[data-unfold]');
+    function setView(v: string, save = true) {
+      app!.classList.toggle('view-photos', v === 'photos');
+      app!.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+      if (!save) return;
+      store.set('qg-explore-view', v);
+      const n = Number(app!.dataset.selected ?? 1);
+      requestAnimationFrame(() => select(n, false));
+    }
+    function setFolded(f: boolean, save = true) {
+      app!.classList.toggle('folded', f);
+      if (rail) rail.hidden = !f;
+      foldBtn?.setAttribute('aria-expanded', String(!f));
+      unfoldBtn?.setAttribute('aria-expanded', String(!f));
+      if (!save) return;
+      store.set('qg-explore-folded', f ? '1' : '0');
+      if (!f) requestAnimationFrame(() => select(Number(app!.dataset.selected ?? 1), false));
+    }
+    app.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view!)));
+    foldBtn?.addEventListener('click', () => setFolded(true));
+    unfoldBtn?.addEventListener('click', () => setFolded(false));
+    if (!mobile.matches) {
+      if (store.get('qg-explore-view') === 'photos') setView('photos', false);
+      if (store.get('qg-explore-folded') === '1') setFolded(true, false);
+    }
+    // Photos view: a card selects the site and returns to the list, open at that site.
+    carousel.addEventListener('click', (e) => {
+      if (mobile.matches || !app.classList.contains('view-photos')) return;
+      if ((e.target as HTMLElement).closest('[data-card]')) setTimeout(() => setView('list'), 0);
+    });
+
+    // A click anywhere on a collapsed row selects it (the site name stays a link to the Site page).
+    stops.forEach((li) =>
+      li.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('a')) return;
+        if (li.classList.contains('selected')) return;
+        history.replaceState(null, '', `#site-${li.dataset.stop}`);
+        fromHash();
+      }),
+    );
+    app.querySelectorAll<HTMLButtonElement>('[data-scroll]').forEach((b) =>
+      b.addEventListener('click', () => carousel.scrollBy({ left: Number(b.dataset.scroll) * carousel.clientWidth * 0.8, behavior: 'smooth' })),
+    );
+    // Map pins: a mouse shortcut to the same selection (the list and carousel are the accessible controls).
+    // Delegated, because the real map adds its pins after the page script has run.
+    app.querySelector('.xmap')?.addEventListener('click', (e) => {
+      const p = (e.target as HTMLElement).closest<HTMLElement>('[data-pin]');
+      if (!p) return;
+      history.replaceState(null, '', `#site-${p.dataset.pin}`);
+      fromHash();
+    });
+    // Day switch: chips set which stops the chosen day leaves out (they stay in the list, dimmed).
+    const days = document.querySelector<HTMLElement>('[data-days]');
+    if (days) {
+      days.classList.add('js');
+      days.querySelectorAll<HTMLButtonElement>('[data-day]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const id = chip.dataset.day ?? '';
+          const skip = new Set((chip.dataset.skip ?? '').split(' ').filter(Boolean));
+          days.querySelectorAll<HTMLButtonElement>('[data-day]').forEach((c) => {
+            const on = c === chip;
+            c.classList.toggle('selected', on);
+            c.setAttribute('aria-pressed', String(on));
+          });
+          days.querySelectorAll<HTMLElement>('[data-day-note]').forEach((n) => (n.hidden = n.dataset.dayNote !== id));
+          document.querySelectorAll<HTMLElement>('[data-stop-slug]').forEach((li) => li.classList.toggle('skipped', skip.has(li.dataset.stopSlug!)));
+        });
+      });
+      days.querySelectorAll<HTMLElement>('[data-day-note]').forEach((n) => (n.hidden = true));
+    }
+
+    // Read more: on phones the story starts as four lines; the whole text is in the HTML either way.
+    app.querySelectorAll<HTMLButtonElement>('[data-more]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const open = b.closest('.stop')!.classList.toggle('story-open');
+        b.setAttribute('aria-expanded', String(open));
+        b.firstChild!.textContent = open ? 'Show less' : 'Read more';
+      }),
+    );
+    // "All sites": on phones only the chosen Site is open under the carousel; this shows the whole list.
+    const allBtn = app.querySelector<HTMLButtonElement>('[data-all]');
+    allBtn?.addEventListener('click', () => {
+      const on = list.classList.toggle('show-all');
+      allBtn.setAttribute('aria-expanded', String(on));
+      if (on) toReadingPosition(list);
+    });
+    // "Show both on the map": back up to the map, framed on this Site and the next one.
+    app.querySelectorAll<HTMLButtonElement>('[data-pair]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const n = Number(b.dataset.pair);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        app.dispatchEvent(new CustomEvent('qg:pair', { detail: [n, n + 1] }));
+      }),
+    );
+
+    // Photos of the walk (V2.1 · 03c): a full-screen gallery; swipe is the browser's own scroll-snap.
+    const gal = document.querySelector<HTMLDialogElement>('[data-gallery]');
+    if (gal) {
+      const track = gal.querySelector<HTMLElement>('[data-gal-track]')!;
+      const slidesEl = [...gal.querySelectorAll<HTMLElement>('[data-slide]')];
+      const thumbs = [...gal.querySelectorAll<HTMLButtonElement>('[data-gal-jump]')];
+      const nextBtn = gal.querySelector<HTMLButtonElement>('[data-gal-next]')!;
+      const legs: Record<string, string> = JSON.parse(gal.querySelector('[data-gal-legs]')?.textContent ?? '{}');
+      const firstOf = new Map(thumbs.map((b) => [Number(b.dataset.site), Number(b.dataset.galJump)]));
+      const nameOf = new Map(slidesEl.map((s) => [Number(s.dataset.site), s.dataset.name ?? '']));
+      let current = -1;
+      const go = (i: number, smooth = true) => track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+      function show(i: number) {
+        i = Math.min(Math.max(i, 0), slidesEl.length - 1);
+        if (i === current) return;
+        current = i;
+        const s = slidesEl[i].dataset;
+        const n = Number(s.site);
+        gal!.querySelector('[data-gal-name]')!.textContent = `${n} · ${s.name}`;
+        gal!.querySelector('[data-gal-meta]')!.textContent = `Photo ${s.k} of ${s.count} · Site ${n} of ${total}`;
+        thumbs.forEach((b) => {
+          const on = Number(b.dataset.site) === n;
+          b.classList.toggle('on', on);
+          if (on) b.setAttribute('aria-current', 'true');
+          else b.removeAttribute('aria-current');
+          if (on) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+        });
+        const next = [...firstOf.keys()].find((k) => k > n);
+        dots.innerHTML = Number(s.count) > 1 ? Array.from({ length: Number(s.count) }, (_, j) => `<i class="${j + 1 === Number(s.k) ? 'on' : ''}"></i>`).join('') : '';
+        tags.forEach((g) => {
+          const k = Number(g.dataset.galTag);
+          g.textContent = k === n ? 'You are here' : k === next ? 'Next' : '';
+          g.classList.toggle('here', k === n);
+        });
+        nextBtn.hidden = next === undefined;
+        if (next !== undefined) {
+          const leg = next === n + 1 && legs[n] ? ` · ${legs[n].replace(/ walk$/, '')}` : '';
+          nextBtn.dataset.to = String(firstOf.get(next));
+          gal!.querySelector('[data-gal-next-text]')!.textContent = `Where you go next: ${next} · ${nameOf.get(next)}${leg}`;
+        }
+      }
+      let raf = 0;
+      const dots = gal.querySelector<HTMLElement>('[data-gal-dots]')!;
+      const tags = [...gal.querySelectorAll<HTMLElement>('[data-gal-tag]')];
+      track.addEventListener('scroll', () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => show(Math.round(track.scrollLeft / track.clientWidth)));
+      });
+      thumbs.forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.galJump))));
+      nextBtn.addEventListener('click', () => go(Number(nextBtn.dataset.to)));
+      gal.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') go(current + 1);
+        else if (e.key === 'ArrowLeft') go(current - 1);
+        else return;
+        e.preventDefault();
+      });
+      gal.querySelector('[data-gallery-close]')!.addEventListener('click', () => gal.close());
+      app.querySelectorAll<HTMLButtonElement>('[data-gallery-open]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const i = Number(b.dataset.galleryOpen);
+          gal.showModal();
+          current = -1;
+          go(i, false);
+          show(i);
+        }),
+      );
+    }
+
+    const finish = app.querySelector<HTMLElement>('#finish');
+    const bar = app.querySelector<HTMLElement>('.xsheet-bar');
+    if (finish && bar && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => bar.classList.toggle('away', e.isIntersecting), { threshold: 0.15 }).observe(finish);
+    }
+
+    window.addEventListener('hashchange', () => fromHash());
+    if (location.hash) fromHash(false);
+    else select(1, false);
+    // Desktop: fonts and photos change the list's height after the first paint, so place the selected site again.
+    if (!mobile.matches) addEventListener('load', () => select(Number(app.dataset.selected ?? 1), false));
+    // Mobile: the map and the carousel are the main view, so a #site-N link does not jump down the list.
+    if (location.hash && matchMedia('(max-width: 900px)').matches) requestAnimationFrame(() => window.scrollTo(0, 0));
+  }
+</script>
+
+<style>
+  :global(body.bare) { background: var(--qg-color-bg-page); }
+  .mobile-only, .mobile-text { display: none; }
+  /* Desktop V2.2 · D3 (Figma 710:7965 / 715:9326 / 715:9915): 56 px header; a left panel (List | Photos,
+     sticky bar with Previous · N / total · Next) that folds to a rail; the map fills the right side. */
+  .xapp { --xpanel: 520px; display: grid; grid-template-columns: var(--xpanel) minmax(0, 1fr); grid-template-rows: 56px auto minmax(0, 1fr) auto; height: 100vh; height: 100dvh; transition: grid-template-columns 0.25s ease; }
+  .xapp.view-photos { --xpanel: 360px; }
+  .xapp.folded { --xpanel: 56px; }
+  .xh { grid-column: 1 / -1; grid-row: 1; }
+  .xtop { grid-column: 1; grid-row: 2; }
+  .xcar-wrap, .xlist { grid-column: 1; grid-row: 3; }
+  .xbody { display: contents; }
+  .xmap { grid-column: 2; grid-row: 2 / 5; }
+  .xsheet-bar { grid-column: 1; grid-row: 4; }
+  .xrail { grid-column: 1; grid-row: 2 / 5; }
+  .desktop-only { display: revert; }
+  .xrail[hidden] { display: none; }
+  .xapp > * { min-width: 0; }
+
+  .xh { display: flex; align-items: center; gap: var(--qg-spacing-24); height: 56px; padding: 0 var(--qg-spacing-24); border-bottom: 1px solid var(--qg-color-border-default); }
+  .xh-end { flex: 1; }
+  .xh-back { flex: 1; display: inline-flex; align-items: center; gap: var(--qg-spacing-12); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .xh-back:hover { text-decoration: underline; }
+  .xh-title { display: flex; align-items: baseline; gap: var(--qg-spacing-16); min-width: 0; }
+  .xh-h1 { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap; }
+
+  .xcar-wrap { position: relative; background: var(--qg-color-bg-surface); }
+  .xtop { display: flex; align-items: center; justify-content: space-between; gap: var(--qg-spacing-12); padding: var(--qg-spacing-12) var(--qg-spacing-24) var(--qg-spacing-4); border-right: 1px solid var(--qg-color-border-default); }
+  .xview { display: inline-flex; gap: var(--qg-spacing-4); padding: var(--qg-spacing-4); border-radius: var(--qg-radius-full); background: var(--qg-color-bg-surface); }
+  .xview-btn { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); min-height: 32px; padding: 0 var(--qg-spacing-14) 0 var(--qg-spacing-12); border: 0; border-radius: var(--qg-radius-full); background: transparent; color: var(--qg-color-text-secondary); font: 600 14px/1 var(--qg-font-body); cursor: pointer; }
+  .xview-btn[aria-pressed='true'] { background: var(--qg-color-bg-page); color: var(--qg-color-text-primary); box-shadow: 0 1px 3px rgba(20, 33, 61, 0.12); }
+  .xfold { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); min-height: 32px; padding: 0 var(--qg-spacing-10); border: 0; border-radius: var(--qg-radius-full); background: none; color: var(--qg-color-text-secondary); font: 600 14px/1 var(--qg-font-body); cursor: pointer; }
+  .xfold:hover, .xview-btn:hover { color: var(--qg-color-text-primary); }
+  .xfold:hover { background: var(--qg-color-bg-surface); }
+  .xrail { display: flex; flex-direction: column; align-items: center; gap: var(--qg-spacing-12); padding: var(--qg-spacing-12) 0; border-right: 1px solid var(--qg-color-border-default); background: var(--qg-color-bg-page); }
+  .xrail-open { display: flex; flex-direction: column; align-items: center; gap: var(--qg-spacing-4); width: 44px; padding: var(--qg-spacing-8) 0; border: 0; border-radius: var(--qg-radius-md); background: var(--qg-color-bg-surface); color: var(--qg-color-text-primary); font: 600 12px/1 var(--qg-font-body); cursor: pointer; }
+  .xrail-num { width: 32px; height: 32px; display: grid; place-items: center; border-radius: var(--qg-radius-full); background: var(--qg-color-accent-sun); color: var(--qg-color-text-inverse); font-size: 14px; font-weight: 600; }
+  .xrail-name { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 60vh; }
+  .xcount { margin-bottom: var(--qg-spacing-4); }
+  /* Panel bar: Previous · N / total · Next (names the next site). */
+  .xsheet-bar { display: flex; align-items: center; gap: var(--qg-spacing-12); padding: var(--qg-spacing-12) var(--qg-spacing-24); border-top: 1px solid var(--qg-color-border-default); border-right: 1px solid var(--qg-color-border-default); background: var(--qg-color-bg-page); }
+  .xsheet-bar .btn { display: inline-flex; align-items: center; gap: var(--qg-spacing-8); white-space: nowrap; }
+  .xsheet-bar [data-next] { flex: 1 1 auto; max-width: max-content; margin-left: auto; min-width: 0; justify-content: flex-start; }
+  .xsheet-bar .btn :global(svg) { flex-shrink: 0; }
+  .lbl-d { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .xsheet-bar .btn[aria-disabled='true'] { opacity: 0.45; pointer-events: none; }
+  .xbar-count { font-size: 14px; color: var(--qg-color-text-secondary); white-space: nowrap; }
+  .xbar-site, .lbl-m { display: none; }
+  .xbar-site { flex-direction: column; min-width: 0; margin-right: var(--qg-spacing-8); }
+  .xbar-name { font-size: 15px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .xbar-meta { font-size: 13px; line-height: 1.3; color: var(--qg-color-text-secondary); }
+  @media (min-width: 901px) {
+    /* List view: the carousel is the Photos view on desktop, so it stays hidden here. */
+    .xapp:not(.view-photos) .xcar-wrap { display: none; }
+    /* Photos view: one photo per row, in walk order; the panel narrows to 360 px. */
+    .view-photos .xlist { display: none; }
+    .view-photos .xcar-wrap { overflow-y: auto; min-height: 0; background: var(--qg-color-bg-page); border-right: 1px solid var(--qg-color-border-default); }
+    .view-photos .xcar { flex-direction: column; overflow: visible; padding: var(--qg-spacing-12) var(--qg-spacing-24) var(--qg-spacing-24); }
+    .view-photos .xcar li { flex: none; }
+    .view-photos .xcard-photo { height: 180px; }
+    .view-photos .xcar-arrow, .view-photos .xbar-prev-text, .view-photos :global(.lbl-leg) { display: none; }
+    .view-photos .xsheet-bar { padding: var(--qg-spacing-12) var(--qg-spacing-16); }
+    /* Folded: a rail on the left; the bar floats over the map with the site name. */
+    .folded .xtop, .folded .xlist, .folded .xcar-wrap { display: none; }
+    .folded .xsheet-bar { grid-column: 2; z-index: 3; justify-self: center; width: min(760px, calc(100% - 48px)); margin-bottom: var(--qg-spacing-24); padding: var(--qg-spacing-12) var(--qg-spacing-12) var(--qg-spacing-12) var(--qg-spacing-20); border: 0; border-radius: var(--qg-radius-xl); box-shadow: 0 8px 28px rgba(20, 33, 61, 0.18); }
+    .folded .xbar-site { display: flex; }
+    .folded .xsheet-bar [data-prev] { margin-left: auto; }
+    .folded .xsheet-bar [data-next] { margin-left: 0; }
+  }
+  .xcar { list-style: none; display: flex; gap: var(--qg-spacing-16); padding: var(--qg-spacing-20) var(--qg-spacing-24); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 24px; scrollbar-width: none; }
+  .xcar li { flex: 0 0 218px; scroll-snap-align: start; }
+  .xcard { display: flex; flex-direction: column; height: 100%; border: 2px solid transparent; border-radius: var(--qg-radius-lg); background: var(--qg-color-bg-page); overflow: hidden; text-decoration: none; box-shadow: 0 0 0 1px var(--qg-color-border-default); }
+  .xcard.selected { border-color: var(--qg-color-accent-sun); box-shadow: none; }
+  .xcard-photo { position: relative; display: block; height: 132px; }
+  .xcard-num { position: absolute; left: 10px; top: 10px; width: 24px; height: 24px; border-radius: var(--qg-radius-full); display: grid; place-items: center; background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); font-size: 12px; font-weight: 600; }
+  .xcard.selected .xcard-num { background: var(--qg-color-accent-sun); }
+  .xcard-name { padding: var(--qg-spacing-12) var(--qg-spacing-12) 0; font-size: 15px; font-weight: 700; line-height: 1.3; }
+  .xcard-meta { padding: var(--qg-spacing-2) var(--qg-spacing-12) var(--qg-spacing-12); font-size: 12px; line-height: 1.3; color: var(--qg-color-text-secondary); }
+  .xcar-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: var(--qg-radius-full); background: var(--qg-color-bg-page); box-shadow: 0 5px 16px rgba(20, 33, 61, 0.16); display: grid; place-items: center; cursor: pointer; color: var(--qg-color-text-primary); }
+  .xcar-arrow.prev { left: 16px; }
+  .xcar-arrow.next { right: 16px; }
+
+  .xlist { overflow-y: auto; padding: var(--qg-spacing-16) var(--qg-spacing-24) var(--qg-spacing-40); border-right: 1px solid var(--qg-color-border-default); }
+  .xintro { font-size: 15px; line-height: 1.5; }
+  .xtotals { margin: var(--qg-spacing-6) 0 var(--qg-spacing-16); }
+  .xmap { position: relative; min-height: 0; }
+  .xmap :global(.xsmap) { position: absolute; inset: 0; border-radius: 0; }
+
+  .stops { list-style: none; display: grid; gap: var(--qg-spacing-4); }
+  .stop { display: grid; grid-template-columns: 36px 136px minmax(0, 1fr) 24px; column-gap: var(--qg-spacing-20); align-items: center; padding: var(--qg-spacing-4) 0; border-radius: var(--qg-radius-xl); }
+  .s-num { width: 36px; height: 36px; border-radius: var(--qg-radius-full); display: grid; place-items: center; background: var(--qg-color-bg-surface); color: var(--qg-color-text-secondary); font-size: 15px; font-weight: 600; }
+  .s-photo { display: block; height: 104px; border-radius: var(--qg-radius-lg); overflow: hidden; }
+  .s-text { display: grid; gap: var(--qg-spacing-4); min-width: 0; }
+  .s-visited { display: none; }
+  .s-skipped { display: none; }
+  .stop.skipped { opacity: 0.5; }
+  .stop.skipped .s-skipped { display: inline; }
+  .xdays { display: grid; gap: var(--qg-spacing-8); margin: var(--qg-spacing-12) 0 var(--qg-spacing-16); }
+  .xdays-chips { display: flex; flex-wrap: wrap; gap: var(--qg-spacing-8); }
+  .xdays:not(.js) .xdays-chips, .xdays:not(.js) .xdays-over { display: none; }
+  .xday-note { padding: var(--qg-spacing-12) var(--qg-spacing-14); border-radius: var(--qg-radius-lg); background: var(--qg-color-bg-warm); font-size: 14px; line-height: 1.45; }
+  .xday-note[hidden] { display: none; }
+  .s-name { font-family: var(--qg-font-heading); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; }
+  .s-name a { text-decoration: none; }
+  .s-name a:hover { text-decoration: underline; }
+  .s-meta { font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .s-next { display: flex; align-items: center; gap: var(--qg-spacing-6); font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .s-chev { color: var(--qg-color-text-secondary); display: grid; }
+  .s-detail { grid-column: 2 / -1; display: grid; gap: var(--qg-spacing-10); padding: var(--qg-spacing-12) 0 var(--qg-spacing-16); }
+  .s-hook { font-size: 15px; font-weight: 700; line-height: 1.4; }
+  .s-story { display: grid; gap: var(--qg-spacing-10); font-size: 15px; line-height: 1.55; color: var(--qg-color-text-secondary); }
+  .s-note { font-size: 13px; line-height: 1.4; }
+  .s-along { display: grid; gap: var(--qg-spacing-8); padding: var(--qg-spacing-12) var(--qg-spacing-14); border-radius: var(--qg-radius-lg); background: var(--qg-color-bg-page); }
+  .s-along-over { color: var(--qg-color-text-secondary); }
+  .s-along ul { list-style: none; display: grid; gap: var(--qg-spacing-10); }
+  .s-along li { display: grid; gap: var(--qg-spacing-2); }
+  .s-along-kind { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qg-text-accent-strong); }
+  .s-along-name { font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--qg-color-text-primary); }
+  a.s-along-name { text-decoration: none; }
+  a.s-along-name:hover { text-decoration: underline; }
+  .s-along-why { font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .s-links { display: flex; flex-wrap: wrap; gap: var(--qg-spacing-8) var(--qg-spacing-20); }
+  .s-links a { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); font-size: 14px; font-weight: 600; color: var(--qg-text-accent-strong); text-decoration: none; }
+  .s-links a:hover { text-decoration: underline; }
+  .s-leg { font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+
+  /* With JS: only the selected site is open, visited sites are dimmed. */
+  .js .s-detail { display: none; }
+  .js .stop { cursor: pointer; }
+  .js .stop.visited .s-photo, .js .stop.visited .s-name, .js .stop.visited .s-meta { opacity: 0.55; }
+  .js .stop.visited .s-visited { display: inline; }
+  .js .stop.selected { grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--qg-spacing-14); align-items: start; padding: var(--qg-spacing-16); background: var(--qg-color-bg-sky); cursor: default; }
+  .js .stop.selected .s-num { width: 32px; height: 32px; background: var(--qg-color-accent-sun); color: var(--qg-color-text-inverse); }
+  .js .stop.selected .s-photo, .js .stop.selected .s-chev, .js .stop.selected .s-over, .js .stop.selected .s-next { display: none; }
+  .js .stop.selected .s-name { font-family: var(--qg-font-body); font-size: 16px; line-height: 1.25; letter-spacing: 0; padding-top: var(--qg-spacing-6); }
+  .js .stop.selected .s-detail { display: grid; grid-column: 2; padding: var(--qg-spacing-4) 0 0; }
+
+  .more { margin-top: var(--qg-spacing-32); display: grid; gap: var(--qg-spacing-8); }
+  .more-h { font-family: var(--qg-font-heading); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; }
+  .more-list { list-style: none; display: grid; gap: var(--qg-spacing-12); margin-top: var(--qg-spacing-8); }
+  .more-item { display: flex; align-items: center; gap: var(--qg-spacing-16); padding: var(--qg-spacing-10); border: 1px solid var(--qg-color-border-default); border-radius: var(--qg-radius-xl); }
+  .more-photo { flex-shrink: 0; width: 72px; height: 72px; border-radius: var(--qg-radius-md); overflow: hidden; }
+  .more-text { flex: 1; min-width: 0; display: grid; gap: var(--qg-spacing-2); }
+  .more-name { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; text-decoration: none; }
+  a.more-name:hover { text-decoration: underline; }
+  .more-maps { color: var(--qg-color-text-accent); padding: var(--qg-spacing-8); }
+
+  .finish { margin-top: var(--qg-spacing-32); display: grid; gap: var(--qg-spacing-12); padding: var(--qg-spacing-24); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-surface); }
+  .finish-h { font-family: var(--qg-font-heading); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; }
+  .finish-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--qg-spacing-8); margin: 0; }
+  .finish-stats div { display: flex; flex-direction: column; gap: var(--qg-spacing-2); padding: var(--qg-spacing-12) var(--qg-spacing-14); border-radius: var(--qg-radius-md); background: var(--qg-color-bg-page); }
+  .finish-stats dt { order: 2; font-size: 12px; color: var(--qg-color-text-secondary); }
+  .finish-stats dd { margin: 0; font-family: var(--qg-font-heading); font-weight: 700; font-size: 22px; line-height: 1.15; }
+  .finish-btn { justify-self: start; display: inline-flex; align-items: center; gap: var(--qg-spacing-8); }
+
+  /* Photos of the walk (V2.1 · 03c): full-screen, dark. */
+  .gal { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 0 0 calc(var(--qg-spacing-16) + env(safe-area-inset-bottom)); border: 0; background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); }
+  .gal[open] { display: flex; flex-direction: column; }
+  .gal::backdrop { background: var(--qg-color-bg-inverse); }
+  .gal-top { display: flex; align-items: center; gap: var(--qg-spacing-12); padding: var(--qg-spacing-12) var(--qg-spacing-16); }
+  .gal-close { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--qg-radius-full); background: var(--qg-color-overlay-glass); color: var(--qg-color-text-inverse); cursor: pointer; }
+  .gal-title { min-width: 0; display: grid; gap: var(--qg-spacing-2); }
+  .gal-name { font-size: 16px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gal-meta { font-size: 12px; line-height: 1.3; color: var(--qg-color-text-inverse-muted); }
+  .gal-track { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+  .gal-track::-webkit-scrollbar { display: none; }
+  .gal-track:focus-visible { outline: 2px solid var(--qg-color-accent-sun); outline-offset: -2px; }
+  .gal-slide { flex: 0 0 100%; min-width: 0; margin: 0; display: flex; flex-direction: column; scroll-snap-align: start; scroll-snap-stop: always; }
+  .gal-img { flex: 0 1 420px; min-height: 0; }
+  .gal-img :global(.photo) { object-fit: contain; border-radius: 0; }
+  .gal-slide figcaption { display: grid; gap: var(--qg-spacing-6); max-width: 720px; padding: var(--qg-spacing-12) var(--qg-spacing-16) 0; }
+  .gal-cap { font-size: 14px; line-height: 1.45; }
+  .gal-credit { font-size: 12px; line-height: 1.35; color: var(--qg-color-text-inverse-muted); }
+  .gal-over { padding: var(--qg-spacing-16) var(--qg-spacing-16) var(--qg-spacing-8); color: var(--qg-color-text-inverse-muted); }
+  .gal-strip { list-style: none; display: flex; gap: var(--qg-spacing-8); padding: 4px var(--qg-spacing-16); overflow-x: auto; scrollbar-width: none; }
+  .gal-thumb { position: relative; display: block; width: 64px; height: 64px; padding: 0; border: 0; border-radius: var(--qg-radius-md); overflow: hidden; cursor: pointer; background: var(--qg-color-bg-surface-3); }
+  .gal-strip li { display: grid; justify-items: center; gap: var(--qg-spacing-6); }
+  .gal-tag { min-height: 16px; white-space: nowrap; font-size: 12px; line-height: 16px; color: var(--qg-color-text-inverse-muted); }
+  .gal-tag.here { color: var(--qg-color-accent-sun); }
+  .gal-dots { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 8px; margin-top: var(--qg-spacing-12); }
+  .gal-dots :global(i) { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); }
+  .gal-dots :global(i.on) { width: 8px; height: 8px; background: var(--qg-color-text-inverse); }
+  .gal-thumb.on { opacity: 1; box-shadow: 0 0 0 2px var(--qg-color-bg-inverse), 0 0 0 4px var(--qg-color-accent-sun); }
+  .gal-num { position: absolute; left: 4px; top: 4px; min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: var(--qg-radius-full); background: rgba(8, 13, 26, 0.6); color: var(--qg-color-text-inverse); font-size: 12px; font-weight: 600; }
+  .gal-thumb.on .gal-num { background: var(--qg-color-accent-sun); }
+  .gal-next { display: flex; align-items: center; justify-content: space-between; gap: var(--qg-spacing-8); margin: var(--qg-spacing-16) var(--qg-spacing-16) 0; min-height: 48px; padding: var(--qg-spacing-10) var(--qg-spacing-12) var(--qg-spacing-10) var(--qg-spacing-16); border: 0; border-radius: var(--qg-radius-full); background: var(--qg-color-overlay-glass); color: var(--qg-color-text-inverse); font: 600 14px/1.3 var(--qg-font-body); text-align: left; cursor: pointer; }
+  .gal-next[hidden] { display: none; }
+
+  @media (max-width: 1100px) {
+    .xapp:not(.view-photos):not(.folded) { --xpanel: 440px; }
+  }
+
+  /* Mobile V2 · 03: map on top, sheet with the carousel, then the list; Details / Next site bar at the bottom. */
+  @media (max-width: 900px) {
+    /* V2.1: the page reserves the bar's height, so nothing sits under the fixed bar. */
+    .xapp { display: flex; flex-direction: column; height: auto; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .desktop-only, .xrail, .lbl-d { display: none !important; }
+    .lbl-m { display: inline; }
+    .xsheet-bar [data-next] { margin-left: 0; }
+    .xsheet-bar { border-right: 0; }
+    .xbody { display: contents; }
+    .xmap { order: 1; }
+    .xcar-wrap { order: 2; }
+    .xlist { order: 3; }
+    .desktop-text { display: none; }
+    .mobile-text, .mobile-only { display: revert; }
+    /* No white bar: the round buttons float over the map, so the map gets the full top of the screen. */
+    .xh { position: sticky; top: 0; z-index: 5; height: 68px; margin-bottom: -68px; padding: var(--qg-spacing-12) var(--qg-spacing-16); gap: var(--qg-spacing-12); background: transparent; border-bottom: 0; pointer-events: none; }
+    .xh > * { pointer-events: auto; }
+    .xh-back { flex: 0 0 auto; width: 44px; height: 44px; justify-content: center; border-radius: var(--qg-radius-full); background: var(--qg-color-bg-page); box-shadow: 0 4px 14px rgba(20, 33, 61, 0.16); }
+    .xh-title { flex: 1; justify-content: center; pointer-events: none; }
+    .xh-h1 { pointer-events: auto; }
+    .xh-h1 { font-family: var(--qg-font-body); font-size: 15px; font-weight: 600; padding: var(--qg-spacing-10) var(--qg-spacing-20); border-radius: var(--qg-radius-full); background: var(--qg-color-bg-page); box-shadow: 0 4px 14px rgba(20, 33, 61, 0.16); }
+    .xh-list { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--qg-radius-full); background: var(--qg-color-bg-page); box-shadow: 0 4px 14px rgba(20, 33, 61, 0.16); }
+    /* The map gives way on short screens, so the cards and the start of the story sit above the bar. */
+    .xmap { height: clamp(200px, calc(100dvh - 400px), 440px); }
+    /* Once the map has scrolled away the header turns solid, so text never shows behind the buttons. */
+    .xh { transition: background-color 0.2s, box-shadow 0.2s; }
+    .xh.solid { background: var(--qg-color-bg-page); box-shadow: 0 1px 0 var(--qg-color-border-default); }
+    .xh.solid .xh-back, .xh.solid .xh-h1, .xh.solid .xh-list { box-shadow: 0 0 0 1px var(--qg-color-border-default); }
+    /* V2.1 · 03: the title pill fills the space between the round buttons; small pins; no fake map controls. */
+    .xh { gap: var(--qg-spacing-8); }
+    .xh-title { min-width: 0; }
+    .xh-h1 { flex: 1; display: flex; align-items: center; justify-content: center; height: 44px; padding: 0 var(--qg-spacing-14); font-size: 14px; }
+    .xmap :global(.smap .pin:not(.mini)) { min-width: 20px; height: 20px; padding: 0 4px; font-size: 10px; }
+    .xmap :global(.smap .controls) { display: none; }
+    .xmap :global(.smap .legend) { left: 16px; bottom: 44px; }
+    .xcar-wrap::before { content: ''; position: absolute; top: 10px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: var(--qg-color-border-strong); }
+    .xh-list { border: 0; color: var(--qg-color-text-primary); cursor: pointer; }
+    .xsheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--qg-spacing-12); padding: var(--qg-spacing-16) var(--qg-spacing-16) 0; }
+    .xsheet-count { font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+    .xall { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); min-height: 44px; padding: 0; border: 0; background: none; color: var(--qg-color-text-primary); font: 600 14px/1 var(--qg-font-body); cursor: pointer; }
+    .xapp:not(.js) .xall { display: none; }
+    /* Map controls start below the floating header buttons. */
+    .xmap :global(.smap .controls) { top: 72px; }
+    .xmap :global(.maplibregl-ctrl-top-right) { top: 60px; }
+    .xcar-wrap { position: relative; z-index: 2; margin-top: -40px; border-radius: 24px 24px 0 0; background: var(--qg-color-bg-page); box-shadow: 0 -8px 24px rgba(20, 33, 61, 0.08); }
+    .xcar { gap: var(--qg-spacing-12); padding: 2px var(--qg-spacing-16) var(--qg-spacing-16); align-items: flex-start; scroll-padding-inline: 16px; }
+    .xcard { height: auto; }
+    .xcar li { flex-basis: 220px; }
+    .xcar-arrow { display: none; }
+    .xlist { overflow: visible; border-right: 0; padding: var(--qg-spacing-8) var(--qg-spacing-16) var(--qg-spacing-32); display: flex; flex-direction: column; }
+    /* The chosen Site comes first under the carousel; the walk's summary and day switch follow it. */
+    .stops { order: 0; }
+    .xdays { order: 1; margin-top: var(--qg-spacing-24); }
+    .xintro { order: 2; margin-top: var(--qg-spacing-16); }
+    .xtotals { order: 3; }
+    .more { order: 4; }
+    .finish { order: 5; }
+    .stop { scroll-margin-top: 84px; }
+    .js .xlist:not(.show-all) .stop:not(.selected) { display: none; }
+    .js .stop.selected { grid-template-columns: 32px minmax(0, 1fr); padding: var(--qg-spacing-8) 0 0; background: transparent; }
+    .js .stop.selected .s-name { font-family: var(--qg-font-heading); font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; padding-top: 0; }
+    .js .stop.selected .s-meta { font-size: 12px; line-height: 1.3; }
+    .js .stop.selected .s-detail { gap: 14px; }
+    .s-hook { line-height: 1.3; }
+    .s-story { font-size: 16px; line-height: 1.65; color: var(--qg-color-text-primary); }
+    .js .stop:not(.story-open) .s-story { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+    .s-more { display: none; }
+    .js .s-more { justify-self: start; display: inline-flex; align-items: center; gap: var(--qg-spacing-4); min-height: 32px; margin-top: -8px; padding: 0; border: 0; background: none; color: var(--qg-text-accent-strong); font: 600 14px/1.3 var(--qg-font-body); cursor: pointer; }
+    .story-open .s-more :global(svg) { transform: rotate(180deg); }
+    .s-detail :global(.player.compact) { background: var(--qg-color-bg-surface); border-color: transparent; }
+    .s-detail :global(.player.compact .skip) { background: var(--qg-color-bg-page); }
+    .s-detail :global(.player.compact .title) { font-family: var(--qg-font-body); }
+    .js .stop.selected .s-text { gap: var(--qg-spacing-2); }
+    .js .stop.selected .s-detail { grid-column: 1 / -1; padding-top: var(--qg-spacing-12); }
+    .js .xlist.show-all .stop.selected { padding: var(--qg-spacing-12); background: var(--qg-color-bg-sky); }
+    .s-gal { display: none; }
+    .js .stop.selected .s-gal { display: block; grid-column: 1 / -1; position: relative; height: 190px; margin-top: var(--qg-spacing-12); padding: 0; border: 0; border-radius: var(--qg-radius-lg); overflow: hidden; cursor: zoom-in; background: var(--qg-color-bg-surface); }
+    .s-gal-count { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: var(--qg-spacing-6); padding: 4px 10px; border-radius: var(--qg-radius-full); background: rgba(8, 13, 26, 0.6); color: var(--qg-color-text-inverse); font-size: 12px; font-weight: 600; line-height: 1.3; }
+    .s-leg.has-wnext { display: none; }
+    .s-wnext { display: grid; gap: var(--qg-spacing-8); margin-top: var(--qg-spacing-8); }
+    .s-wnext-over { color: var(--qg-color-text-secondary); }
+    .s-wnext-row { display: flex; align-items: center; gap: var(--qg-spacing-12); padding: var(--qg-spacing-8); border: 1px solid var(--qg-color-border-default); border-radius: var(--qg-radius-xl); text-decoration: none; color: var(--qg-color-text-secondary); }
+    .s-wnext-photo { flex: 0 0 auto; width: 72px; height: 72px; border-radius: var(--qg-radius-md); overflow: hidden; }
+    .s-wnext-text { flex: 1; min-width: 0; display: grid; gap: var(--qg-spacing-2); }
+    .s-wnext-leg { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qg-text-accent-strong); }
+    .s-wnext-name { font-family: var(--qg-font-heading); font-size: 18px; font-weight: 700; line-height: 1.2; color: var(--qg-color-text-primary); }
+    .s-wnext-meta { font-size: 13px; line-height: 1.35; }
+    .s-wnext-map { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--qg-color-text-primary); font: 600 14px/1.3 var(--qg-font-body); cursor: pointer; }
+    .xapp:not(.js) .s-wnext-map { display: none; }
+    /* Along the Way as a row of small cards (V2 · 03b). */
+    .s-along { padding: 0; background: transparent; }
+    .s-along-over { font-family: var(--qg-font-heading); font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; text-transform: none; color: var(--qg-color-text-primary); }
+    .s-along ul { display: flex; gap: var(--qg-spacing-10); overflow-x: auto; scroll-snap-type: x proximity; margin: 0 calc(-1 * var(--qg-spacing-16)); padding: 2px var(--qg-spacing-16); scrollbar-width: none; }
+    .s-along li { flex: 0 0 150px; align-content: start; padding: var(--qg-spacing-12); border: 1px solid var(--qg-color-border-default); border-radius: var(--qg-radius-lg); scroll-snap-align: start; }
+    .s-along-kind { justify-self: start; padding: 2px 8px; border-radius: var(--qg-radius-full); background: var(--qg-color-bg-warm); font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+    .stop { grid-template-columns: 32px 88px minmax(0, 1fr) 20px; column-gap: var(--qg-spacing-12); }
+    .s-num { width: 32px; height: 32px; font-size: 13px; }
+    .s-photo { height: 72px; }
+    .s-name { font-size: 18px; line-height: 1.2; }
+    .s-next { display: none; }
+    .xsheet-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: grid; grid-template-columns: 1fr 1fr; gap: var(--qg-spacing-12); padding: var(--qg-spacing-12) var(--qg-spacing-16) calc(var(--qg-spacing-12) + env(safe-area-inset-bottom)); background: var(--qg-color-bg-page); border-top: 1px solid var(--qg-color-border-default); }
+    /* Scroll cue: a short fade above the bar shows the page goes on. */
+    .xsheet-bar::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 24px; background: linear-gradient(to bottom, transparent, var(--qg-color-bg-page)); pointer-events: none; }
+    .xsheet-bar { grid-template-columns: 145px minmax(0, 1fr); }
+    .xsheet-bar .btn[aria-disabled='true'] { opacity: 0.45; pointer-events: none; }
+    .gal-top { padding-top: calc(var(--qg-spacing-12) + env(safe-area-inset-top)); }
+    .xsheet-bar .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--qg-spacing-8); }
+    /* At the end the finish block has its own button: the bar steps away, so two dark buttons never sit together. */
+    .finish { scroll-margin-top: 80px; }
+    .xsheet-bar { transition: transform 0.25s ease, visibility 0.25s; }
+    .xsheet-bar.away { transform: translateY(100%); visibility: hidden; }
+  }
+</style>

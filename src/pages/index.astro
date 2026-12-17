@@ -1,0 +1,219 @@
+---
+// Home (Choose) — Figma V2 · D1 (296:2120), mobile V2 · 01 (297:2905).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { HOME_HERO } from '../lib/home-hero';
+import InspirationBento from '../components/InspirationBento.astro';
+import { firstPhoto, getCities, getCitiesWithGuide, getInspirationCards, getSites } from '../lib/data';
+
+const cities = await getCities();
+const withGuide = new Set(await getCitiesWithGuide());
+// Four city cards: cities with a guide first, then the most visited ones (the user's order).
+const cards = [...cities.filter((c) => withGuide.has(c.id)), ...cities.filter((c) => !withGuide.has(c.id))].slice(0, 4);
+const siteCounts = Object.fromEntries(
+  await Promise.all(cards.map(async (c) => [c.id, (await getSites(c.id)).filter((s) => s.data.status !== 'stub').length] as const)),
+);
+const inspirations = await getInspirationCards();
+const askExamples = ['Bologna', 'Naples', 'Athens', 'Valencia', 'Nice', 'Oslo'];
+
+// Icons: Lucide map, headphones, footprints (same set as the Figma icons).
+const steps = [
+  { title: 'Choose a city', text: 'Pick a city in Europe. Every guide is free and opens without an account.', icon: 'map' as const },
+  { title: 'Discover what’s worth it', text: 'Sites, food, shopping and practical tips for the city, all in one place.', icon: 'headphones' as const },
+  { title: 'Explore at your pace', text: 'See every site on a map, go in any order and listen to a short story at each one.', icon: 'footprints' as const },
+];
+---
+
+<Base
+  title="QuickGuide: free city guides for Europe"
+  description="Free travel guides to European cities: things to do, top sights, where to eat and self-guided one-day walks with audio and a map. No app, no sign-up."
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'QuickGuide', url: 'https://quickguide.app' }}
+>
+  <section class="container hero-wrap">
+    <div class="hero">
+      <Photo photo={HOME_HERO} tone="dark" class="hero-photo" eager />
+      <span class="hero-scrim" aria-hidden="true"></span>
+      <div class="hero-content">
+        <h1 class="display-xl">Choose Your<br class="desktop-br" /> Destination</h1>
+        <form class="hero-search" action="/cities" role="search" data-city-search>
+          <Icon name="search" size={22} />
+          <label class="visually-hidden" for="hero-search">City or Country</label>
+          <input id="hero-search" name="q" type="search" placeholder="City or Country" list="city-list" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">Let's Go</button>
+        </form>
+        <p class="hero-lead">Free city guides with must-see sights, local food, practical tips, and self-guided walks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="city-guides">
+    <div class="section-head">
+      <div>
+        <h2 id="city-guides" class="heading-xl head-title">City guides</h2>
+        <p class="sub">Europe’s most visited cities. Every guide is free and ready to use.</p>
+      </div>
+      <a class="more-link strong" href="/cities"><span class="desktop-text">All cities</span><span class="mobile-text">All</span><Icon name="arrow-right" size={18} class="desktop-icon" /></a>
+    </div>
+    <ul class="city-cards">
+      {
+        cards.map((c) => {
+          const live = withGuide.has(c.id);
+          return (
+            <li>
+              <a class="city-card" href={live ? `/${c.id}` : '/cities'}>
+                <span class="city-photo">
+                  <Photo photo={firstPhoto(c)} creditAt="bottom" sizes="(max-width: 1100px) 50vw, 25vw" />
+                </span>
+                <span class="city-name">{c.data.name}</span>
+                {c.data.pitch && <span class="city-pitch">{c.data.pitch}</span>}
+                <span class="city-meta">{live ? `${siteCounts[c.id]} sites · food · shopping · tips` : `${c.data.country} · guide in progress`}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  {
+    inspirations.length > 0 && (
+      <section class="container section" aria-labelledby="inspiration-title">
+        <div class="section-head">
+          <div>
+            <h2 id="inspiration-title" class="heading-xl head-title">Inspiration</h2>
+            <p class="sub">Stories, lists, tips and audio to help you decide what to see first.</p>
+          </div>
+          <a class="more-link strong" href="/inspirations"><span class="desktop-text">All inspirations</span><span class="mobile-text">All</span><Icon name="arrow-right" size={18} class="desktop-icon" /></a>
+        </div>
+        <InspirationBento items={inspirations} />
+      </section>
+    )
+  }
+
+  <section class="container section ask-wrap" aria-labelledby="ask-title">
+    <div class="band-inverse ask">
+      <div class="ask-text">
+        <p class="overline ask-over">Your city isn’t here?</p>
+        <h2 id="ask-title" class="heading-xl">Ask for a new city</h2>
+        <p class="body-l">Tell us which city you want next. Every request moves that city up the list.</p>
+        <ul class="ask-chips">
+          {askExamples.map((c) => <li><a class="chip" href={`/ask?city=${encodeURIComponent(c)}`}>{c}</a></li>)}
+          <li><a class="chip" href="/ask">+ more</a></li>
+        </ul>
+      </div>
+      <form class="ask-form" action="/ask" method="get">
+        <label class="field">
+          <span class="label-m">City</span>
+          <input name="city" type="text" placeholder="Bologna" autocomplete="off" />
+        </label>
+        <button class="btn btn-primary btn-block" type="submit"><Icon name="bell" size={18} />Ask for this city</button>
+        <p class="caption">No account needed.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- "How it works" block from Figma V2 · D1 (node 411:11093). The /how-it-works page is a future section: no link here. -->
+  <section class="container section how-wrap">
+    <div class="how">
+      <h2 class="heading-xl">How it works</h2>
+      <ol class="steps">
+        {
+          steps.map((step) => (
+            <li class="step">
+              <span class="step-icon"><Icon name={step.icon} size={24} /></span>
+              <h3 class="heading-m">{step.title}</h3>
+              <p class="muted">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-wrap { padding-top: var(--qg-spacing-24); }
+  .hero { position: relative; isolation: isolate; height: 600px; border-radius: 32px; overflow: hidden; color: var(--qg-color-text-inverse); }
+  .hero :global(.hero-photo) { position: absolute; inset: 0; z-index: -2; }
+  .hero-scrim {
+    position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, rgba(8, 13, 26, 0.72), rgba(8, 13, 26, 0)), linear-gradient(180deg, rgba(8, 13, 26, 0), rgba(8, 13, 26, 0.35));
+  }
+  .hero-content { position: absolute; left: 64px; top: 72px; width: min(640px, calc(100% - 128px)); display: flex; flex-direction: column; gap: var(--qg-spacing-24); }
+  .hero h1 { color: var(--qg-color-text-inverse); }
+  .hero-lead { font-size: 20px; line-height: 1.5; max-width: 440px; }
+  .hero-search {
+    display: flex; align-items: center; gap: var(--qg-spacing-12);
+    padding: var(--qg-spacing-8) var(--qg-spacing-8) var(--qg-spacing-8) var(--qg-spacing-24);
+    border-radius: var(--qg-radius-full); background: var(--qg-color-bg-page); color: var(--qg-color-text-secondary);
+  }
+  .hero-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 18px/1.6 var(--qg-font-body); color: var(--qg-color-text-primary); }
+  .hero-search input::placeholder { color: var(--qg-color-text-secondary); }
+  .hero-search:focus-within { outline: 3px solid var(--qg-color-accent-sun); outline-offset: 2px; }
+  .mobile-text { display: none; }
+
+  .city-cards { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--qg-spacing-20); }
+  .city-card { display: flex; flex-direction: column; gap: var(--qg-spacing-14); text-decoration: none; }
+  .city-photo { position: relative; display: block; height: 380px; border-radius: var(--qg-radius-2xl); overflow: hidden; }
+  .city-name { font-family: var(--qg-font-heading); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; }
+  .city-pitch { font-size: 15px; line-height: 1.5; }
+  .city-meta { font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  a.city-card:hover .city-name { text-decoration: underline; text-underline-offset: 4px; }
+
+  .ask { display: flex; align-items: center; gap: var(--qg-spacing-56); padding: var(--qg-spacing-48) var(--qg-spacing-56); }
+  .ask-text { flex: 1; display: grid; gap: var(--qg-spacing-12); }
+  .ask-over { color: var(--qg-color-text-inverse-muted); }
+  .ask-chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--qg-spacing-8); margin-top: var(--qg-spacing-4); }
+  .ask-form { width: 440px; flex-shrink: 0; display: grid; gap: var(--qg-spacing-14); padding: var(--qg-spacing-24); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-page); color: var(--qg-color-text-primary); }
+  .field { display: grid; gap: var(--qg-spacing-6); }
+  .field input {
+    padding: var(--qg-spacing-14) var(--qg-spacing-16); border: 1.5px solid var(--qg-color-border-strong);
+    border-radius: var(--qg-radius-md); font: 400 15px/1.5 var(--qg-font-body); color: var(--qg-color-text-primary); background: var(--qg-color-bg-page);
+  }
+  .field input::placeholder { color: var(--qg-color-text-secondary); }
+
+  .how { background: var(--qg-color-bg-surface); border-radius: 32px; padding: var(--qg-spacing-56); display: grid; gap: var(--qg-spacing-40); }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--qg-spacing-40); }
+  .step { display: grid; gap: var(--qg-spacing-14); align-content: start; }
+  .step-icon { width: 56px; height: 56px; border-radius: var(--qg-radius-full); background: var(--qg-color-bg-sky); display: grid; place-items: center; }
+
+  @media (max-width: 1100px) {
+    .city-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ask { flex-direction: column; align-items: stretch; }
+    .ask-form { width: auto; }
+  }
+
+  @media (max-width: 720px) {
+    .hero-wrap { padding-top: var(--qg-spacing-12); }
+    .hero { height: auto; border-radius: 0; overflow: visible; color: var(--qg-color-text-primary); }
+    .hero :global(.hero-photo), .hero-scrim, .desktop-br { display: none; }
+    .mobile-text { display: inline; }
+    .hero-content { position: static; width: auto; gap: var(--qg-spacing-12); }
+    .hero h1 { color: var(--qg-color-text-primary); }
+    .hero-lead { font-size: 15px; color: var(--qg-color-text-secondary); }
+    .hero-search { border: 1.5px solid var(--qg-color-border-default); background: var(--qg-color-bg-surface); padding: var(--qg-spacing-12) var(--qg-spacing-14) var(--qg-spacing-12) var(--qg-spacing-16); gap: var(--qg-spacing-10); }
+    .hero-search input { font-size: 15px; line-height: 1.5; }
+    .hero-search .btn { display: none; }
+
+    .section-head .head-title { font-family: var(--qg-font-body); font-size: 12px; font-weight: 700; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qg-color-text-secondary); }
+    .section-head .sub, .section-head :global(.desktop-icon) { display: none; }
+    .more-link.strong { font-size: 14px; font-weight: 600; }
+    .city-cards { gap: var(--qg-spacing-20) var(--qg-spacing-12); }
+    .city-card { gap: var(--qg-spacing-6); }
+    .city-photo { height: 200px; border-radius: var(--qg-radius-xl); }
+    .city-name { font-size: 22px; line-height: 1.15; }
+    .city-pitch { display: none; }
+    /* Ask and How it works stay on mobile (the Figma mobile frame left them out; the page looked empty without them). */
+    .ask-wrap, .how-wrap { padding-top: var(--qg-spacing-32); }
+    .ask { padding: var(--qg-spacing-24) var(--qg-spacing-20); gap: var(--qg-spacing-20); border-radius: var(--qg-radius-2xl); }
+    .ask :global(.heading-xl), .how :global(.heading-xl) { font-size: 28px; line-height: 1.1; }
+    .ask .body-l { font-size: 15px; line-height: 1.5; }
+    .ask-form { padding: var(--qg-spacing-16); }
+    .how { padding: var(--qg-spacing-24) var(--qg-spacing-20); gap: var(--qg-spacing-24); border-radius: var(--qg-radius-2xl); }
+    .steps { grid-template-columns: 1fr; gap: var(--qg-spacing-20); }
+    .step { grid-template-columns: 48px minmax(0, 1fr); column-gap: var(--qg-spacing-14); row-gap: var(--qg-spacing-4); }
+    .step-icon { width: 48px; height: 48px; grid-row: span 2; }
+    .step :global(.heading-m) { font-size: 20px; align-self: end; }
+  }
+</style>

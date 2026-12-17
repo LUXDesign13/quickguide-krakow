@@ -1,0 +1,50 @@
+---
+// 404 — Figma V2 · D15 (340:3632), mobile V2 · 15 (341:1644).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CardPlace from '../components/CardPlace.astro';
+import Photo from '../components/Photo.astro';
+import { getCities, getCitiesWithGuide } from '../lib/data';
+
+const cities = await getCities();
+const withGuide = new Set(await getCitiesWithGuide());
+const popular = [...cities.filter((c) => withGuide.has(c.id)), ...cities.filter((c) => !withGuide.has(c.id))].slice(0, 4);
+---
+
+<Base title="This page took a wrong turn" description="The page you were looking for isn't here." noindex>
+  <section class="container page-top split-hero">
+    <div class="copy">
+      <p class="overline">404</p>
+      <h1 class="display-l">This page took a wrong turn</h1>
+      <p class="lead">The link may be old or mistyped. Search for a city or start from the home page.</p>
+      <form class="nf-search" action="/cities" role="search" data-city-search>
+        <Icon name="search" size={20} />
+        <label class="visually-hidden" for="nf-q">Search a city</label>
+        <input id="nf-q" name="q" type="search" placeholder="Search a city" list="city-list" autocomplete="off" />
+      </form>
+      <p class="nf-btns">
+        <a class="btn btn-primary" href="/"><Icon name="arrow-left" size={18} />Go to the home page</a>
+        <a class="btn btn-secondary" href="/cities"><Icon name="map-pin" size={18} />See all cities</a>
+      </p>
+    </div>
+    <Photo class="split-photo" />
+  </section>
+
+  <section class="container section" aria-labelledby="pop-title">
+    <h2 id="pop-title" class="heading-m pop-title">Popular right now</h2>
+    <ul class="pop">
+      {popular.map((c) => <li><CardPlace href={withGuide.has(c.id) ? `/${c.id}` : '/cities'} overline={c.data.country} title={c.data.name} meta={withGuide.has(c.id) ? 'Open the guide' : 'Guide in progress'} /></li>)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .nf-search { display: flex; align-items: center; gap: var(--qg-spacing-12); max-width: 460px; padding: var(--qg-spacing-14) var(--qg-spacing-20); border: 1.5px solid var(--qg-color-border-default); border-radius: var(--qg-radius-full); background: var(--qg-color-bg-surface); color: var(--qg-color-text-secondary); }
+  .nf-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 16px/1.5 var(--qg-font-body); color: var(--qg-color-text-primary); }
+  .nf-search:focus-within { outline: 3px solid var(--qg-color-accent-sun); outline-offset: 2px; }
+  .nf-btns { display: flex; flex-wrap: wrap; gap: var(--qg-spacing-8); }
+  .nf-btns .btn { display: inline-flex; align-items: center; gap: var(--qg-spacing-8); }
+  .pop-title { margin-bottom: var(--qg-spacing-20); }
+  .pop { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--qg-spacing-20); }
+  @media (max-width: 720px) { .pop { grid-template-columns: 1fr 1fr; gap: var(--qg-spacing-16) var(--qg-spacing-12); } }
+</style>

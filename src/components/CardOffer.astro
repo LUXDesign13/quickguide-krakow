@@ -1,0 +1,56 @@
+---
+// Figma "Card / Offer" (314:57): bordered card for things to do, with a price and an outbound link.
+// The link is the official site; it is the slot a labelled partner link may take later.
+// No save button: saving needs an account or device storage, which this version doesn't have.
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  href?: string;
+  photo?: { file: string; alt: string; credit: string; creditUrl?: string } | null;
+  overline: string;
+  title: string;
+  meta: string;
+  price?: string;
+  url?: string;
+  class?: string;
+}
+const { href, photo, overline, title, meta, price, url, class: className } = Astro.props;
+---
+
+<article class:list={['offer', className]}>
+  <Photo photo={photo} creditAt="bottom" class="offer-photo" sizes="(max-width: 720px) 80vw, 410px" />
+  <div class="offer-body">
+    <p class="overline offer-over">{overline}</p>
+    <h3 class="offer-title">{href ? <a href={href}>{title}</a> : title}</h3>
+    <p class="offer-meta">{meta}</p>
+    {
+      (price || url) && (
+        <div class="offer-price">
+          {price && <p class="offer-amount">{price}</p>}
+          {url && (
+            <a class="offer-link" href={url} rel="noopener">
+              Official site<Icon name="arrow-right" size={16} />
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .offer { position: relative; display: flex; flex-direction: column; border: 1px solid var(--qg-color-border-default); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-page); overflow: hidden; }
+  .offer :global(.offer-photo) { height: 230px; }
+  .offer-body { flex: 1; display: flex; flex-direction: column; gap: var(--qg-spacing-6); padding: var(--qg-spacing-16) var(--qg-spacing-20) var(--qg-spacing-20); }
+  .offer-over { color: var(--qg-color-text-accent); }
+  .offer-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .offer-title a { color: inherit; text-decoration: none; }
+  .offer-title a::after { content: ''; position: absolute; inset: 0; }
+  .offer-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .offer-meta { font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .offer-price { margin-top: auto; padding-top: var(--qg-spacing-8); display: flex; align-items: center; justify-content: space-between; gap: var(--qg-spacing-12); }
+  .offer-amount { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .offer-link { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--qg-spacing-6); font-size: 14px; font-weight: 600; line-height: 1.2; color: var(--qg-color-text-accent); text-decoration: none; }
+  .offer-link:hover { text-decoration: underline; }
+</style>

@@ -1,0 +1,67 @@
+/* Design tokens from Figma "QuickGuide Portal", Design System v2 (read 2026-10-29).
+   Names match the Figma variables' web syntax var(--qg-…). Change values in Figma first,
+   then here — never type raw colors in components. */
+:root {
+  /* Color */
+  --qg-color-text-primary: #14213d;
+  --qg-color-text-secondary: #5b6478;
+  --qg-color-text-inverse: #ffffff;
+  --qg-color-text-inverse-muted: #ffffffb8;
+  --qg-color-text-accent: #c2410c;
+  --qg-text-accent-strong: #b23a14;
+  --qg-color-bg-page: #ffffff;
+  --qg-color-bg-surface: #f2f4f7;
+  --qg-color-bg-surface-2: #e6eaf1;
+  --qg-color-bg-surface-3: #e0e5ed;
+  --qg-color-bg-surface-4: #dbe1ea;
+  --qg-color-bg-sky: #ddebff;
+  --qg-color-bg-warm: #ffe9e1;
+  --qg-color-bg-warm-2: #ffe1d5;
+  --qg-color-bg-warm-3: #ffddcf;
+  --qg-color-bg-warm-4: #ffd9c9;
+  --qg-color-bg-inverse: #14213d;
+  --qg-color-border-default: #e3e7ee;
+  --qg-color-border-strong: #d5dbe5;
+  --qg-color-border-inverse: #ffffff26;
+  --qg-color-accent-sun: #f0592b;
+  --qg-color-overlay-glass: #ffffff33;
+  --qg-color-map-land: #eef1f5;
+  --qg-color-map-sea: #cfe3f5;
+  --qg-color-map-park: #dcedd5;
+
+  /* Spacing */
+  --qg-spacing-2: 2px;
+  --qg-spacing-4: 4px;
+  --qg-spacing-6: 6px;
+  --qg-spacing-8: 8px;
+  --qg-spacing-10: 10px;
+  --qg-spacing-12: 12px;
+  --qg-spacing-14: 14px;
+  --qg-spacing-16: 16px;
+  --qg-spacing-20: 20px;
+  --qg-spacing-24: 24px;
+  --qg-spacing-28: 28px;
+  --qg-spacing-32: 32px;
+  --qg-spacing-40: 40px;
+  --qg-spacing-48: 48px;
+  --qg-spacing-56: 56px;
+  --qg-spacing-64: 64px;
+  --qg-spacing-80: 80px;
+  --qg-spacing-96: 96px;
+
+  /* Radius */
+  --qg-radius-xs: 6px;
+  --qg-radius-sm: 12px;
+  --qg-radius-md: 14px;
+  --qg-radius-lg: 16px;
+  --qg-radius-xl: 20px;
+  --qg-radius-2xl: 24px;
+  --qg-radius-3xl: 28px;
+  --qg-radius-full: 999px;
+
+  /* Type */
+  --qg-font-heading: 'Bricolage Grotesque', system-ui, sans-serif;
+  --qg-font-body: 'DM Sans', system-ui, sans-serif;
+  --qg-reading-width: 720px;
+  --qg-page-width: 1200px;
+}

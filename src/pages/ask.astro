@@ -1,0 +1,50 @@
+---
+// Ask for a new city — Figma V2 · D10 (324:3193, modal), mobile V2 · 10 (328:1498).
+// The form has no backend yet (Workers forms are not set up), so the button stays disabled.
+// ?city=Bologna from the Home and Cities forms fills the City field.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+
+const examples = ['Bologna', 'Naples', 'Athens', 'Valencia', 'Nice'];
+---
+
+<Base title="Ask for a new city" description="Your city isn't on the list? Ask for a new city guide." noindex>
+  <section class="container page-top ask-page">
+    <div class="ask-card">
+      <h1 class="heading-l">Ask for a new city</h1>
+      <p class="body-m muted">Tell us which city you want next. Every request moves that city up the list.</p>
+      <form class="ask-form" method="post" onsubmit="return false">
+        <label class="field"><span>City</span><input id="ask-city" name="city" type="text" placeholder="Bologna" autocomplete="off" required /></label>
+        <label class="field"><span>Email</span><input name="email" type="email" placeholder="you@example.com" autocomplete="email" /></label>
+        <fieldset class="also">
+          <legend class="label-m">Also tell me about (optional)</legend>
+          <div class="also-chips">
+            {examples.map((c) => <label class="chip"><input type="checkbox" name="also" value={c} />{c}</label>)}
+          </div>
+        </fieldset>
+        <button class="btn btn-primary btn-block" type="submit" disabled><Icon name="bell" size={18} />Notify me</button>
+        <p class="form-note">No account needed. This form isn’t connected yet, so nothing is sent.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const city = new URLSearchParams(location.search).get('city');
+  const input = document.querySelector<HTMLInputElement>('#ask-city');
+  if (city && input) input.value = city.slice(0, 60);
+</script>
+
+<style>
+  .ask-page { display: grid; justify-items: center; padding-bottom: var(--qg-spacing-48); }
+  .ask-card { width: 100%; max-width: 560px; display: grid; gap: var(--qg-spacing-12); padding: var(--qg-spacing-32); border-radius: var(--qg-radius-2xl); background: var(--qg-color-bg-page); box-shadow: 0 12px 40px rgba(20, 33, 61, 0.14); }
+  .ask-form { display: grid; gap: var(--qg-spacing-16); margin-top: var(--qg-spacing-8); }
+  .ask-form .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--qg-spacing-8); }
+  .also { border: 0; padding: 0; margin: 0; display: grid; gap: var(--qg-spacing-8); }
+  .also-chips { display: flex; flex-wrap: wrap; gap: var(--qg-spacing-8); }
+  .also .chip { cursor: pointer; }
+  .also .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .also .chip:has(input:checked) { background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); border-color: var(--qg-color-bg-inverse); }
+  .also .chip:has(input:focus-visible) { outline: 3px solid var(--qg-color-accent-sun); outline-offset: 2px; }
+  @media (max-width: 720px) { .ask-card { padding: var(--qg-spacing-20); box-shadow: none; padding-inline: 0; } }
+</style>

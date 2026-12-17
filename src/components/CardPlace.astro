@@ -1,0 +1,30 @@
+---
+// Figma "Card / Place" (L): 4:3 photo, overline, title, meta. Used for nearby sites and site lists.
+import Photo from './Photo.astro';
+
+interface Props {
+  href?: string;
+  photo?: { file: string; alt: string; credit: string; creditUrl?: string } | null;
+  overline?: string;
+  title: string;
+  /** Place kind for the drawn cover when there is no photo. */
+  kind?: string;
+  meta?: string;
+}
+const { href, photo, kind, overline, title, meta } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag class="place" href={href}>
+  <span class="place-photo"><Photo photo={photo} kind={kind} creditAt="bottom" sizes="(max-width: 720px) 100vw, 360px" /></span>
+  {overline && <span class="overline">{overline}</span>}
+  <span class="place-title">{title}</span>
+  {meta && <span class="caption">{meta}</span>}
+</Tag>
+
+<style>
+  .place { display: flex; flex-direction: column; gap: var(--qg-spacing-6); text-decoration: none; color: inherit; min-width: 0; }
+  .place-photo { display: block; aspect-ratio: 4 / 3; border-radius: var(--qg-radius-xl); overflow: hidden; margin-bottom: var(--qg-spacing-4); }
+  .place-title { font-weight: 700; font-size: 16px; line-height: 1.25; }
+  a.place:hover .place-title { text-decoration: underline; text-underline-offset: 3px; }
+</style>

@@ -1,0 +1,45 @@
+---
+// Photo credits: every photo on the site with its author, source and licence (CC BY / BY-SA attribution).
+import Base from '../layouts/Base.astro';
+import { LICENSE_INFO, getPhotoCredits } from '../lib/data';
+
+const credits = await getPhotoCredits();
+---
+
+<Base title="Photo credits" description="Authors, sources and licences of the photos used on QuickGuide." noindex>
+  <section class="container page-top credits">
+    <h1 class="display-l">Photo credits</h1>
+    <p class="lead muted">Photos come from Wikimedia Commons and Pexels, under the licences shown. Some are cropped to fit the layout.</p>
+    {
+      credits.length === 0 ? (
+        <p class="body-m">No photos yet.</p>
+      ) : (
+        <ul class="list">
+          {credits.map(({ used, href, photo }) => {
+            const lic = LICENSE_INFO[photo.license];
+            return (
+              <li class="item">
+                <a class="used" href={href}>{used}</a>
+                <span class="body-s">
+                  {photo.creditUrl ? <a href={photo.creditUrl} rel="noopener">{photo.credit}</a> : photo.credit}
+                  {photo.sourceUrl && <> · <a href={photo.sourceUrl} rel="noopener">photo page</a></>}
+                  {lic && (lic.url ? <> · <a href={lic.url} rel="license noopener">{lic.label}</a></> : <> · {lic.label}</>)}
+                </span>
+                <span class="caption">{photo.alt}</span>
+              </li>
+            );
+          })}
+        </ul>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .credits { display: grid; gap: var(--qg-spacing-16); max-width: calc(820px + 2 * var(--qg-gutter)); margin-left: 0; padding-bottom: var(--qg-spacing-48); }
+  .list { list-style: none; display: grid; gap: 0; margin-top: var(--qg-spacing-16); }
+  .item { display: grid; gap: var(--qg-spacing-4); padding: var(--qg-spacing-14) 0; border-bottom: 1px solid var(--qg-color-border-default); }
+  .used { display: inline-block; min-height: 24px; line-height: 24px; font-weight: 700; text-decoration: none; }
+  .item a { display: inline-block; min-height: 24px; line-height: 24px; }
+  .used:hover { text-decoration: underline; }
+</style>

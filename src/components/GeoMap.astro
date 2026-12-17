@@ -1,0 +1,208 @@
+---
+// Real map for Explore: MapLibre GL + OpenFreeMap vector tiles (free, no key, © OpenStreetMap contributors).
+// Progressive: the SchematicMap underneath stays the picture until the tiles have loaded. If WebGL, the script
+// or the tile server fails, the visitor keeps the schematic and nothing breaks.
+// Pins are the same navy pills as the schematic (data-pin = site number), so the page script selects them the
+// same way. Nearby places are unnumbered rings. The library loads only on pages that use this component.
+interface Pt { lat: number; lng: number }
+interface Props {
+  /** part = index of the part of the day (Morning, Midday…); the map shows one part at a time. */
+  pins: (Pt & { n: number; label: string; part: number })[];
+  extras?: (Pt & { label: string })[];
+  class?: string;
+}
+const { pins, extras = [], class: className } = Astro.props;
+const STYLE = 'https://tiles.openfreemap.org/styles/positron';
+---
+
+<div
+  class:list={['gmap', className]}
+  data-geomap
+  data-style={STYLE}
+  data-pins={JSON.stringify(pins)}
+  data-extras={JSON.stringify(extras)}
+  aria-hidden="true"
+>
+  <span class="glegend">
+    <span><i class="gpin mini">1</i>On the route, in order</span>
+    {extras.length > 0 && <span><i class="gring mini"></i>More places, not on the route</span>}
+  </span>
+</div>
+
+<script>
+  type Pin = { n: number; lat: number; lng: number; label: string; part: number };
+  type Extra = { lat: number; lng: number; label: string };
+
+  const el = document.querySelector<HTMLElement>('[data-geomap]');
+  const canWebGL = (() => {
+    try {
+      return !!document.createElement('canvas').getContext('webgl2');
+    } catch {
+      return false;
+    }
+  })();
+  if (el && canWebGL) init(el).catch(() => el.remove());
+
+  async function init(el: HTMLElement) {
+    const [{ default: maplibregl }] = await Promise.all([import('maplibre-gl'), import('maplibre-gl/dist/maplibre-gl.css')]);
+    const pins: Pin[] = JSON.parse(el.dataset.pins ?? '[]');
+    const extras: Extra[] = JSON.parse(el.dataset.extras ?? '[]');
+    if (pins.length === 0) return el.remove();
+    const app = el.closest<HTMLElement>('[data-explore]');
+    const holder = el.closest<HTMLElement>('.xmap');
+
+    // The whole walk at once packs the old-town pins together, so the map shows the part of the day
+    // the visitor is in (Morning in the old town, Midday in El Born…). "−" still zooms out to everything.
+    const padding = matchMedia('(max-width: 900px)').matches ? { top: 84, right: 60, bottom: 48, left: 32 } : { top: 64, right: 72, bottom: 72, left: 56 };
+    const partOf = (n: number) => pins.find((p) => p.n === n)?.part ?? 0;
+    const partBounds = (part: number) => {
+      const b = new maplibregl.LngLatBounds();
+      pins.filter((p) => p.part === part).forEach((p) => b.extend([p.lng, p.lat]));
+      return b;
+    };
+    const start = Number(app?.dataset.selected ?? 1);
+    let shownPart = partOf(start);
+    const map = new maplibregl.Map({
+      container: el,
+      style: el.dataset.style!,
+      bounds: partBounds(shownPart),
+      fitBoundsOptions: { padding, maxZoom: 16.5 },
+      attributionControl: { compact: true },
+      // On phones one finger scrolls the page; two fingers move the map.
+      cooperativeGestures: matchMedia('(pointer: coarse)').matches,
+      maxZoom: 18,
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    // Location stays in the browser: MapLibre asks the browser, nothing is sent to us.
+    map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), 'top-right');
+
+    let loaded = false;
+    // Until the style has loaded, any error means "no real map": keep the schematic.
+    map.on('error', () => {
+      if (loaded) return;
+      map.remove();
+      el.remove();
+    });
+    // No map after 15 s (slow or blocked tiles): give up quietly and keep the schematic.
+    const giveUp = setTimeout(() => {
+      if (loaded) return;
+      map.remove();
+      el.remove();
+    }, 15000);
+    map.on('load', () => {
+      clearTimeout(giveUp);
+      loaded = true;
+      restyle(map);
+      holder?.classList.add('geo-on');
+      el.classList.add('ready');
+    });
+
+    extras.forEach((x) => {
+      const ring = document.createElement('span');
+      ring.className = 'gring';
+      ring.title = x.label;
+      new maplibregl.Marker({ element: ring }).setLngLat([x.lng, x.lat]).addTo(map);
+    });
+    const markers = pins.map((p) => {
+      const pin = document.createElement('span');
+      pin.className = 'gpin';
+      pin.dataset.pin = String(p.n);
+      pin.title = p.label;
+      pin.textContent = String(p.n);
+      return { p, pin, marker: new maplibregl.Marker({ element: pin }).setLngLat([p.lng, p.lat]).addTo(map) };
+    });
+
+    // Same selection as the list and the carousel: the page sets data-selected and fires qg:select.
+    const show = (n: number, move: boolean) => {
+      markers.forEach(({ p, pin }) => {
+        pin.classList.toggle('selected', p.n === n);
+        pin.classList.toggle('visited', p.n < n);
+      });
+      const m = markers.find((x) => x.p.n === n);
+      if (!move || !m || !loaded) return;
+      // Another part of the day: frame that part. Same part: just keep the chosen pin in view.
+      if (m.p.part !== shownPart) {
+        shownPart = m.p.part;
+        map.once('moveend', () => declutter(m.p));
+        map.fitBounds(partBounds(shownPart), { padding, maxZoom: 16.5, duration: 800 });
+      } else if (!map.getBounds().contains([m.p.lng, m.p.lat])) {
+        map.once('moveend', () => declutter(m.p));
+        map.easeTo({ center: [m.p.lng, m.p.lat], duration: 600 });
+      } else declutter(m.p);
+    };
+    // Sites a few dozen meters apart (Cathedral, Plaça del Rei, Temple of Augustus) still touch at the part's
+    // zoom: when the chosen pin has a neighbor that close, zoom in around it.
+    const declutter = (p: Pin) => {
+      const at = map.project([p.lng, p.lat]);
+      const crowded = pins.some((q) => q.n !== p.n && map.project([q.lng, q.lat]).dist(at) < 34);
+      if (crowded && map.getZoom() < 17.5) map.easeTo({ center: [p.lng, p.lat], zoom: Math.min(map.getZoom() + 1, 17.5), duration: 500 });
+    };
+    show(start, false);
+    app?.addEventListener('qg:select', (e) => show((e as CustomEvent<number>).detail, true));
+    // "Show both on the map": frame the current Site and the next one, and mark the next pin.
+    app?.addEventListener('qg:pair', (e) => {
+      const [a, b] = (e as CustomEvent<[number, number]>).detail;
+      markers.forEach(({ p, pin }) => pin.classList.toggle('next', p.n === b));
+      const two = pins.filter((p) => p.n === a || p.n === b);
+      if (!loaded || two.length < 2) return;
+      const bounds = new maplibregl.LngLatBounds();
+      two.forEach((p) => bounds.extend([p.lng, p.lat]));
+      map.fitBounds(bounds, { padding, maxZoom: 17, duration: 800 });
+    });
+  }
+
+  // Positron in QuickGuide colors: land, sea and parks from the design tokens.
+  function restyle(map: import('maplibre-gl').Map) {
+    const css = getComputedStyle(document.documentElement);
+    const land = css.getPropertyValue('--qg-color-map-land').trim();
+    const sea = css.getPropertyValue('--qg-color-map-sea').trim();
+    const park = css.getPropertyValue('--qg-color-map-park').trim();
+    for (const layer of map.getStyle().layers ?? []) {
+      try {
+        // City and country names sit under the pins, and road shields (B-10) add noise: hide them.
+        if (layer.type === 'symbol' && /shield|^label_(city|town|state|country)/.test(layer.id)) {
+          map.setLayoutProperty(layer.id, 'visibility', 'none');
+          continue;
+        }
+        if (layer.type === 'background' && land) map.setPaintProperty(layer.id, 'background-color', land);
+        else if (layer.type === 'fill' && /water|ocean/.test(layer.id) && sea) map.setPaintProperty(layer.id, 'fill-color', sea);
+        else if (layer.type === 'fill' && /park|wood|grass|forest|garden/.test(layer.id) && park) map.setPaintProperty(layer.id, 'fill-color', park);
+      } catch {
+        /* a layer that can't take the color keeps the style's own */
+      }
+    }
+  }
+</script>
+
+<style is:global>
+  /* Two classes: MapLibre's own CSS sets .maplibregl-map { position: relative }, which would collapse the box. */
+  .gmap, .gmap.maplibregl-map { position: absolute; inset: 0; visibility: hidden; }
+  .gmap.ready, .gmap.maplibregl-map.ready { visibility: visible; }
+  .gmap .gpin {
+    min-width: 30px; height: 22px; padding: 0 8px; border-radius: 999px; cursor: pointer;
+    display: inline-grid; place-items: center;
+    background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); border: 1.5px solid var(--qg-color-bg-page);
+    font: 600 11px/1 var(--qg-font-body, inherit);
+  }
+  .gmap .gpin.visited { background: var(--qg-color-bg-page); color: var(--qg-color-text-secondary); border-color: var(--qg-color-border-strong); }
+  .gmap .gpin.selected { background: var(--qg-color-accent-sun); color: var(--qg-color-text-inverse); z-index: 2; box-shadow: 0 0 0 3px rgba(240, 89, 43, 0.25); }
+  .gmap .gpin.next:not(.selected) { box-shadow: 0 0 0 3px var(--qg-color-accent-sun); }
+  .gmap .gring {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: radial-gradient(circle, var(--qg-color-bg-inverse) 0 3px, var(--qg-color-bg-page) 3.5px);
+    border: 2px solid var(--qg-color-bg-inverse);
+  }
+  .gmap .glegend {
+    position: absolute; left: 12px; bottom: 12px; z-index: 3; display: grid; gap: 5px; padding: 8px 10px; border-radius: 10px;
+    background: var(--qg-color-bg-page); box-shadow: 0 5px 16px rgba(20, 33, 61, 0.16); font-size: 11px; line-height: 1.3; pointer-events: none;
+  }
+  @media (max-width: 900px) {
+    /* On phones the legend covered pins; the list already says "Not on the route" for the rings. */
+    .gmap .glegend { display: none; }
+  }
+  .gmap .glegend > span { display: flex; align-items: center; gap: 7px; }
+  .gmap .gpin.mini { min-width: 16px; height: 16px; padding: 0 4px; font-size: 8px; font-style: normal; cursor: default; }
+  .gmap .gring.mini { width: 14px; height: 14px; display: inline-block; }
+  /* With the real map on, the schematic picture and its fake controls step back. */
+  .geo-on > :not(.gmap) { visibility: hidden; }
+</style>

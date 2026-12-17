@@ -1,0 +1,57 @@
+---
+// Inspiration collage, Figma template bento-4a (claude/quickguide-content-model.md): A main story or list
+// (Tile / Photo L), B a list or story (Tile / Split), C a tip (Tile / Tip), D an audio tile (Tile / Audio).
+// Used on Home (V2 · D1 Inspiration 297:2075) and at the top of /inspirations (D7).
+import InspirationTile from './InspirationTile.astro';
+import type { InspirationCard } from '../lib/data';
+
+interface Props { items: InspirationCard[]; class?: string; level?: 'h2' | 'h3' }
+const { items, class: className, level = 'h3' } = Astro.props;
+const withPhoto = (i: InspirationCard) => !!i.photo && !!i.href;
+const A = items.find((i) => i.main && withPhoto(i)) ?? items.find((i) => i.type === 'story' && withPhoto(i)) ?? items.find(withPhoto);
+const B = items.find((i) => i !== A && i.type === 'list' && withPhoto(i)) ?? items.find((i) => i !== A && withPhoto(i));
+const C = items.find((i) => i.type === 'tip');
+const D = items.find((i) => i.type === 'audio');
+---
+
+{
+  A && (
+    <div class:list={['bento', className]} data-c={A.cityId}>
+      <InspirationTile item={A} variant="photo-L" as={level} class="b-a" />
+      <div class="b-right">
+        {B && <InspirationTile item={B} variant="split" as={level} />}
+        <div class="b-row">
+          {C && <InspirationTile item={C} variant="tip" />}
+          {D && <InspirationTile item={D} variant="audio" />}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .bento { display: grid; grid-template-columns: minmax(0, 628fr) minmax(0, 636fr); gap: var(--qg-spacing-16); }
+  .bento :global(.b-a) { min-height: 560px; }
+  .b-right { display: grid; grid-template-rows: 272px 272px; gap: var(--qg-spacing-16); }
+  .b-row { display: grid; grid-template-columns: 318fr 302fr; gap: var(--qg-spacing-16); }
+  .b-right :global(.split .split-photo) { width: 280px; }
+  .b-row > :global(*) { min-height: 0; height: 100%; }
+  @media (max-width: 1100px) {
+    .bento { grid-template-columns: 1fr; }
+    .b-right { grid-template-rows: auto 240px; }
+  }
+  @media (max-width: 720px) {
+    .bento { display: flex; flex-direction: column; gap: var(--qg-spacing-12); }
+    .bento :global(.b-a) { min-height: 400px; }
+    .b-right :global(.split) { flex-direction: row; min-height: 113px; }
+    .b-right :global(.split .split-photo) { width: 112px; height: auto; }
+    .b-right :global(.split .t-body) { display: none; }
+    .b-right :global(.split .split-text) { padding: var(--qg-spacing-14); gap: var(--qg-spacing-6); }
+    .b-right :global(.split .t-title) { font-size: 16px; }
+    .b-right { display: flex; flex-direction: column-reverse; gap: var(--qg-spacing-12); }
+    .b-row { gap: var(--qg-spacing-12); grid-template-columns: 177fr 169fr; }
+    .b-row > :global(*) { min-height: 210px; }
+    .b-row :global(.tip-text), .b-row :global(.audio-title) { font-size: 15px; line-height: 1.25; }
+    .b-row :global(.tip), .b-row :global(.audio) { padding: var(--qg-spacing-14); }
+  }
+</style>

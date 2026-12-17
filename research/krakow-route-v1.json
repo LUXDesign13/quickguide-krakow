@@ -1,0 +1,1755 @@
+{
+  "city": "krakow",
+  "variant": "one-day",
+  "status": "proposal-v1",
+  "checked": "2026-10-31",
+  "title": "One day · the classics",
+  "method": {
+    "demand": "16 one-day pages opened on 2026-10-31 (queries: one day in Krakow, Krakow itinerary 1 day, 24 hours in Krakow, Krakow walking tour self-guided). Each page opened and its sights listed. Excluded: Travel Supermarket and GuruWalk blog (3-day plans), a duplicate Runaway Ann page. No one-day page found from Lonely Planet, Rick Steves, Time Out or Visit Krakow (visitkrakow.com not reachable). AI assistants not queried.",
+    "competitors": "VoiceMap (3 Kraków tour pages), GPSmyCity (App Store listing), Rick Steves audio tours page, World City Trail, Questo, GuideXP app (App Store), WeGoTrip, GuruWalk free tour listing: opened 2026-10-31. Votura: no Kraków product found in search.",
+    "travelers": "Fodor's thread (undated), Head for Points forum (June 2023), Earth Trekkers (updated 2025-12-28), plus visitor advice inside the 16 pages. reddit.com not on the allowlist; Tripadvisor forum pages did not surface. No Reddit claims made. Paraphrased; no quotes, no ratings.",
+    "facts": "Official pages opened where hours set the order: mariacki.com (3 pages), wawel.krakow.pl (what-to-see, FAQ, visitor policies, Dragon's Den, Free November 2025), muzeumkrakowa.pl (Schindler, Rynek Underground, Old Synagogue, Barbican, Eagle Pharmacy), maius.uj.edu.pl (visiting, clock), gwzkrakow.pl (synagogues, cemeteries). katedra-wawelska.pl and visitkrakow.com not reachable; wawel.krakow.pl home page loops between https and http.",
+    "legs": "Approximate coordinates placed by hand. Straight line x 1.25 for direct legs, sum of waypoint segments x 1.1 where the street bends (Royal Route, Wawel ramp, river path), 75 m/min. No map tool; all legs status estimate, to check on OSM before writing."
+  },
+  "userDecisions": [],
+  "startAndDirection": {
+    "start": "Barbican, north edge of the Old Town, 8:30 (≈ 8 min walk from Kraków Główny station, estimate)",
+    "end": "Schindler's Factory, Lipowa 4, Zabłocie, ≈ 17:30; dinner in Kazimierz (≈ 22 min walk) or Podgórze",
+    "direction": "North to south: the Royal Route to Wawel in the morning, back to the Main Square for noon, then Kazimierz and across the river to Podgórze",
+    "why": [
+      "The Royal Route runs from Florian Gate to Wawel; walking it in that direction tells the city's story in order, and the square is empty before 9:00.",
+      "Wawel Cathedral opens at 9:00 Mon–Sat (secondary source, to-recheck) and the castle exhibitions at 9:00 Tue–Sun (verified). Pages and forums agree: go early, tickets are limited.",
+      "St Mary's opens to tourists at 11:30 and the Veit Stoss altar opens at 11:50 Mon–Sat (verified). The bugle call is played every hour (verified); being on the square at 12:00 joins both.",
+      "Schindler's Factory is open until 20:00 Tue–Sun, last entry 18:30 (verified). It is the only long visit that works late in the day, so Podgórze goes last.",
+      "Kazimierz sits between the Old Town and Podgórze. Lunch at Plac Nowy (7 of 16 pages) falls on the way.",
+      "The Collegium Maius courtyard is open daily 9:00–18:00 (verified) and its clock figures parade every two hours (secondary, to-recheck), so 12:35–13:05 can catch the 13:00 parade."
+    ],
+    "rejected": [
+      {
+        "option": "Old Town first, then Wawel (most pages: Rynek in the morning, Wawel late morning)",
+        "why": "Puts the square before 11:30, when St Mary's is still closed to tourists, and Wawel at its busiest. The altar and the noon call would need a return trip."
+      },
+      {
+        "option": "Kazimierz and Schindler's Factory in the morning (Solosophie order)",
+        "why": "Works on Sunday and Monday (kept as the reverse variant), but on other days it leaves the Old Town and Wawel for the afternoon, when Wawel tickets may be gone."
+      },
+      {
+        "option": "End in Kazimierz without Podgórze",
+        "why": "9 of 16 pages include Schindler's Factory and its late hours fit. Kept as the first-Tuesday variant and as a user decision."
+      }
+    ]
+  },
+  "demandSources": [
+    {
+      "id": "treksplorer",
+      "title": "24 Hours in Krakow, Poland: Itinerary & Where to Go in One Day (Treksplorer)",
+      "url": "https://www.treksplorer.com/24-hours-in-krakow-culture/",
+      "date": "updated 2025-08-04"
+    },
+    {
+      "id": "solosophie",
+      "title": "One day in Krakow (Solosophie)",
+      "url": "https://www.solosophie.com/one-day-in-krakow/",
+      "date": "updated 2026-04-14"
+    },
+    {
+      "id": "runawayann",
+      "title": "Krakow in One Day: A Walkable City Itinerary (Runaway Ann)",
+      "url": "https://runawayann.com/1-day-krakow-itinerary/",
+      "date": "2026-01-30"
+    },
+    {
+      "id": "jetsettingfools",
+      "title": "Old Town Krakow Walking Tour, Self-Guided (Jetsetting Fools)",
+      "url": "https://jetsettingfools.com/old-town-krakow-walking-tour-self-guided/",
+      "date": "modified 2026-02-09"
+    },
+    {
+      "id": "culturetrip",
+      "title": "How to Spend 24 Hours in Krakow (Culture Trip)",
+      "url": "https://theculturetrip.com/europe/poland/articles/how-to-spend-24-hours-in-krakow",
+      "date": "undated (images 2017)"
+    },
+    {
+      "id": "inyourpocket",
+      "title": "Kraków in 24hrs | Kraków in 3 days (In Your Pocket)",
+      "url": "https://inyourpocket.com/poland/krakow/articles/krakow-in-24hrs-krakow-in-3-days",
+      "date": "modified 2023-01-18"
+    },
+    {
+      "id": "meininger",
+      "title": "How to spend 24 hours in Kraków (Meininger Hotels blog)",
+      "url": "https://www.meininger-hotels.com/blog/en/krakow-in-24-hours/",
+      "date": "modified 2025-10-02"
+    },
+    {
+      "id": "hellocracow",
+      "title": "What to See in Krakow in 24 Hours (Hello Cracow)",
+      "url": "https://www.hellocracow.com/what-to-see-in-krakow-in-24-hours",
+      "date": "2025-10-15"
+    },
+    {
+      "id": "surfingtheplanet",
+      "title": "Things to do in Krakow in one day (Surfing the Planet)",
+      "url": "https://www.surfingtheplanet.com/en/things-do-krakow-one-day/",
+      "date": "modified 2024-04-17"
+    },
+    {
+      "id": "escooters",
+      "title": "Krakow in one day: a complete sightseeing plan (escooters.krakow.pl, rental company blog)",
+      "url": "https://escooters.krakow.pl/en/krakow-in-one-day-a-complete-sightseeing-plan-and-the-most-interesting-tour-of-the-capital-of-kings/",
+      "date": "modified 2026-05-15"
+    },
+    {
+      "id": "hellotickets",
+      "title": "Things to Do in Krakow in 1 Day (Hellotickets, reseller)",
+      "url": "https://www.hellotickets.com/poland/krakow/1-day-krakow/sc-153-2453",
+      "date": "undated"
+    },
+    {
+      "id": "viator",
+      "title": "How to Spend 1 Day in Krakow (Viator blog, reseller)",
+      "url": "https://avionero.partner.viator.com/blog/Krakow/d529/How-to-Spend-1-Day-in-Krakow/i26633",
+      "date": "undated"
+    },
+    {
+      "id": "grandpl",
+      "title": "Krakow in one day: the ultimate walking guide (grandpl.com)",
+      "url": "https://grandpl.com/en/greece/article/krakow-in-one-day-the-ultimate-walking-guide/",
+      "date": "undated (2026)"
+    },
+    {
+      "id": "rejsy",
+      "title": "What to See in Kraków in One Day? (rejsy.krakow.pl, river cruise company)",
+      "url": "https://rejsy.krakow.pl/?p=11011",
+      "date": "2025-02-15"
+    },
+    {
+      "id": "wordcamp",
+      "title": "One-day walking tour of Kraków (WordCamp Europe 2026)",
+      "url": "https://europe.wordcamp.org/2026/one-day-walking-tour/",
+      "date": "modified 2026-04-22"
+    },
+    {
+      "id": "tripmydream",
+      "title": "Krakow: what to see in one day (Tripmydream)",
+      "url": "https://en.tripmydream.com/media/travelideas/krakow-what-to-see",
+      "date": "2025-07-03"
+    }
+  ],
+  "demand": [
+    {
+      "sight": "Main Market Square",
+      "count": 16,
+      "of": 16,
+      "inRoute": "core, outside, noon"
+    },
+    {
+      "sight": "Cloth Hall",
+      "count": 16,
+      "of": 16,
+      "inRoute": "core, through the arcade"
+    },
+    {
+      "sight": "Wawel Castle (any part)",
+      "count": 16,
+      "of": 16,
+      "inRoute": "core, inside: one exhibition + courtyard (3 pages outside or courtyard only)"
+    },
+    {
+      "sight": "St Mary's Basilica",
+      "count": 14,
+      "of": 16,
+      "inRoute": "core, inside at 11:50"
+    },
+    {
+      "sight": "Kazimierz (district)",
+      "count": 14,
+      "of": 16,
+      "inRoute": "core: Plac Nowy, Szeroka Street"
+    },
+    {
+      "sight": "Wawel Cathedral",
+      "count": 11,
+      "of": 16,
+      "inRoute": "core, inside"
+    },
+    {
+      "sight": "Hejnał (bugle call) named in the plan",
+      "count": 10,
+      "of": 16,
+      "inRoute": "core moment at 12:00 in main-market-square"
+    },
+    {
+      "sight": "Schindler's Factory",
+      "count": 9,
+      "of": 16,
+      "inRoute": "core, inside (2 pages optional, 1 outside only)"
+    },
+    {
+      "sight": "Wawel Dragon statue or Dragon's Den",
+      "count": 9,
+      "of": 16,
+      "inRoute": "core, statue; Den seasonal detour"
+    },
+    {
+      "sight": "Plac Nowy",
+      "count": 7,
+      "of": 16,
+      "inRoute": "core + lunch"
+    },
+    {
+      "sight": "Vistula boulevards / riverbank",
+      "count": 7,
+      "of": 16,
+      "inRoute": "on legs (dragon, footbridge)"
+    },
+    {
+      "sight": "Old Synagogue",
+      "count": 6,
+      "of": 16,
+      "inRoute": "core, outside; inside optional"
+    },
+    {
+      "sight": "Remuh Synagogue and cemetery",
+      "count": 6,
+      "of": 16,
+      "inRoute": "optional"
+    },
+    {
+      "sight": "Florian Gate / Barbican / Floriańska",
+      "count": 5,
+      "of": 16,
+      "inRoute": "core, start"
+    },
+    {
+      "sight": "Town Hall Tower",
+      "count": 5,
+      "of": 16,
+      "inRoute": "detour"
+    },
+    {
+      "sight": "Rynek Underground",
+      "count": 5,
+      "of": 16,
+      "inRoute": "detour"
+    },
+    {
+      "sight": "Planty",
+      "count": 5,
+      "of": 16,
+      "inRoute": "on legs"
+    },
+    {
+      "sight": "Czartoryski Museum / Lady with an Ermine",
+      "count": 4,
+      "of": 16,
+      "inRoute": "not in walk; nearby"
+    },
+    {
+      "sight": "Grodzka Street / Sts Peter and Paul",
+      "count": 4,
+      "of": 16,
+      "inRoute": "on the first leg"
+    },
+    {
+      "sight": "Royal Route (named)",
+      "count": 4,
+      "of": 16,
+      "inRoute": "the morning leg follows it"
+    },
+    {
+      "sight": "Szeroka Street",
+      "count": 4,
+      "of": 16,
+      "inRoute": "inside Site old-synagogue"
+    },
+    {
+      "sight": "National Museum main building",
+      "count": 3,
+      "of": 16,
+      "inRoute": "not in walk"
+    },
+    {
+      "sight": "Father Bernatek footbridge",
+      "count": 3,
+      "of": 16,
+      "inRoute": "on the leg to Podgórze"
+    },
+    {
+      "sight": "Krakus Mound",
+      "count": 3,
+      "of": 16,
+      "inRoute": "summer detour"
+    },
+    {
+      "sight": "Kanonicza Street",
+      "count": 2,
+      "of": 16,
+      "inRoute": "optional, niche"
+    },
+    {
+      "sight": "St Francis Basilica",
+      "count": 2,
+      "of": 16,
+      "inRoute": "optional, niche"
+    },
+    {
+      "sight": "Ghetto Heroes Square",
+      "count": 2,
+      "of": 16,
+      "inRoute": "core (link to Schindler, memorial)"
+    },
+    {
+      "sight": "Tempel Synagogue",
+      "count": 2,
+      "of": 16,
+      "inRoute": "nearby"
+    },
+    {
+      "sight": "St Andrew's, St Adalbert's, Mickiewicz monument, MOCAK, milk bar, free walking tour",
+      "count": 2,
+      "of": 16,
+      "inRoute": "nearby / on legs / not in walk"
+    },
+    {
+      "sight": "Wieliczka Salt Mine (in the day plan)",
+      "count": 1,
+      "of": 16,
+      "inRoute": "notInWalk (day trip)"
+    },
+    {
+      "sight": "Kościuszko Mound, Skałka, Kupa Synagogue, Sandomierska Tower",
+      "count": 1,
+      "of": 16,
+      "inRoute": "not in walk"
+    },
+    {
+      "sight": "Collegium Maius, Eagle Pharmacy, ghetto wall, Corpus Christi",
+      "count": 0,
+      "of": 16,
+      "inRoute": "niche / detours"
+    }
+  ],
+  "totals": {
+    "duration": "≈ 9 h (8:30–17:30), with a 45-min lunch; dinner after",
+    "sites": 15,
+    "core": 11,
+    "optional": 4,
+    "detours": "Rynek Underground (+≈ 75–90 min), Town Hall Tower (+≈ 20), St Mary's Bugle Tower (summer, +≈ 30), Dragon's Den (until Oct 31), Eagle Pharmacy (+≈ 25), ghetto wall (+≈ 12), Galicia Jewish Museum (+≈ 45), Corpus Christi Basilica (+≈ 10), Krakus Mound (summer, +≈ 40)",
+    "distance": {
+      "value": "≈ 8.9 km on foot: ≈ 8.2 km between Sites + ≈ 0.2 km along Kanonicza Street + ≈ 0.5 km inside Wawel and the museum; + ≈ 1.6 km back to Kazimierz for dinner",
+      "source": null,
+      "checked": "2026-10-31",
+      "status": "estimate",
+      "note": "sum of leg estimates; not walked; close to Barcelona and Rome (≈ 8 km), shorter than London (≈ 11.7 km)"
+    },
+    "walkingTime": {
+      "value": "≈ 109 min moving between Sites; + ≈ 22 min to dinner",
+      "source": null,
+      "checked": "2026-10-31",
+      "status": "estimate",
+      "note": "sum of leg estimates"
+    },
+    "longestLeg": "collegium-maius → plac-nowy, ≈ 21 min (tram possible, to-recheck)",
+    "transit": "None needed. Optional trams on the two longest legs (Old Town → Kazimierz, Zabłocie → Kazimierz); lines not checked.",
+    "tickets": {
+      "core": "≈ 163 PLN = Wawel castle exhibition 57 PLN (State Rooms or Royal Private Apartments, verified) + Wawel Cathedral 26 PLN (secondary, to-recheck) + St Mary's 20 PLN (verified) + Schindler's Factory 60 PLN (verified)",
+      "max": "≈ 270+ PLN with Old Synagogue 22 (verified), Remuh donation 10–20 (verified), Rynek Underground 45 (verified), Town Hall Tower 22 (verified); Collegium Maius museum 17 (verified) if you go in",
+      "note": "Free on the walk: Royal Route, Wawel courtyard, dragon, Main Square and bugle call, Cloth Hall arcade, Collegium Maius courtyard, Kazimierz streets, Ghetto Heroes Square. Free days: Wawel selected exhibitions Monday, Old Synagogue Monday, Town Hall Tower Monday, Eagle Pharmacy Wednesday, Collegium Maius unguided Wednesday 13:30–17:00, Rynek Underground Tuesday (to-recheck). Prices in PLN; no euro conversion in copy."
+    },
+    "insideTime": "≈ 3 h 40 min inside: cathedral 40 min, castle 60 min, St Mary's 20 min, Schindler's Factory 1 h 45 min (+ Remuh 20 min optional)",
+    "bookings": [
+      "Wawel castle exhibition: online at bilety.wawel.krakow.pl, sales open a month ahead (verified); entry ≈ 9:50",
+      "Schindler's Factory: timed online ticket, sales open 90 days ahead, close 6 h before; enter within 15 min of the time; bring original ID for personal tickets (verified). Book ≈ 15:45",
+      "St Mary's: ticket on the day (no booking needed for the church; tower same-day only, closed Nov–Apr)"
+    ],
+    "legsTable": [
+      {
+        "from": "start (Kraków Główny station, optional)",
+        "distanceM": 600,
+        "minutes": 8
+      },
+      {
+        "from": "florian-gate-and-barbican",
+        "distanceM": 1200,
+        "minutes": 16
+      },
+      {
+        "from": "kanonicza-street",
+        "distanceM": 280,
+        "minutes": 4
+      },
+      {
+        "from": "wawel-cathedral",
+        "distanceM": 80,
+        "minutes": 1
+      },
+      {
+        "from": "wawel-castle",
+        "distanceM": 960,
+        "minutes": 13
+      },
+      {
+        "from": "wawel-dragon-statue",
+        "distanceM": 870,
+        "minutes": 12
+      },
+      {
+        "from": "st-francis-basilica",
+        "distanceM": 450,
+        "minutes": 6
+      },
+      {
+        "from": "st-marys-basilica",
+        "distanceM": 120,
+        "minutes": 1
+      },
+      {
+        "from": "main-market-square",
+        "distanceM": 110,
+        "minutes": 1
+      },
+      {
+        "from": "cloth-hall",
+        "distanceM": 240,
+        "minutes": 3
+      },
+      {
+        "from": "collegium-maius",
+        "distanceM": 1540,
+        "minutes": 21
+      },
+      {
+        "from": "plac-nowy",
+        "distanceM": 430,
+        "minutes": 6
+      },
+      {
+        "from": "remuh-synagogue",
+        "distanceM": 320,
+        "minutes": 4
+      },
+      {
+        "from": "old-synagogue",
+        "distanceM": 1000,
+        "minutes": 13
+      },
+      {
+        "from": "ghetto-heroes-square",
+        "distanceM": 600,
+        "minutes": 8
+      },
+      {
+        "from": "schindlers-factory (to Kazimierz for dinner)",
+        "distanceM": 1600,
+        "minutes": 22
+      }
+    ]
+  },
+  "parts": [
+    {
+      "name": "Early morning · The Royal Route",
+      "window": "8:30–9:05",
+      "plan": "Start at the Barbican and walk the old coronation route south: Florian Gate, Floriańska Street, a quiet Main Market Square, Grodzka Street, then Kanonicza Street to the foot of Wawel Hill.",
+      "stops": [
+        {
+          "order": 1,
+          "site": "florian-gate-and-barbican",
+          "priority": "core",
+          "visit": "outside",
+          "note": "Outside · free · 10 min · start of the Royal Route",
+          "plannedTime": "8:30–8:40",
+          "proposedSlug": "florian-gate-and-barbican",
+          "siteData": {
+            "name": "Florian Gate and Barbican",
+            "officialName": "Brama Floriańska i Barbakan",
+            "area": "Old Town, north edge (Planty)",
+            "visit": "outside",
+            "officialUrl": "https://muzeumkrakowa.pl/en/branches/barbican",
+            "whyGo": "The last stretch of the medieval walls: a round brick barbican and the gate where royal processions entered the city.",
+            "skipIf": "Skip the Barbican museum on this day: it opens after you have left, and the outside tells the story.",
+            "geoApprox": {
+              "lat": 50.0653,
+              "lng": 19.9416
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 16 min walk",
+            "minutes": {
+              "value": "16",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "1200",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Walk through Florian Gate and down Floriańska Street to the square. Cross it past St Mary's two towers. Leave by the south corner into Grodzka Street. Pass the stone apostles of Sts Peter and Paul. Turn into Kanonicza Street."
+          }
+        },
+        {
+          "order": 2,
+          "site": "kanonicza-street",
+          "priority": "optional",
+          "visit": "outside",
+          "note": "Outside · free · niche · 5 min · the street ends at Wawel",
+          "plannedTime": "8:56–9:00",
+          "proposedSlug": "kanonicza-street",
+          "siteData": {
+            "name": "Kanonicza Street",
+            "officialName": "ulica Kanonicza",
+            "area": "Old Town, below Wawel",
+            "visit": "outside",
+            "officialUrl": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/ulica-kanonicza",
+            "whyGo": "A short, quiet street of canons' houses with old portals. It runs straight to the Wawel ramp, so it costs no extra time.",
+            "skipIf": "Skip it only if you are late for Wawel: Grodzka Street gets you there too.",
+            "geoApprox": {
+              "lat": 50.0561,
+              "lng": 19.9376
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 4 min walk",
+            "minutes": {
+              "value": "4",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "280",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "At the end of the street, climb the ramp onto Wawel Hill. Go through the gate and head for the cathedral's dark green domes."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Morning · Wawel Hill",
+      "window": "9:05–11:10",
+      "plan": "The cathedral right after it opens, one castle exhibition booked online, the arcaded courtyard, then down to the river and the bronze dragon.",
+      "stops": [
+        {
+          "order": 3,
+          "site": "wawel-cathedral",
+          "priority": "core",
+          "visit": "inside",
+          "note": "Inside · from 9:00 Mon–Sat · ≈ 40 min · royal tombs and Sigismund Bell",
+          "plannedTime": "9:05–9:45",
+          "proposedSlug": "wawel-cathedral",
+          "siteData": {
+            "name": "Wawel Cathedral",
+            "officialName": "Archikatedra św. Stanisława i św. Wacława na Wawelu",
+            "area": "Wawel Hill",
+            "visit": "inside",
+            "officialUrl": "https://www.katedra-wawelska.pl/en",
+            "whyGo": "Polish kings were crowned and buried here. Climb to the Sigismund Bell, then go down to the royal crypts.",
+            "skipIf": "Skip the inside on Sunday morning: tourist visits start at 12:30 (to-recheck).",
+            "geoApprox": {
+              "lat": 50.0545,
+              "lng": 19.9353
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 1 min walk",
+            "minutes": {
+              "value": "1",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "80",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Walk across the hilltop to the castle gate beside the cathedral. The arcaded courtyard is straight through."
+          }
+        },
+        {
+          "order": 4,
+          "site": "wawel-castle",
+          "priority": "core",
+          "visit": "inside",
+          "note": "Inside · one exhibition (≈ 60 min) + Arcaded Courtyard · book online",
+          "plannedTime": "9:50–10:50",
+          "proposedSlug": "wawel-castle",
+          "siteData": {
+            "name": "Wawel Royal Castle",
+            "officialName": "Zamek Królewski na Wawelu",
+            "area": "Wawel Hill",
+            "visit": "inside",
+            "officialUrl": "https://wawel.krakow.pl/en",
+            "whyGo": "The royal residence of Poland for five centuries. The arcaded courtyard is free; one exhibition shows the state rooms or the royal apartments.",
+            "skipIf": "Skip the inside if you have seen many palaces: the courtyard and the cathedral carry the visit.",
+            "geoApprox": {
+              "lat": 50.054,
+              "lng": 19.9357
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 13 min walk (Dragon's Den shortcut only until Oct 31)",
+            "minutes": {
+              "value": "13",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "960",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Leave by the ramp you came up. At its foot, walk down to the river. Follow the riverside path west under the castle walls to the bronze dragon."
+          }
+        },
+        {
+          "order": 5,
+          "site": "wawel-dragon-statue",
+          "priority": "core",
+          "visit": "outside",
+          "note": "Outside · free · 5 min · fire not guaranteed",
+          "plannedTime": "11:03–11:08",
+          "proposedSlug": "wawel-dragon-statue",
+          "siteData": {
+            "name": "Wawel Dragon statue",
+            "officialName": "Smok Wawelski",
+            "area": "Vistula bank below Wawel",
+            "visit": "outside",
+            "officialUrl": "https://wawel.krakow.pl/en/what-to-see/dragons-den",
+            "whyGo": "A bronze dragon for the city's best-known legend, at the mouth of the cave where the legend says it lived. It is gas-fired and sometimes breathes flame.",
+            "skipIf": "Skip it if you are behind schedule: the noon slot at St Mary's matters more.",
+            "geoApprox": {
+              "lat": 50.0531,
+              "lng": 19.933
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 12 min walk",
+            "minutes": {
+              "value": "12",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "870",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Walk north along the riverside road, then up into the Planty park. Follow the park to the Franciscan church on its square."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Midday · St Mary's and the Main Square",
+      "window": "11:10–13:05",
+      "plan": "A Wyspiański window on the way, then the opening of the Veit Stoss altar at 11:50 and the noon bugle call on the square. Cloth Hall and the university courtyard.",
+      "stops": [
+        {
+          "order": 6,
+          "site": "st-francis-basilica",
+          "priority": "optional",
+          "visit": "inside",
+          "note": "Inside · free (to-recheck) · niche · 10 min · Wyspiański stained glass",
+          "plannedTime": "11:20–11:30",
+          "proposedSlug": "st-francis-basilica",
+          "siteData": {
+            "name": "Basilica of St Francis of Assisi",
+            "officialName": "Bazylika św. Franciszka z Asyżu",
+            "area": "Old Town, Plac Wszystkich Świętych",
+            "visit": "inside",
+            "officialUrl": "https://krakow.pl/instcbi/15666/inst/84827/921/Kosciol-sw-Franciszka-z-Asyzu-Franciszkanow-Konwentualnych.html",
+            "whyGo": "Art nouveau walls and stained glass by Stanisław Wyspiański. Across the street is the Bishop's Palace window where Pope John Paul II spoke to crowds.",
+            "skipIf": "Skip it during Mass, or if you reach it after 11:30: keep the 11:50 altar opening.",
+            "geoApprox": {
+              "lat": 50.0589,
+              "lng": 19.936
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 6 min walk",
+            "minutes": {
+              "value": "6",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "450",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Walk along Grodzka Street back to the square. Cross to the brick church with two towers of different heights."
+          }
+        },
+        {
+          "order": 7,
+          "site": "st-marys-basilica",
+          "priority": "core",
+          "visit": "inside",
+          "note": "Inside · altar opens 11:50 Mon–Sat · 20 PLN",
+          "plannedTime": "11:36–11:58",
+          "proposedSlug": "st-marys-basilica",
+          "siteData": {
+            "name": "St Mary's Basilica",
+            "officialName": "Bazylika Mariacka (Kościół Wniebowzięcia NMP)",
+            "area": "Main Market Square",
+            "visit": "inside",
+            "officialUrl": "https://mariacki.com/en/",
+            "whyGo": "The carved wooden altar by Veit Stoss opens every weekday morning. The bugle call is played every hour from the taller tower.",
+            "skipIf": "Skip the inside on Sunday morning: tourist hours start at 14:00. Hear the bugle call from the square instead.",
+            "geoApprox": {
+              "lat": 50.0616,
+              "lng": 19.9397
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 1 min walk",
+            "minutes": {
+              "value": "1",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "120",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Step out the main door onto the square before 12:00. Stand where you can see the taller tower's top window."
+          }
+        },
+        {
+          "order": 8,
+          "site": "main-market-square",
+          "priority": "core",
+          "visit": "outside",
+          "note": "Outside · free · noon bugle call (hejnał) · 10 min",
+          "plannedTime": "12:00–12:10",
+          "proposedSlug": "main-market-square",
+          "siteData": {
+            "name": "Main Market Square",
+            "officialName": "Rynek Główny",
+            "area": "Old Town",
+            "visit": "outside",
+            "officialUrl": "https://www.krakow.pl/ccb_en/5774,artykul,the_main_market_square.html",
+            "whyGo": "The square laid out in 1257, with the Cloth Hall, the Town Hall Tower and the Mickiewicz statue. At noon the bugle call stops mid-note.",
+            "skipIf": "Skip lingering at the café terraces on the square if you are watching prices.",
+            "geoApprox": {
+              "lat": 50.0614,
+              "lng": 19.9384
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 1 min walk",
+            "minutes": {
+              "value": "1",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "110",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Walk to the long arcaded hall in the middle of the square."
+          }
+        },
+        {
+          "order": 9,
+          "site": "cloth-hall",
+          "priority": "core",
+          "visit": "outside",
+          "note": "Through the arcade · free · 20 min · Rynek Underground entrance here",
+          "plannedTime": "12:12–12:30",
+          "proposedSlug": "cloth-hall",
+          "siteData": {
+            "name": "Cloth Hall",
+            "officialName": "Sukiennice",
+            "area": "Main Market Square",
+            "visit": "outside",
+            "officialUrl": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+            "whyGo": "A Renaissance market hall where cloth was traded. Today stalls sell amber, wood carvings and lace under the arcades.",
+            "skipIf": "Skip the souvenir shopping if you plan to buy amber: compare prices elsewhere first.",
+            "geoApprox": {
+              "lat": 50.0617,
+              "lng": 19.9373
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 3 min walk",
+            "minutes": {
+              "value": "3",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "240",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Leave the square by its west side along St Anne's Street. The brick university building is at the first corner."
+          }
+        },
+        {
+          "order": 10,
+          "site": "collegium-maius",
+          "priority": "optional",
+          "visit": "outside",
+          "note": "Courtyard · free · niche · 25 min · clock figures parade (13:00 to-recheck)",
+          "plannedTime": "12:35–13:05",
+          "proposedSlug": "collegium-maius",
+          "siteData": {
+            "name": "Collegium Maius",
+            "officialName": "Collegium Maius Uniwersytetu Jagiellońskiego",
+            "area": "Old Town, Jagiellońska Street",
+            "visit": "outside",
+            "officialUrl": "https://maius.uj.edu.pl/en_gb/start",
+            "whyGo": "The oldest building of the Jagiellonian University, where Copernicus studied. A clock in the Gothic courtyard sends wooden figures past to old music.",
+            "skipIf": "Skip it on Sunday if the courtyard is busy with groups; the museum has no Sunday visits.",
+            "geoApprox": {
+              "lat": 50.0614,
+              "lng": 19.9337
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 21 min walk (tram possible, to-recheck)",
+            "minutes": {
+              "value": "21",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "1540",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Walk south through the Planty park to the foot of Wawel. Cross the wide Dietla street into Kazimierz. Follow Józefa Street to the round market hall on Plac Nowy."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Afternoon · Kazimierz",
+      "window": "13:05–15:00",
+      "plan": "Lunch at Plac Nowy, then the synagogues of Szeroka Street. Kazimierz was a separate town and, for centuries, the center of Jewish Kraków.",
+      "stops": [
+        {
+          "order": 11,
+          "site": "plac-nowy",
+          "priority": "core",
+          "visit": "outside",
+          "note": "Outside · lunch · ≈ 45 min",
+          "plannedTime": "13:26–14:10",
+          "proposedSlug": "plac-nowy",
+          "siteData": {
+            "name": "Plac Nowy",
+            "officialName": "Plac Nowy (Okrąglak)",
+            "area": "Kazimierz",
+            "visit": "outside",
+            "officialUrl": "https://visitmalopolska.pl/en/obiekt/-/poi/plac-nowy-i-rzeznia-drobiu",
+            "whyGo": "A square with a round market hall in the middle. Its hatches sell zapiekanka, a long open sandwich, and the square has a weekend flea market.",
+            "skipIf": "Skip the zapiekanka if you want a sit-down lunch: Kazimierz has many restaurants a few steps away (to scout).",
+            "geoApprox": {
+              "lat": 50.0516,
+              "lng": 19.9447
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 6 min walk",
+            "minutes": {
+              "value": "6",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "430",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Walk east along Estery Street to Szeroka, the wide square-like street. The small Remuh synagogue is at its north end."
+          }
+        },
+        {
+          "order": 12,
+          "site": "remuh-synagogue",
+          "priority": "optional",
+          "visit": "inside",
+          "note": "Inside · donation 10/20 PLN · closed Saturday and Jewish holidays · 20 min",
+          "plannedTime": "14:16–14:35",
+          "proposedSlug": "remuh-synagogue",
+          "siteData": {
+            "name": "Remuh Synagogue and Cemetery",
+            "officialName": "Synagoga Remuh i cmentarz Remuh",
+            "area": "Kazimierz, Szeroka Street",
+            "visit": "inside",
+            "officialUrl": "https://gwzkrakow.pl/en/synagogues/",
+            "whyGo": "A small working synagogue from the 16th century, with the old Jewish cemetery behind it.",
+            "skipIf": "Skip it on Saturdays and Jewish holidays, when it is closed. Men cover their heads inside (to-recheck).",
+            "geoApprox": {
+              "lat": 50.0537,
+              "lng": 19.9483
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 4 min walk",
+            "minutes": {
+              "value": "4",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "320",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Walk south the length of Szeroka Street to the brick synagogue with battlements at its far end."
+          }
+        },
+        {
+          "order": 13,
+          "site": "old-synagogue",
+          "priority": "core",
+          "visit": "outside",
+          "note": "Outside + Szeroka Street · inside optional (+≈ 30 min, 22 PLN; free Monday)",
+          "plannedTime": "14:40–15:00",
+          "proposedSlug": "old-synagogue",
+          "siteData": {
+            "name": "Old Synagogue",
+            "officialName": "Stara Synagoga",
+            "area": "Kazimierz, Szeroka Street",
+            "visit": "outside",
+            "officialUrl": "https://muzeumkrakowa.pl/en/branches/old-synagogue",
+            "whyGo": "One of the oldest synagogue buildings in Poland. Today it is a branch of the Museum of Kraków about Jewish life in the city.",
+            "skipIf": "Skip the inside if you will spend two hours at Schindler's Factory later.",
+            "geoApprox": {
+              "lat": 50.0514,
+              "lng": 19.9489
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 13 min walk via the Father Bernatek footbridge",
+            "minutes": {
+              "value": "13",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "1000",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Walk to the river and cross the Father Bernatek footbridge, with acrobat sculptures hanging over it. On the far bank, follow the street east to a square of large metal chairs."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Late afternoon · Podgórze",
+      "window": "15:00–17:30",
+      "plan": "Across the river to the former ghetto: the memorial square, then Schindler's Factory with a timed ticket. The museum stays open until 20:00 Tuesday to Sunday.",
+      "stops": [
+        {
+          "order": 14,
+          "site": "ghetto-heroes-square",
+          "priority": "core",
+          "visit": "outside",
+          "note": "Outside · free · memorial · 10 min · Eagle Pharmacy Wed–Sun",
+          "plannedTime": "15:13–15:25",
+          "proposedSlug": "ghetto-heroes-square",
+          "siteData": {
+            "name": "Ghetto Heroes Square",
+            "officialName": "Plac Bohaterów Getta",
+            "area": "Podgórze",
+            "visit": "outside",
+            "officialUrl": "https://muzeumkrakowa.pl/en/branches/eagle-pharmacy",
+            "whyGo": "The main square of the wartime ghetto. Large metal chairs stand on it as a memorial. The Eagle Pharmacy museum is on one side.",
+            "skipIf": "Skip the pharmacy on Monday and Tuesday, when it is closed.",
+            "geoApprox": {
+              "lat": 50.0467,
+              "lng": 19.9545
+            }
+          },
+          "next": {
+            "mode": "walk",
+            "text": "≈ 8 min walk",
+            "minutes": {
+              "value": "8",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "600",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Walk east under the railway bridge along Kącik Street. Turn into Lipowa Street. The factory gate with the museum entrance is on it."
+          }
+        },
+        {
+          "order": 15,
+          "site": "schindlers-factory",
+          "priority": "core",
+          "visit": "inside",
+          "note": "Inside · timed ticket 15:45 · 60 PLN · ≈ 1 h 45 min · last entry 18:30 Tue–Sun",
+          "plannedTime": "15:45–17:30",
+          "proposedSlug": "schindlers-factory",
+          "siteData": {
+            "name": "Oskar Schindler's Enamel Factory",
+            "officialName": "Fabryka Emalia Oskara Schindlera (Muzeum Krakowa)",
+            "area": "Zabłocie, Lipowa Street",
+            "visit": "inside",
+            "officialUrl": "https://muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory",
+            "whyGo": "A Museum of Kraków exhibition on the city under German occupation, 1939–1945, in Schindler's former factory office building.",
+            "skipIf": "Skip it if you are visiting Auschwitz-Birkenau the next day and want one long history visit, not two. Closed the first Tuesday of the month.",
+            "geoApprox": {
+              "lat": 50.0474,
+              "lng": 19.9615
+            }
+          },
+          "next": {
+            "mode": "end",
+            "text": "End · ≈ 22 min walk back to Kazimierz for dinner (tram possible, to-recheck)",
+            "minutes": {
+              "value": "22",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "distanceM": {
+              "value": "1600",
+              "source": null,
+              "checked": "2026-10-31",
+              "status": "estimate",
+              "note": "straight line x 1.25 (or waypoint sum x 1.1 where the street bends) at 75 m/min; not walked, no map tool"
+            },
+            "cue": "Walk back past Ghetto Heroes Square and over the footbridge to Kazimierz."
+          }
+        }
+      ]
+    }
+  ],
+  "detours": [
+    {
+      "slug": "rynek-underground",
+      "from": "cloth-hall",
+      "rejoin": "collegium-maius",
+      "addedMinutes": {
+        "value": "≈ 75–90",
+        "source": null,
+        "checked": "2026-10-31",
+        "status": "estimate",
+        "note": "museum's suggested visit plus entry; IYP average 90 min (undated)"
+      },
+      "fitsIf": "Fri–Sun evening after Schindler (open to 20:00, last entry 75 min before closing), or instead of the Wawel exhibition. Closed the second Monday of the month; Tuesday 10:00–15:00 only.",
+      "demand": "5 of 16",
+      "siteData": {
+        "name": "Rynek Underground",
+        "officialName": "Podziemia Rynku (Muzeum Krakowa)",
+        "area": "Main Market Square",
+        "visit": "inside",
+        "officialUrl": "https://muzeumkrakowa.pl/en/branches/rynek-underground",
+        "whyGo": "The medieval market under the square, shown with excavated streets and stalls.",
+        "skipIf": "Skip it on a short day: it needs a timed ticket and 75–90 min.",
+        "geoApprox": {
+          "lat": 50.0617,
+          "lng": 19.9373
+        }
+      }
+    },
+    {
+      "slug": "town-hall-tower",
+      "from": "main-market-square",
+      "rejoin": "cloth-hall",
+      "addedMinutes": {
+        "value": "≈ 20",
+        "source": null,
+        "checked": "2026-10-31",
+        "status": "estimate",
+        "note": "climb and view; editorial estimate"
+      },
+      "fitsIf": "Mon 11:00–16:00 (free Monday), Tue–Sun 10:00–18:00. Closed Nov 1 and Nov 11.",
+      "demand": "5 of 16",
+      "siteData": {
+        "name": "Town Hall Tower",
+        "officialName": "Wieża Ratuszowa",
+        "area": "Main Market Square",
+        "visit": "inside",
+        "officialUrl": "https://muzeumkrakowa.pl/en/branches/town-hall-tower",
+        "whyGo": "The only part left of the old town hall; you can climb it.",
+        "skipIf": "Skip it if you climb the St Mary's tower in summer.",
+        "geoApprox": {
+          "lat": 50.0613,
+          "lng": 19.9361
+        }
+      }
+    },
+    {
+      "slug": "st-marys-bugle-tower",
+      "from": "st-marys-basilica",
+      "rejoin": "main-market-square",
+      "addedMinutes": {
+        "value": "≈ 30",
+        "source": null,
+        "checked": "2026-10-31",
+        "status": "estimate",
+        "note": "tour slot plus climb; editorial estimate"
+      },
+      "fitsIf": "May–October only (closed November–April per mariacki.com tourists page); same-day tickets at Mariacki Square 7, no advance booking. Two official pages give different hours (to-recheck).",
+      "demand": "3 of 16 (Surfing the Planet, Earth Trekkers, Travel Supermarket mention the climb)",
+      "siteData": {
+        "name": "St Mary's Bugle Tower",
+        "officialName": "Wieża Hejnalica",
+        "area": "Main Market Square",
+        "visit": "inside",
+        "officialUrl": "https://mariacki.com/en/tours-of-the-bugle-tower/",
+        "whyGo": "The tower the bugle call is played from, with a view over the square.",
+        "skipIf": "Skip it in winter: closed.",
+        "geoApprox": {
+          "lat": 50.0617,
+          "lng": 19.9396
+        }
+      }
+    },
+    {
+      "slug": "dragons-den",
+      "from": "wawel-castle",
+      "rejoin": "wawel-dragon-statue",
+      "addedMinutes": {
+        "value": "≈ 0–5",
+        "source": null,
+        "checked": "2026-10-31",
+        "status": "estimate",
+        "note": "replaces the walk down the ramp; editorial estimate"
+      },
+      "fitsIf": "Seasonal: open until Oct 31 (Sep–Oct 9:00–17:00), 15 PLN. Closed in the 2026–27 winter season.",
+      "demand": "3 of 16",
+      "siteData": {
+        "name": "Dragon's Den",
+        "officialName": "Smocza Jama",
+        "area": "Wawel Hill",
+        "visit": "inside",
+        "officialUrl": "https://wawel.krakow.pl/en/what-to-see/dragons-den",
+        "whyGo": "A cave under the hill that comes out next to the dragon statue.",
+        "skipIf": "Skip it in winter: closed.",
+        "geoApprox": {
+          "lat": 50.0533,
+          "lng": 19.9333
+        }
+      }
+    },
+    {
+      "slug": "eagle-pharmacy",
+      "from": "ghetto-heroes-square",
+      "rejoin": "schindlers-factory",
+      "addedMinutes": {
+        "value": "≈ 25",
+        "source": null,
+        "checked": "2026-10-31",
+        "status": "estimate",
+        "note": "editorial estimate"
+      },
+      "fitsIf": "Wed–Sun 9:00–17:00 (free Wednesday). A Schindler's Factory ticket covers it within 7 days. Closed Mon–Tue.",
+      "demand": "0 of 16 (forum mention, headforpoints.com 2023)",
+      "siteData": {
+        "name": "Eagle Pharmacy",
+        "officialName": "Apteka pod Orłem (Muzeum Krakowa)",
+        "area": "Podgórze, Ghetto Heroes Square",
+        "visit": "inside",
+        "officialUrl": "https://muzeumkrakowa.pl/en/branches/eagle-pharmacy",
+        "whyGo": "The pharmacy of Tadeusz Pankiewicz, the only one inside the ghetto walls, now a museum.",
+        "skipIf": "Skip it if you arrive after 16:30 or on Mon–Tue.",
+        "geoApprox": {
+          "lat": 50.0469,
+          "lng": 19.9548
+        }
+      }
+    },
+    {
+      "slug": "ghetto-wall",
+      "from": "ghetto-heroes-square",
+      "rejoin": "schindlers-factory",
+      "addedMinutes": {
+        "value": "≈ 12",
+        "source": null,
+        "checked": "2026-10-31",
+        "status": "estimate",
+        "note": "out and back to Lwowska Street; estimate"
+      },
+      "fitsIf": "Any time; outside only. Location from secondary sources (to-recheck on the city or museum page).",
+      "demand": "0 of 16 (forum: ghetto remnants are easy to miss)",
+      "siteData": {
+        "name": "Ghetto wall fragment",
+        "officialName": "Fragment muru getta, ul. Lwowska",
+        "area": "Podgórze",
+        "visit": "outside",
+        "officialUrl": null,
+        "whyGo": "A surviving piece of the wall the occupiers built around the ghetto in 1941 (to-recheck).",
+        "skipIf": "Skip it if you are late for your Schindler time slot.",
+        "geoApprox": {
+          "lat": 50.0446,
+          "lng": 19.9548
+        }
+      }
+    },
+    {
+      "slug": "galicia-jewish-museum",
+      "from": "old-synagogue",
+      "rejoin": "ghetto-heroes-square",
+      "addedMinutes": {
+        "value": "≈ 45",
+        "source": null,
+        "checked": "2026-10-31",
+        "status": "estimate",
+        "note": "editorial estimate"
+      },
+      "fitsIf": "On the first Tuesday of the month, when Schindler's Factory is closed. Hours and prices not checked (to-recheck).",
+      "demand": "1 of 16 (rejsy.krakow.pl)",
+      "siteData": {
+        "name": "Galicia Jewish Museum",
+        "officialName": "Żydowskie Muzeum Galicja",
+        "area": "Kazimierz, Dajwór Street",
+        "visit": "inside",
+        "officialUrl": "https://galiciajewishmuseum.org/en/",
+        "whyGo": "Photographs of traces of Jewish life in southern Poland today.",
+        "skipIf": "Skip it on a full day with Schindler's Factory.",
+        "geoApprox": {
+          "lat": 50.051,
+          "lng": 19.9497
+        }
+      }
+    },
+    {
+      "slug": "corpus-christi-basilica",
+      "from": "plac-nowy",
+      "rejoin": "remuh-synagogue",
+      "addedMinutes": {
+        "value": "≈ 10",
+        "source": null,
+        "checked": "2026-10-31",
+        "status": "estimate",
+        "note": "estimate"
+      },
+      "fitsIf": "Outside Mass times (not checked).",
+      "demand": "0 of 16",
+      "siteData": {
+        "name": "Corpus Christi Basilica",
+        "officialName": "Bazylika Bożego Ciała",
+        "area": "Kazimierz",
+        "visit": "inside",
+        "officialUrl": null,
+        "whyGo": "The large Gothic parish church of Christian Kazimierz, a short walk from Plac Nowy.",
+        "skipIf": "Skip it during Mass.",
+        "geoApprox": {
+          "lat": 50.0507,
+          "lng": 19.9447
+        }
+      }
+    },
+    {
+      "slug": "krakus-mound",
+      "from": "schindlers-factory",
+      "rejoin": "end",
+      "addedMinutes": {
+        "value": "≈ 40",
+        "source": null,
+        "checked": "2026-10-31",
+        "status": "estimate",
+        "note": "≈ 1.5 km uphill from Lipowa Street plus time on top; estimate"
+      },
+      "fitsIf": "Summer evenings for the sunset (3 of 16 pages end here). In November it is dark before Schindler's Factory.",
+      "demand": "3 of 16",
+      "siteData": {
+        "name": "Krakus Mound",
+        "officialName": "Kopiec Krakusa",
+        "area": "Podgórze",
+        "visit": "outside",
+        "officialUrl": null,
+        "whyGo": "An ancient earth mound with a wide view back over the city.",
+        "skipIf": "Skip it in the dark or in the rain.",
+        "geoApprox": {
+          "lat": 50.0381,
+          "lng": 19.9583
+        }
+      }
+    }
+  ],
+  "moreNearby": [
+    {
+      "site": "florian-gate-and-barbican",
+      "places": [
+        {
+          "name": "Planty park ring (walk any part)",
+          "geoApprox": {
+            "lat": 50.0645,
+            "lng": 19.94
+          }
+        },
+        {
+          "name": "Czartoryski Museum (Lady with an Ermine), Pijarska Street",
+          "geoApprox": {
+            "lat": 50.064,
+            "lng": 19.9405
+          }
+        }
+      ]
+    },
+    {
+      "site": "kanonicza-street",
+      "places": [
+        {
+          "name": "Church of Sts Peter and Paul (stone apostles, on the leg)",
+          "geoApprox": {
+            "lat": 50.057,
+            "lng": 19.9387
+          }
+        },
+        {
+          "name": "St Andrew's Church (Romanesque, on the leg)",
+          "geoApprox": {
+            "lat": 50.0576,
+            "lng": 19.9385
+          }
+        }
+      ]
+    },
+    {
+      "site": "wawel-castle",
+      "places": [
+        {
+          "name": "Crown Treasury and Armoury (other paid exhibitions)",
+          "geoApprox": {
+            "lat": 50.054,
+            "lng": 19.936
+          }
+        },
+        {
+          "name": "View from Dębnicki Bridge back to Wawel",
+          "geoApprox": {
+            "lat": 50.0538,
+            "lng": 19.9305
+          }
+        }
+      ]
+    },
+    {
+      "site": "wawel-dragon-statue",
+      "places": [
+        {
+          "name": "Vistula boulevards (Bulwar Czerwieński)",
+          "geoApprox": {
+            "lat": 50.053,
+            "lng": 19.9355
+          }
+        }
+      ]
+    },
+    {
+      "site": "st-francis-basilica",
+      "places": [
+        {
+          "name": "Papal Window, Bishop's Palace, Franciszkańska 3",
+          "geoApprox": {
+            "lat": 50.0594,
+            "lng": 19.935
+          }
+        },
+        {
+          "name": "Dominican Basilica of the Holy Trinity",
+          "geoApprox": {
+            "lat": 50.0592,
+            "lng": 19.9393
+          }
+        }
+      ]
+    },
+    {
+      "site": "main-market-square",
+      "places": [
+        {
+          "name": "Town Hall Tower",
+          "geoApprox": {
+            "lat": 50.0613,
+            "lng": 19.9361
+          }
+        },
+        {
+          "name": "Church of St Adalbert (St Wojciech)",
+          "geoApprox": {
+            "lat": 50.0608,
+            "lng": 19.9378
+          }
+        },
+        {
+          "name": "Adam Mickiewicz monument",
+          "geoApprox": {
+            "lat": 50.0614,
+            "lng": 19.9384
+          }
+        }
+      ]
+    },
+    {
+      "site": "cloth-hall",
+      "places": [
+        {
+          "name": "Rynek Underground (entrance by the Cloth Hall)",
+          "geoApprox": {
+            "lat": 50.0619,
+            "lng": 19.9378
+          }
+        },
+        {
+          "name": "Gallery of 19th-Century Polish Art, upstairs (National Museum)",
+          "geoApprox": {
+            "lat": 50.0617,
+            "lng": 19.9373
+          }
+        }
+      ]
+    },
+    {
+      "site": "plac-nowy",
+      "places": [
+        {
+          "name": "Tempel Synagogue, Miodowa 24",
+          "geoApprox": {
+            "lat": 50.0532,
+            "lng": 19.9458
+          }
+        },
+        {
+          "name": "Isaac Synagogue, Kupa 18",
+          "geoApprox": {
+            "lat": 50.052,
+            "lng": 19.9462
+          }
+        },
+        {
+          "name": "Corpus Christi Basilica",
+          "geoApprox": {
+            "lat": 50.0507,
+            "lng": 19.9447
+          }
+        }
+      ]
+    },
+    {
+      "site": "old-synagogue",
+      "places": [
+        {
+          "name": "Galicia Jewish Museum, Dajwór 18",
+          "geoApprox": {
+            "lat": 50.051,
+            "lng": 19.9497
+          }
+        },
+        {
+          "name": "Father Bernatek footbridge (on the leg)",
+          "geoApprox": {
+            "lat": 50.0488,
+            "lng": 19.9475
+          }
+        }
+      ]
+    },
+    {
+      "site": "ghetto-heroes-square",
+      "places": [
+        {
+          "name": "Eagle Pharmacy",
+          "geoApprox": {
+            "lat": 50.0469,
+            "lng": 19.9548
+          }
+        },
+        {
+          "name": "Ghetto wall fragment, Lwowska Street",
+          "geoApprox": {
+            "lat": 50.0446,
+            "lng": 19.9548
+          }
+        }
+      ]
+    },
+    {
+      "site": "schindlers-factory",
+      "places": [
+        {
+          "name": "MOCAK Museum of Contemporary Art, Lipowa 4",
+          "geoApprox": {
+            "lat": 50.0477,
+            "lng": 19.9608
+          }
+        },
+        {
+          "name": "Krakus Mound (sunset in summer)",
+          "geoApprox": {
+            "lat": 50.0381,
+            "lng": 19.9583
+          }
+        }
+      ]
+    }
+  ],
+  "alongTheWay": [
+    {
+      "slot": "coffee",
+      "time": "8:00–8:30",
+      "area": "Floriańska Street / near the Barbican, before the start",
+      "picks": "to scout (official listings only)"
+    },
+    {
+      "slot": "snack",
+      "time": "8:45",
+      "area": "Main Market Square, on the leg",
+      "picks": "obwarzanek (Kraków bagel ring) from a street cart; named by several pages; product facts to the fact agent"
+    },
+    {
+      "slot": "lunch",
+      "time": "13:26–14:10",
+      "area": "Plac Nowy, Kazimierz",
+      "picks": "zapiekanka hatches in the round market hall (7 of 16 pages name Plac Nowy); sit-down option nearby to scout"
+    },
+    {
+      "slot": "coffee",
+      "time": "15:00",
+      "area": "Szeroka Street / Józefa Street, Kazimierz",
+      "picks": "to scout (several pages name Kazimierz cafés; leads only)"
+    },
+    {
+      "slot": "dinner",
+      "time": "from 17:45",
+      "area": "Kazimierz (≈ 22 min back) or Podgórze near Rynek Podgórski",
+      "picks": "leads from pages: Starka, Hamsa (Kazimierz); scout and confirm on official listings"
+    }
+  ],
+  "dayVariants": [
+    {
+      "day": "Tuesday–Friday",
+      "effect": "Base plan. Wawel Tue–Sun 9:00–17:00; altar opens 11:50 Mon–Sat; Schindler's Factory Tue–Sun 9:00–20:00.",
+      "plan": "As proposed.",
+      "source": "https://muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
+    },
+    {
+      "day": "Saturday",
+      "effect": "Remuh Synagogue and cemetery closed (Shabbat), as are the Tempel and Isaac synagogues. Collegium Maius museum Sat 10:00–15:00; courtyard open.",
+      "plan": "Skip #12. Use the 20 min for the Old Synagogue inside (Tue–Sun 9:00–17:00). Plac Nowy has a flea market on weekend mornings (to-recheck).",
+      "source": "https://gwzkrakow.pl/en/synagogues/"
+    },
+    {
+      "day": "Sunday",
+      "effect": "St Mary's tourist hours 14:00–18:00, altar from 14:10. Wawel Cathedral from 12:30 (secondary, to-recheck). St Francis Sun 13:00–15:00 (secondary). Schindler's Factory from 9:00.",
+      "plan": "Reverse the day: Schindler's Factory 9:00–10:45, Ghetto Heroes Square, footbridge, Old Synagogue, Remuh, early lunch at Plac Nowy 12:00. Kanonicza Street, Wawel Cathedral 12:55, castle 13:40–14:40, dragon. St Francis outside only. St Mary's ≈ 15:25, bugle call at 16:00 on the square, Cloth Hall, Collegium Maius courtyard, Florian Gate at dusk ≈ 17:15.",
+      "source": "https://mariacki.com/en/tourists/"
+    },
+    {
+      "day": "Monday",
+      "effect": "Schindler's Factory 10:00–15:00 (last entry 13:30). Wawel 10:00–16:00, free selected exhibitions; free tickets only at the ticket windows from 8:45 until they run out. Old Synagogue 10:00–15:00, free. Eagle Pharmacy and Barbican closed.",
+      "plan": "Reverse the day, like Sunday, from 10:00: Schindler's Factory 10:00–11:45, Ghetto Heroes Square, Old Synagogue (free), Remuh, lunch 13:10. Wawel Cathedral ≈ 14:10, castle courtyard; castle inside only if free tickets are left (last entries 15:00–15:30). St Mary's ≈ 15:45 (altar already open), bugle call at 16:00, Collegium Maius, Florian Gate ≈ 17:00.",
+      "source": "https://wawel.krakow.pl/en/what-to-see"
+    },
+    {
+      "day": "First Tuesday of the month",
+      "effect": "Schindler's Factory closed (e.g., Nov 3 and Dec 1, 2026). Eagle Pharmacy closed on Tuesdays. Rynek Underground Tuesday 10:00–15:00 only.",
+      "plan": "Base plan to Ghetto Heroes Square, outside only. Use the late afternoon for the Old Synagogue inside and the Galicia Jewish Museum (hours to-recheck).",
+      "source": "https://muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
+    },
+    {
+      "day": "Nov 1 and Nov 11 (public holidays)",
+      "effect": "Nov 1: Wawel Castle closed; Museum of Kraków branches closed (Schindler, Old Synagogue, Rynek Underground, Town Hall Tower, Eagle Pharmacy). Nov 11: Wawel opens only Castle Second Floor and the Armoury, ticket offices closed, free tickets online only; Museum of Kraków branches closed.",
+      "plan": "Do not promise the walk on these days. Outside-only version: the Royal Route, Wawel courtyard, St Mary's (check), Kazimierz streets, Ghetto Heroes Square.",
+      "source": "https://wawel.krakow.pl/en/what-to-see"
+    },
+    {
+      "day": "Free November (Wawel)",
+      "effect": "Selected Wawel exhibitions free in November; free passes limited, collected at the windows on the day or online up to a week ahead (2025 rules; 2026 rules partly shown on the what-to-see page).",
+      "plan": "Same order; book the free pass online a week ahead. Rules to recheck before publishing.",
+      "source": "https://wawel.krakow.pl/en/free-november-2025"
+    },
+    {
+      "day": "Winter (Nov–Mar)",
+      "effect": "Dragon's Den, Sandomierska Tower and the Wawel viewing tower closed after Oct 31; St Mary's Bugle Tower closed Nov–Apr; Remuh Synagogue winter hours 10:00–16:00. Dark from ≈ 16:00 (not checked).",
+      "plan": "As proposed; Podgórze is reached at dusk, and the Schindler visit is indoors.",
+      "source": "https://wawel.krakow.pl/en/what-to-see"
+    },
+    {
+      "day": "Summer (May–Oct)",
+      "effect": "Dragon's Den exit to the statue (until Oct 31), Bugle Tower open, Remuh 10:00–18:00, long evenings.",
+      "plan": "Use the Dragon's Den exit; add the Bugle Tower or Krakus Mound at sunset.",
+      "source": "https://wawel.krakow.pl/en/what-to-see/dragons-den"
+    }
+  ],
+  "notInWalk": [
+    {
+      "slug": "auschwitz-birkenau",
+      "reason": "Day trip outside the city: a separate day, booked through the memorial's official system. Never part of this walk."
+    },
+    {
+      "slug": "wieliczka-salt-mine",
+      "reason": "Half-day trip south of the city with guided visits only. A separate day or a separate Explore."
+    },
+    {
+      "slug": "czartoryski-museum",
+      "reason": "Lady with an Ermine draws people (4 of 16), but ≈ 60 min inside does not fit beside Wawel and Schindler. Nearby the start; candidate for a museums variant."
+    },
+    {
+      "slug": "national-museum-krakow",
+      "reason": "3 of 16 pages; main building west of the Old Town, off the line."
+    },
+    {
+      "slug": "kosciuszko-mound",
+      "reason": "1 of 16; ≈ 3 km west of the center, needs transport."
+    },
+    {
+      "slug": "nowa-huta",
+      "reason": "Forum suggestion for 20th-century history; tram ride east, a separate variant."
+    },
+    {
+      "slug": "vistula-river-cruise",
+      "reason": "2 pages (Meininger, rejsy.krakow.pl); costs time and a fare, no Site gain."
+    },
+    {
+      "slug": "st-marys-bugle-tower",
+      "reason": "Closed Nov–Apr; summer detour only."
+    },
+    {
+      "slug": "zakrzowek-and-liban-quarry",
+      "reason": "Hidden-gem lists (2 pages); outside the center."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "order",
+      "question": "Approve north to south: Barbican 8:30 → Royal Route → Wawel 9:05 → St Mary's 11:36 (altar 11:50, bugle call 12:00) → Collegium Maius → Kazimierz lunch → Podgórze → Schindler's Factory 15:45?",
+      "proposal": "Yes; Sunday and Monday reverse the day."
+    },
+    {
+      "id": "podgorze",
+      "question": "Keep Podgórze (Ghetto Heroes Square + Schindler's Factory, ≈ 2 h 15 min) in the default walk, or end in Kazimierz?",
+      "proposal": "Keep it: 9 of 16 pages include Schindler's Factory, and it is open until 20:00 Tue–Sun."
+    },
+    {
+      "id": "wawel-inside",
+      "question": "Wawel: cathedral + one castle exhibition (≈ 1 h 40 min)? Which exhibition: State Rooms or Royal Private Apartments?",
+      "proposal": "Yes, cathedral + one exhibition; State Rooms by default (both 57 PLN)."
+    },
+    {
+      "id": "old-synagogue",
+      "question": "Old Synagogue outside only (inside optional, +30 min), or inside by default?",
+      "proposal": "Outside by default; inside on Saturday and Monday."
+    },
+    {
+      "id": "niche",
+      "question": "Niche picks: Kanonicza Street, St Francis Basilica (Wyspiański), Collegium Maius courtyard; Remuh optional?",
+      "proposal": "Yes."
+    },
+    {
+      "id": "dragon",
+      "question": "Keep the dragon statue (9 of 16 pages) though the fire is not guaranteed and it adds a ≈ 25 min loop?",
+      "proposal": "Yes, with an honest line: the flame is not promised."
+    },
+    {
+      "id": "holocaust-tone",
+      "question": "Ghetto Heroes Square and Schindler's Factory: factual, museum-sourced text, no 'Schindler's List' film framing in titles?",
+      "proposal": "Yes; film mentioned once as context at most."
+    },
+    {
+      "id": "day-trips",
+      "question": "Auschwitz-Birkenau and Wieliczka only in notInWalk and a future Guide, never in the walk?",
+      "proposal": "Yes."
+    }
+  ],
+  "openItems": [
+    "Wawel Cathedral hours and ticket: katedra-wawelska.pl not on the allowlist; 9:00–16:30 Mon–Sat, Sun 12:30 (Nov–Mar) and 26 PLN only from In Your Pocket (undated). Earth Trekkers says the nave is free and only some areas are paid; conflict.",
+    "Wawel exhibition hours outside Free November 2026 and the 2026 Free November rules: the what-to-see page shows mixed Oct/Nov/Dec blocks.",
+    "Wawel ticket windows: 8:45 (wawel.krakow.pl Dragon's Den page) vs 9:00 weekdays / 9:30 weekends (Earth Trekkers).",
+    "St Mary's tower: tourists page (Tue–Sat 10:00–17:30, closed Nov–Apr, groups of 15 every 30 min) vs tower page (Tue–Sat 11:00–17:30, every 25 min). Where the basilica ticket is sold.",
+    "Hejnał at noon on Polish Radio: not on mariacki.com; needs a source (Polish Radio or city page).",
+    "Collegium Maius clock parade times: only 'every two hours 9:00–17:00' (In Your Pocket); maius.uj.edu.pl clock page gives no times.",
+    "Barbican hours: 10:00–16:00 Tue–Sun (branch page, this session) vs 10:30–18:00 (opening-hours page, facts agent). Season unclear.",
+    "Schindler's Factory free-admission day: the page mentions Monday free days but does not state them clearly.",
+    "Rynek Underground free Tuesday: section cut off on muzeumkrakowa.pl; In Your Pocket says reserve two weeks ahead.",
+    "Museum of Kraków holiday closures (Nov 1, 3, 9, 11, 12, 16–18): pages give no year.",
+    "St Francis Basilica hours and entry: only In Your Pocket (10:00–16:00, Sun 13:00–15:00).",
+    "Remuh: head covering rule, exact winter/summer switch dates.",
+    "Dragon statue: fire interval and current status (gas paused Jan–Feb 2025, PopSci and TVP World).",
+    "Galicia Jewish Museum hours and price not opened.",
+    "Ghetto wall fragment address (Lwowska Street) from memory; needs the museum or city page.",
+    "Trams for the two longest legs: lines and stops not checked (jakdojade / mpk.krakow.pl).",
+    "Blocked or failed: reddit.com, visitkrakow.com, katedra-wawelska.pl (not on allowlist); wawel.krakow.pl/en home (redirect loop); fodors.com thread 927372 (client_error). Tripadvisor forum not surfaced.",
+    "All legs: estimates from hand-placed coordinates; check each on OSM before writing.",
+    "Per-Site facts and history: parallel agent, research/krakow-facts.json.",
+    "Slug alignment with krakow-facts.json: it uses dragons-den (statue + cave) and church-of-sts-peter-and-paul; this route uses wawel-dragon-statue (Site) and dragons-den (seasonal detour), and keeps Sts Peter and Paul as a leg cue. Agree one set before writing Site files."
+  ]
+}

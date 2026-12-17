@@ -1,0 +1,106 @@
+---
+// Schematic map from the Figma "Explore / Map · Barcelona" component: land, sea, park, Eixample grid,
+// district labels, numbered pins in route order and unnumbered pins for nearby places.
+// It is a picture of the layout, not a real map: positions are the Figma pin positions, not coordinates.
+// A real map (MapLibre + open tiles) replaces it later.
+import Icon from './Icon.astro';
+
+interface Pin { n: number; x: number; y: number; href?: string; label?: string; selected?: boolean; visited?: boolean }
+interface Props {
+  pins: Pin[];
+  extras?: { x: number; y: number; label?: string }[];
+  labels?: { text: string; x: number; y: number }[];
+  controls?: boolean;
+  legend?: boolean;
+  class?: string;
+  /** Make the whole map one link (e.g. to Explore). */
+  href?: string;
+  linkLabel?: string;
+}
+const { pins, extras = [], labels = [], controls = false, legend = false, class: className, href, linkLabel } = Astro.props;
+const Wrap = href ? 'a' : 'div';
+---
+
+{/* The map is a picture (role img). Pins are not links: the list, the carousel and Next/Previous are the
+   accessible way to pick a site. Explore adds mouse clicks on pins with JS (data-pin). With `href`, the whole
+   map is one link (City Guide: open Explore). */}
+<Wrap class:list={['smap', className, { 'smap-link': href }]} href={href} role={href ? undefined : 'img'} aria-label={href ? undefined : `Schematic map with ${pins.length} numbered sites`}>
+  {href && <span class="visually-hidden">{linkLabel ?? 'Open the map'}</span>}
+  <span class="sea" aria-hidden="true"></span>
+  <span class="park" aria-hidden="true"></span>
+  <span class="grid" aria-hidden="true"></span>
+  {labels.map((l) => <span class="district" style={`left:${l.x}%;top:${l.y}%`} aria-hidden="true">{l.text}</span>)}
+  {extras.map((e) => <span class="extra" style={`left:${e.x}%;top:${e.y}%`} title={e.label} aria-hidden="true"></span>)}
+  {
+    pins.map((p) => (
+      <span class:list={['pin', { selected: p.selected, visited: p.visited }]} style={`left:${p.x}%;top:${p.y}%`} aria-hidden="true" data-pin={p.n} title={p.label}>
+        {p.n}
+      </span>
+    ))
+  }
+  {
+    controls && (
+      <span class="controls" aria-hidden="true">
+        <Icon name="plus" size={20} />
+        <Icon name="minus" size={20} />
+        <Icon name="locate" size={20} />
+      </span>
+    )
+  }
+  {
+    legend && (
+      <span class="legend">
+        <span><i class="pin mini">1</i>On the route, in order</span>
+        {extras.length > 0 && <span><i class="extra mini"></i>More places, not on the route</span>}
+      </span>
+    )
+  }
+</Wrap>
+
+<style>
+  .smap {
+    position: relative; overflow: hidden; border-radius: var(--qg-radius-xl);
+    background: var(--qg-color-map-land); color: var(--qg-color-text-primary);
+  }
+  .sea { position: absolute; inset: 0; background: var(--qg-color-map-sea); clip-path: polygon(100% 52%, 100% 100%, 46% 100%, 78% 76%); }
+  .park { position: absolute; left: 67%; top: 56%; width: 14%; height: 10%; border-radius: 12px; background: var(--qg-color-map-park); }
+  .grid {
+    position: absolute; left: 0; top: 4%; width: 60%; height: 30%;
+    background: repeating-linear-gradient(-35deg, transparent 0 22px, rgba(255, 255, 255, 0.75) 22px 24px);
+    mask-image: linear-gradient(90deg, #000 70%, transparent);
+  }
+  .district {
+    position: absolute; transform: translate(-50%, -50%);
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qg-color-text-secondary); white-space: nowrap;
+  }
+  .pin {
+    position: absolute; transform: translate(-50%, -50%); z-index: 1;
+    min-width: 30px; height: 20px; padding: 0 8px; border-radius: var(--qg-radius-full);
+    display: inline-grid; place-items: center; text-decoration: none;
+    background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); border: 1.5px solid var(--qg-color-bg-page);
+    font-size: 11px; font-weight: 600; line-height: 1; font-style: normal;
+  }
+  .pin.visited { background: var(--qg-color-bg-page); color: var(--qg-color-text-secondary); border-color: var(--qg-color-border-strong); }
+  .pin.selected { background: var(--qg-color-accent-sun); color: var(--qg-color-text-inverse); z-index: 2; box-shadow: 0 0 0 3px rgba(240, 89, 43, 0.25); }
+  .smap-link { display: block; text-decoration: none; }
+  .smap-link:hover { box-shadow: 0 0 0 3px var(--qg-color-accent-sun); }
+  :global([data-pin-click]) .pin { cursor: pointer; }
+  :global([data-pin-click]) .pin:hover { transform: translate(-50%, -50%) scale(1.08); }
+  .extra {
+    position: absolute; transform: translate(-50%, -50%); width: 16px; height: 16px; border-radius: 50%;
+    background: radial-gradient(circle, var(--qg-color-bg-inverse) 0 3px, var(--qg-color-bg-page) 3.5px);
+    border: 2px solid var(--qg-color-bg-inverse);
+  }
+  .controls {
+    position: absolute; right: 12px; top: 12px; display: grid; gap: 12px; padding: 10px 8px; border-radius: var(--qg-radius-md);
+    background: var(--qg-color-bg-page); box-shadow: 0 5px 16px rgba(20, 33, 61, 0.16); font-size: 14px; text-align: center; color: var(--qg-color-text-primary);
+  }
+  .legend {
+    position: absolute; left: 12px; bottom: 12px; display: grid; gap: 5px; padding: 8px 10px; border-radius: 10px;
+    background: var(--qg-color-bg-page); box-shadow: 0 5px 16px rgba(20, 33, 61, 0.16); font-size: 11px; line-height: 1.3;
+  }
+  .legend > span { display: flex; align-items: center; gap: 7px; }
+  .mini { position: static; transform: none; }
+  .pin.mini { min-width: 16px; height: 16px; padding: 0 4px; font-size: 8px; }
+  .extra.mini { width: 14px; height: 14px; }
+</style>

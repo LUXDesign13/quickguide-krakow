@@ -1,0 +1,51 @@
+---
+// Write for QuickGuide — Figma V2 · D17 (340:3817), mobile V2 · 17 (341:1712).
+// The form has no backend yet, so the button stays disabled.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+
+const tasks = [
+  { title: 'Suggest places', text: 'Sites, food and shops worth a stop, with why.' },
+  { title: 'Write short stories', text: '60–90 words a site, easy to read aloud.' },
+  { title: 'Keep facts fresh', text: 'Hours, prices and closing days.' },
+  { title: 'Answer questions', text: 'Turn common questions into guides.' },
+];
+---
+
+<Base title="Write for QuickGuide" description="Know a city well? Help us write its guide." noindex>
+  <section class="container page-top split-hero">
+    <div class="copy">
+      <p class="overline">Join in</p>
+      <h1 class="display-l">Write for QuickGuide</h1>
+      <p class="lead">Know a city well? Help us keep its guide useful: new places, better tips, fresher facts.</p>
+    </div>
+    <Photo class="split-photo" />
+  </section>
+
+  <section class="container section" aria-labelledby="do-title">
+    <h2 id="do-title" class="heading-m block-title">What you would do</h2>
+    <ol class="index-list">
+      {tasks.map((t, i) => <li><span class="num">{String(i + 1).padStart(2, '0')}</span><span class="title">{t.title}</span><span class="text">{t.text}</span></li>)}
+    </ol>
+  </section>
+
+  <section class="container section" aria-labelledby="form-title">
+    <h2 id="form-title" class="heading-m block-title">Tell us about you</h2>
+    <form class="w-form" method="post" onsubmit="return false">
+      <label class="field"><span>Name</span><input name="name" type="text" placeholder="Your name" autocomplete="name" /></label>
+      <label class="field"><span>Email</span><input name="email" type="email" placeholder="you@example.com" autocomplete="email" /></label>
+      <label class="field"><span>City</span><input name="city" type="text" placeholder="Which city do you know well?" /></label>
+      <label class="field"><span>Links</span><input name="links" type="text" placeholder="Blog, Instagram or anything you have written" /></label>
+      <button class="btn btn-primary btn-block" type="submit" disabled><Icon name="arrow-right" size={18} />Send</button>
+      <p class="form-note">This form isn’t connected yet, so nothing is sent.</p>
+    </form>
+  </section>
+</Base>
+
+<style>
+  .block-title { margin-bottom: var(--qg-spacing-20); }
+  .w-form { max-width: 640px; display: grid; gap: var(--qg-spacing-14); padding: var(--qg-spacing-24); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-surface); }
+  .w-form .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--qg-spacing-8); }
+  @media (max-width: 720px) { .w-form { padding: var(--qg-spacing-16); } }
+</style>

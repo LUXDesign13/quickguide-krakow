@@ -1,0 +1,211 @@
+# City Guide data for /krakow. Copy is a draft until reviewed.
+# Sources: research/krakow-route-decision.md (final route of 2026-10-31), research/krakow-facts.json and
+# research/krakow-route-v1.json, content/cities/krakow/explore/one-day.yaml, and official pages opened on 2026-10-31
+# (Wawel, the cathedral, St Mary's, the Museum of Kraków, the Auschwitz Memorial, krakow.pl; see `facts`).
+city: krakow
+title: "Kraków city guide: what to see in one day"
+description: "Free Kraków guide: top sights and a self-guided one-day walk with audio and a map, Barbican to Schindler's Factory. No app, no sign-up."
+shortAnswer: "Plan ≈ 9 h for 15 Sites on foot, ≈ 8.9 km from the Barbican to Schindler's Factory. Book the Wawel exhibition and your Schindler's Factory time slot ahead. Tickets: Wawel Cathedral 25 PLN, State Rooms 57 PLN, St Mary's 20 PLN, Schindler's Factory 60 PLN."
+updated: 2026-10-31
+atAGlance:
+  - { label: "Emergency", value: "112" }
+  - { label: "Wawel State Rooms", value: "57 PLN; free in November 2026" }
+  - { label: "St Mary's inside", value: "20 PLN" }
+  - { label: "Schindler's Factory", value: "60 PLN, timed ticket" }
+  - { label: "Closed", value: "Schindler's, first Tuesday" }
+  - { label: "Bugle call", value: "Every hour, from St Mary's" }
+  - { label: "One-day walk", value: "≈ 8.9 km" }
+photos:
+  - file: /photos/cities/krakow-guide.jpg
+    alt: "Aerial view over Kraków on a clear autumn day: Wawel hill at left, the Old Town roofs and Planty trees, and the Vistula bank at lower left"
+    credit: "Ingo Mehling / Wikimedia Commons, CC BY-SA 4.0"
+    creditUrl: https://creativecommons.org/licenses/by-sa/4.0/
+    source: wikimedia
+    sourceUrl: https://commons.wikimedia.org/wiki/File:Krakow_-_Wawel_and_Old_Town_from_balloon.jpg
+    license: cc-by-sa-4.0
+    checked: 2026-10-31
+    note: "Taken 2019-10-17 from a captive balloon; categories Aerial photographs of Kraków, Panoramas of Kraków, Wawel. Whole-city view with no single Site as the subject; different from the city card (Wawel Cathedral from the courtyard) and from the wawel-castle and wawel-cathedral photos. Dark balloon shadow visible at lower center, minor. Rejected: Hałun 2020 Krakus Mound view (hazy), Hałun 2014 (power plant chimneys dominate), Kozlenko view from Wawel (rooftops, no landmark), Otrębski river panorama (very wide, city tiny). Not cropped."
+exploreVariants:
+  - one-day
+# Top sites tiles on the City Guide: the first is the large tile.
+topSites: [wawel-castle, main-market-square, st-marys-basilica, cloth-hall, schindlers-factory]
+
+overview:
+  heading: "Planning a day in Kraków"
+  body: |
+    Tuesday to Friday is the easiest day. Schindler's Factory is closed on the first Tuesday of the month. On Saturdays the Remuh cemetery is closed. On Sundays you see Wawel Cathedral and St Mary's from outside. On Mondays Schindler's Factory closes at 15:00, so the walk ends at Ghetto Heroes Square.
+
+    One day covers the 15 Sites of the Explore walk. Count ≈ 3 h 45 min inside: the cathedral, the State Rooms, St Mary's and Schindler's Factory. The walk is long: ≈ 8.9 km, with ≈ 1 h 50 min of walking between Sites. Lunch at Plac Nowy takes ≈ 45 min. The afternoon covers Kazimierz, the former ghetto in Podgórze and a museum on Kraków under occupation.
+
+tips:
+  - icon: navigation
+    title: "Getting around"
+    body: "The walk needs no rides between Sites (≈ 8.9 km). It starts at the Barbican, ≈ 8 min on foot from Kraków Główny station. It ends at Schindler's Factory in Podgórze."
+  - icon: ticket
+    title: "Tickets to book"
+    body: "Book the Wawel State Rooms online (57 PLN); sales open a month ahead. Book a Schindler's Factory time slot (60 PLN) up to 90 days ahead. Enter within 15 minutes of it. St Mary's sells tickets at its visitor desk (20 PLN)."
+  - icon: ticket
+    title: "Wawel in November"
+    body: "In November 2026 the State Rooms are free from Tuesday to Sunday, with a free ticket. Get it at the ticket offices on the day, or online up to a week ahead. Free tickets are limited."
+  - icon: clock
+    title: "Sundays and Mondays"
+    body: "On Sundays Wawel Cathedral takes visitors from 12:30 and St Mary's from 14:00. On Mondays Schindler's Factory closes at 15:00, and Wawel's exhibitions open at 10:00. The Explore page has a day switch for both."
+  - icon: calendar
+    title: "First Tuesday and holidays"
+    body: "Schindler's Factory is closed on the first Tuesday of each month (Nov 3 and Dec 1, 2026). It is also closed on Nov 1 and Nov 11. Wawel Castle is closed on Nov 1. On Nov 11 only the State Rooms and the Armoury are open."
+  - icon: bell
+    title: "Noon bugle call"
+    body: "A firefighter-trumpeter plays the hejnał from St Mary's taller tower every hour, also at night. Polish Radio has marked noon with it since 1927. The walk puts you on the Main Market Square at 12:00."
+  - icon: map-pin
+    title: "Day trips"
+    body: "Auschwitz-Birkenau is a separate day trip and not part of the walk. The Memorial books entry cards only online, at visit.auschwitz.org. The Wieliczka Salt Mine is another trip; buy tickets only on its official site."
+
+featuredGuides: []
+
+# Every number on this page. Prose uses only values with status verified-online or estimate.
+facts:
+  emergency:
+    value: "112: the single emergency number, answered in Poland by the fire service and the police; also 999 ambulance, 998 fire, 997 police"
+    source: "https://krakow.pl/turystyka/1135,artykul,telefony-.html"
+    checked: 2026-10-31
+    status: verified-online
+    note: "City of Kraków tourism page. It does not say whether calls are free or whether operators speak English, so neither is in the text."
+  stateRoomsTicket:
+    value: "Castle Second Floor (State Rooms): regular 57 PLN, reduced 43 PLN"
+    source: "https://wawel.krakow.pl/en/common-questions"
+    checked: 2026-10-31
+    status: verified-online
+    note: "Same price for the Castle First Floor (Royal Private Apartments). Tickets are sold by the castle; the cathedral is separate."
+  wawelBooking:
+    value: "Tickets can be bought online, available a month in advance (bilety.wawel.krakow.pl)"
+    source: "https://wawel.krakow.pl/en/common-questions"
+    checked: 2026-10-31
+    status: verified-online
+    note: "The page warns that free passes may run out. Whether paid tickets sell out is not on the pages opened, so the text does not say it."
+  wawelHours:
+    value: "Exhibitions Tue–Sun 9:00–17:00; Mon 10:00–16:00 (selected exhibitions, free)"
+    source: "https://wawel.krakow.pl/en/what-to-see"
+    checked: 2026-10-31
+    status: verified-online
+    note: "In November 2026 the Monday exhibitions are the Royal Private Apartments, Wawel Recovered and Between the Walls. Last entry varies by exhibition (Castle Second Floor 16:00 in November)."
+  wawelFreeNovember:
+    value: "November 2026: Castle Second Floor (State Rooms), Castle Underground and Between the Walls are free Tue–Sun with a free ticket; tickets from the ticket offices on the day (8:45–16:00) or online up to one week ahead; up to 5 tickets per person; limited"
+    source: "https://wawel.krakow.pl/en/what-to-see"
+    checked: 2026-10-31
+    status: verified-online
+    note: "On Mondays free tickets are sold only at the ticket offices. Offer subject to availability."
+  wawelClosures:
+    value: "Nov 1, 2026: the castle is closed. Nov 11, 2026: only Castle Second Floor (9:00–17:00, last admission 16:00) and the Armoury are open; ticket offices closed, free tickets online only"
+    source: "https://wawel.krakow.pl/en/what-to-see"
+    checked: 2026-10-31
+    status: verified-online
+  cathedralHours:
+    value: "Opens Mon–Sat 9:00, Sunday 12:30; from November to March the last tickets are sold at 15:30"
+    source: "https://www.katedra-wawelska.pl/en/?p=30"
+    checked: 2026-10-31
+    status: verified-online
+    note: "Closing times conflict: the home page gives 15:30 (Sun 12:30–15:30), ?p=30 gives Nov–Mar 9:00–16:00 and Apr–Oct 9:00–17:00 (last tickets 15:30 / 16:30). Only opening times and the winter last tickets are used. Closed on Good Friday, Holy Saturday, Easter Sunday, Christmas Eve and Christmas Day (https://www.katedra-wawelska.pl/en/?p=30)."
+  cathedralTicket:
+    value: "Individual ticket 25 PLN regular, 17 PLN concession, valid from Jan 1, 2026; one ticket covers the cathedral, the Royal Tombs, the Sigismund Bell, the Cathedral Museum and the Archdiocesan Museum"
+    source: "https://www.katedra-wawelska.pl/en"
+    checked: 2026-10-31
+    status: verified-online
+    note: "Opened 2026-10-31 and matches research/krakow-facts.json. research/krakow-route-v1.json had 26 PLN from a secondary source. Shown in shortAnswer and the Explore totals."
+  stMarysHours:
+    value: "Visiting hours Mon–Sat 11:30–18:00, Sundays and holidays 14:00–18:00; the Veit Stoss altarpiece opens at 11:50 Mon–Sat and at 14:10 on Sundays and holidays"
+    source: "https://mariacki.com/en/tours-of-the-basilica/"
+    checked: 2026-10-31
+    status: verified-online
+    note: "The ticket desk closes 15 minutes before the end of visiting hours. On some Sundays and feast days there is no opening ceremony because the altarpiece stays open during the liturgy."
+  stMarysTicket:
+    value: "Regular 20 PLN; reduced 10 PLN (ages 7–18, students 19–26, seniors 65+); sold at the visitor desk, Plac Mariacki 7"
+    source: "https://mariacki.com/en/tours-of-the-basilica/"
+    checked: 2026-10-31
+    status: verified-online
+  hejnal:
+    value: "The hejnał is played every hour, day and night, from the taller tower of St Mary's by firefighter-trumpeters; Polish Radio has broadcast the noon call since 1927"
+    source: "https://krakow.pl/miasto-z-kultura/72182,artykul,hejnal.html"
+    checked: 2026-10-31
+    status: verified-online
+    note: "Tower height is not in the text: krakow.pl says the trumpeters' room is at 81 m, mariacki.com gives 54 m."
+  schindlersHours:
+    value: "Mon 10:00–15:00; Tue–Sun 9:00–20:00; last entrance 1.5 hours before closing; closed on the first Tuesday of the month"
+    source: "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
+    checked: 2026-10-31
+    status: verified-online
+    note: "Same hours on https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices. Last entrance is 13:30 on Mondays and 18:30 Tue–Sun."
+  schindlersClosed:
+    value: "Closed Nov 1, Nov 3, Nov 11, Dec 1, Dec 24 and Dec 25 (2026)"
+    source: "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
+    checked: 2026-10-31
+    status: verified-online
+    note: "Nov 3 and Dec 1 are the first Tuesdays. The page gives no year; read as 2026."
+  schindlersTicket:
+    value: "Normal 60 PLN, reduced 45 PLN"
+    source: "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
+    checked: 2026-10-31
+    status: verified-online
+  schindlersBooking:
+    value: "Timed entry: enter within 15 minutes of the time on the ticket; online tickets go on sale 90 days before the visit and close 6 hours before"
+    source: "https://www.muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
+    checked: 2026-10-31
+    status: verified-online
+  remuhCemetery:
+    value: "Remuh cemetery: Sun–Fri 9:00–16:00; closed on Saturdays and holidays"
+    source: "https://gwzkrakow.pl/en/cemeteries/"
+    checked: 2026-10-31
+    status: verified-online
+    note: "The page does not say whether the Remuh Synagogue has its own hours, so the Saturday switch names the cemetery."
+  oldSynagogueHours:
+    value: "Mon 10:00–15:00; Tue–Sun 9:00–17:00; last entry 30 minutes before closing"
+    source: "https://www.muzeumkrakowa.pl/en/opening-hours-and-ticket-prices"
+    checked: 2026-10-31
+    status: verified-online
+  auschwitzBooking:
+    value: "Entry cards to the Auschwitz Memorial are booked online only, at visit.auschwitz.org, the official system; no cards are sold at the main entrance from March 1, 2026"
+    source: "https://www.auschwitz.org/en/museum/news/visit-auschwitz-org-entry-cards-to-the-memorial-available-only-online-from-1-march,1819.html"
+    checked: 2026-10-31
+    status: verified-online
+    note: "Memorial news item dated 2026-02-04. Booking opens up to three months ahead; free cards up to seven days ahead."
+  wieliczkaSite:
+    value: "Official site of the Wieliczka Salt Mine: kopalnia.pl"
+    source: "https://www.polskieszlaki.pl/en/wieliczka-salt-mine/"
+    checked: 2026-10-31
+    status: to-recheck
+    note: "Listed on a Polish tourism portal; kopalnia.pl itself was not reachable from this session. Not named in the text."
+  stationWalk:
+    value: "Kraków Główny station to the Barbican: ≈ 8 min on foot (≈ 600 m)"
+    source: null
+    checked: 2026-10-31
+    status: estimate
+    note: "From research/krakow-route-v1.json; map-based, not walked."
+  walkDuration:
+    value: "≈ 9 h (8:30–17:30), with a ≈ 45-min lunch"
+    source: null
+    checked: 2026-10-31
+    status: estimate
+    note: "Explore one-day totals; map-based legs, not walked."
+  walkDistance:
+    value: "≈ 8.9 km on foot, no rides between Sites"
+    source: null
+    checked: 2026-10-31
+    status: estimate
+    note: "≈ 8.2 km between Sites + ≈ 0.7 km on Kanonicza Street, Wawel and in the museum (research/krakow-route-decision.md). Sum of map-based leg estimates; not walked."
+  movingTime:
+    value: "≈ 109 min between Sites, shown as ≈ 1 h 50 min"
+    source: null
+    checked: 2026-10-31
+    status: estimate
+    note: "Sum of the 14 leg estimates in content/cities/krakow/explore/one-day.yaml (16+4+1+13+12+6+1+1+3+21+6+4+13+8); not walked."
+  insideTime:
+    value: "≈ 3 h 45 min inside: cathedral 40 min, State Rooms 60 min, St Mary's 22 min, Schindler's Factory 1 h 45 min"
+    source: null
+    checked: 2026-10-31
+    status: estimate
+    note: "Planned times from research/krakow-route-decision.md (9:05–9:45, 9:50–10:50, 11:36–11:58, 15:45–17:30) = 227 min, shown as ≈ 3 h 45 min. Not walked."
+  lunchStop:
+    value: "Lunch at Plac Nowy, ≈ 45 min (13:26–14:10)"
+    source: null
+    checked: 2026-10-31
+    status: estimate
+    note: "Planned time from research/krakow-route-decision.md; not walked."

@@ -1,0 +1,146 @@
+---
+// One Inspiration tile in the Figma v2 variants (DS v2 "Masters / v2 Tiles & cards"):
+// photo (Tile / Photo L or M), split (Tile / Split), text (Tile / Text), tip (Tile / Tip), audio (Tile / Audio),
+// card (Card / Place). Stories and lists link to /inspirations/<slug>; a tip is a quote; an audio tile plays
+// the Site track right on the page (one track at a time) and links to the Site.
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import TilePhoto from './TilePhoto.astro';
+import CardPlace from './CardPlace.astro';
+import type { InspirationCard } from '../lib/data';
+
+interface Props {
+  item: InspirationCard;
+  variant: 'photo-L' | 'photo-M' | 'split' | 'text' | 'tip' | 'audio' | 'card';
+  /** Tonal step for flat tiles (text, tip). */
+  tone?: string;
+  as?: 'h2' | 'h3' | 'p';
+  class?: string;
+}
+const { item, variant, tone = 'step-1', as: H = 'h3', class: className } = Astro.props;
+const link = item.type === 'story' ? 'Read the story' : 'See the list';
+const mmss = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '');
+---
+
+{
+  (variant === 'photo-L' || variant === 'photo-M') && (
+    <TilePhoto size={variant === 'photo-L' ? 'L' : 'M'} as={H} class:list={['it', className]} href={item.href} photo={item.photo} tag={item.overline} title={item.title} body={item.body} linkLabel={item.href ? link : undefined} />
+  )
+}
+{
+  variant === 'split' && (
+    <a class:list={['it', 'split', className]} href={item.href}>
+      <Photo photo={item.photo} class="split-photo" sizes="(max-width: 720px) 100vw, 300px" />
+      <span class="split-text on-tint">
+        <span class="overline">{item.overline}</span>
+        <H class="t-title">{item.title}</H>
+        {item.body && <span class="t-body">{item.body}</span>}
+        <span class="t-link">{link}<Icon name="arrow-right" size={16} /></span>
+      </span>
+    </a>
+  )
+}
+{
+  variant === 'text' && (
+    <a class:list={['it', 'text', 'on-tint', tone, className]} href={item.href}>
+      <span class="overline">{item.overline}</span>
+      <span class="t-main"><H class="t-title">{item.title}</H>{item.body && <span class="t-body">{item.body}</span>}</span>
+      <span class="t-link">{link}<Icon name="arrow-right" size={16} /></span>
+    </a>
+  )
+}
+{
+  variant === 'tip' && item.tip && (
+    <figure class:list={['it', 'tip', 'on-tint', tone.replace('step', 'warm'), className]}>
+      <p class="overline">Quick tip</p>
+      <blockquote class="tip-text">“{item.tip.text}”</blockquote>
+      <figcaption class="caption">{item.tip.about}</figcaption>
+    </figure>
+  )
+}
+{
+  variant === 'audio' && item.audio && (
+    <div class:list={['it', 'audio', className]} data-audio-tile>
+      <Photo photo={item.photo} tone="dark" class="audio-photo" sizes="(max-width: 720px) 60vw, 320px" />
+      <span class="audio-scrim" aria-hidden="true"></span>
+      <span class="audio-bottom">
+        <span class="audio-text">
+          <span class="tag audio-tag"><Icon name="headphones" size={14} />{item.overline}</span>
+          <a class="audio-title" href={item.audio.siteHref}>{item.title}</a>
+        </span>
+        <button class="audio-play" type="button" data-src={item.audio.file} aria-label={`Play: ${item.title}${item.audio.seconds ? `, ${mmss(item.audio.seconds)}` : ''}`}>
+          <Icon name="play" size={18} class="i-play" /><Icon name="pause" size={18} class="i-pause" />
+        </button>
+      </span>
+    </div>
+  )
+}
+{
+  variant === 'card' && <CardPlace href={item.href ?? item.audio?.siteHref} photo={item.photo} overline={item.overline} title={item.title} meta={item.cityName} />
+}
+
+<script>
+  // One shared player for every audio tile on the page; the same track may have more than one tile,
+  // so state follows the source, not the button. A second tap pauses.
+  const player = new Audio();
+  player.preload = 'none';
+  let src = '';
+  const buttons = () => [...document.querySelectorAll<HTMLButtonElement>('[data-audio-tile] .audio-play')];
+  const setState = (on: boolean, which = src) =>
+    buttons().filter((b) => b.dataset.src === which).forEach((b) => {
+      b.closest('[data-audio-tile]')?.classList.toggle('playing', on);
+      b.setAttribute('aria-label', b.getAttribute('aria-label')!.replace(/^(Play|Pause): /, on ? 'Pause: ' : 'Play: '));
+    });
+  buttons().forEach((btn) =>
+    btn.addEventListener('click', () => {
+      if (btn.dataset.src === src && !player.paused) { player.pause(); return; }
+      document.querySelectorAll<HTMLAudioElement>('audio').forEach((a) => a.pause());
+      if (btn.dataset.src !== src) { setState(false); src = btn.dataset.src!; player.src = src; }
+      player.play().catch(() => setState(false));
+    }),
+  );
+  player.addEventListener('play', () => setState(true));
+  player.addEventListener('pause', () => setState(false));
+  player.addEventListener('ended', () => setState(false));
+</script>
+
+<style>
+  .split { display: flex; min-height: 272px; border-radius: var(--qg-radius-2xl); overflow: hidden; color: inherit; text-decoration: none; background: var(--qg-color-bg-sky); }
+  .split :global(.split-photo) { width: 300px; flex-shrink: 0; height: auto; }
+  .split-text { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--qg-spacing-10); padding: var(--qg-spacing-28); }
+  .text { display: flex; flex-direction: column; justify-content: space-between; gap: var(--qg-spacing-16); min-height: 200px; padding: var(--qg-spacing-24); border-radius: var(--qg-radius-2xl); color: inherit; text-decoration: none; }
+  .text.step-1 { background: var(--qg-color-bg-surface); }
+  .text.step-2 { background: var(--qg-color-bg-surface-2); }
+  .text.step-3 { background: var(--qg-color-bg-surface-3); }
+  .text.step-4 { background: var(--qg-color-bg-surface-4); }
+  .t-main { display: grid; gap: var(--qg-spacing-8); }
+  .t-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; }
+  .split:hover .t-title, .text:hover .t-title { text-decoration: underline; text-underline-offset: 3px; }
+  .t-body { font-size: 14px; line-height: 1.45; color: var(--qg-color-text-secondary); }
+  .t-link { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); font-size: 16px; font-weight: 700; color: var(--qg-text-accent-strong); }
+  .tip { display: flex; flex-direction: column; justify-content: space-between; gap: var(--qg-spacing-16); min-height: 220px; margin: 0; padding: var(--qg-spacing-24); border-radius: var(--qg-radius-2xl); background: var(--qg-color-bg-warm); }
+  .tip.warm-2 { background: var(--qg-color-bg-warm-2); }
+  .tip.warm-3 { background: var(--qg-color-bg-warm-3); }
+  .tip.warm-4 { background: var(--qg-color-bg-warm-4); }
+  .tip-text { margin: 0; font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; }
+  .audio { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: 220px; padding: var(--qg-spacing-20); border-radius: var(--qg-radius-2xl); overflow: hidden; color: var(--qg-color-text-inverse); }
+  .audio :global(.audio-photo) { position: absolute; inset: 0; z-index: -2; }
+  .audio-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 13, 26, 0) 40%, rgba(8, 13, 26, 0.75)); }
+  .audio-text { display: grid; justify-items: start; gap: var(--qg-spacing-8); min-width: 0; }
+  .audio-tag { display: inline-flex; align-items: center; gap: var(--qg-spacing-4); }
+  .audio-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--qg-spacing-12); }
+  .audio-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; color: inherit; text-decoration: none; }
+  .audio-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .audio-play { flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--qg-radius-full); background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); cursor: pointer; }
+  .audio-play:focus-visible { outline: 3px solid var(--qg-color-accent-sun); outline-offset: 2px; }
+  .audio :global(.i-pause), .audio.playing :global(.i-play) { display: none; }
+  .audio.playing :global(.i-pause) { display: block; }
+  @media (max-width: 720px) {
+    .split { flex-direction: column; min-height: 0; }
+    .split :global(.split-photo) { width: 100%; height: 180px; }
+    .split-text, .text, .tip { padding: var(--qg-spacing-20); }
+    .text, .tip { min-height: 0; }
+    .t-title { font-size: 18px; }
+    .tip-text { font-size: 16px; }
+  }
+</style>

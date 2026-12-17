@@ -1,0 +1,513 @@
+---
+// Site page: /barcelona/la-pedrera — Figma V2 · D4 (320:2244), mobile V2 · 04 (326:914).
+// Blocks without data (short answer, audio player, Along the Way, Related reading) are not rendered.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CountryCrumb from '../../components/CountryCrumb.astro';
+import Icon from '../../components/Icon.astro';
+import TilePhoto from '../../components/TilePhoto.astro';
+import CardPlace from '../../components/CardPlace.astro';
+import RowPlace from '../../components/RowPlace.astro';
+import AudioPlayer from '../../components/AudioPlayer.astro';
+import { LICENSE_INFO, PLACE_KIND, VISIT_LABEL, factLabel, getPlacesNear, firstPhoto, formatDate, getCity, getExploreVariants, getSites } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const sites = await getCollection('sites');
+  return sites.map((s) => ({ params: { city: s.data.city.id, site: s.data.slug }, props: { site: s } }));
+}
+
+const { site } = Astro.props;
+const d = site.data;
+const cityId = d.city.id;
+const city = await getCity(cityId);
+if (!city) throw new Error(`City ${cityId} is missing from content/cities.yaml`);
+const { Content } = await render(site);
+const facts = Object.entries(d.practical);
+// Unverified = not published: a to-recheck value never reaches the page.
+const NOT_CONFIRMED = 'Not confirmed. Check the official site.';
+const tracks = d.audio.filter((t) => t.script);
+// Real length when the MP3 exists (ffprobe seconds), else the script estimate.
+const audioMinutes = Math.max(1, Math.round(tracks.reduce((sum, t) => sum + (t.seconds ? t.seconds / 60 : t.minutes), 0)));
+const playable = tracks.filter((t) => t.file);
+const isoDuration = (s: number) => `PT${Math.floor(s / 60)}M${s % 60}S`;
+// Every source behind the page, once each, in the order first used.
+const sources = [...new Set([...facts, ...Object.entries(d.facts)].map(([, f]) => f.source).filter((s): s is string => !!s))];
+const allChecked = [...facts, ...Object.entries(d.facts)].map(([, f]) => f.checked.getTime());
+const sourcesChecked = allChecked.length ? new Date(Math.max(...allChecked)) : null;
+const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+const lastChecked = facts.length ? new Date(Math.max(...facts.map(([, f]) => f.checked.getTime()))) : null;
+
+// Icons for the Plan your visit rows (Figma: map-pin, clock, ticket, footprints, info).
+const FACT_ICON: Record<string, 'map-pin' | 'clock' | 'ticket' | 'footprints' | 'info' | 'calendar' | 'cloud-rain' | 'check'> = {
+  address: 'map-pin',
+  meetingPoint: 'map-pin',
+  hours: 'clock',
+  closed: 'calendar',
+  tickets: 'ticket',
+  freeEntry: 'ticket',
+  includes: 'check',
+  timeToAllow: 'footprints',
+  rain: 'cloud-rain',
+};
+
+// Place on the Explore walk: "Site 14 of 15", the leg to the next site, the next site.
+const variants = await getExploreVariants(cityId);
+const citySites = await getSites(cityId);
+const nameOf = (slug: string) => citySites.find((s) => s.data.slug === slug)?.data.name ?? slug;
+let route: { variant: string; title: string; n: number; total: number; nextSlug?: string; leg?: string; stops: string[] } | null = null;
+for (const v of variants) {
+  const stops = v.data.parts.flatMap((p) => p.stops);
+  const i = stops.findIndex((s) => s.site === d.slug);
+  if (i >= 0) {
+    route = {
+      variant: v.data.variant,
+      title: v.data.title.split('·')[0].trim(),
+      n: i + 1,
+      total: stops.length,
+      nextSlug: stops[i + 1]?.site,
+      leg: stops[i].next?.text,
+      stops: stops.map((s) => s.site),
+    };
+    break;
+  }
+}
+
+// Nearby sites: the neighbors on the walk (two after, then two before).
+const nearby = route
+  ? [route.n, route.n + 1, route.n - 2, route.n - 3, route.n - 4, route.n + 2]
+      .map((i) => route!.stops[i])
+      .filter((slug): slug is string => !!slug && slug !== d.slug)
+      .map((slug) => citySites.find((s) => s.data.slug === slug))
+      .filter((s) => s !== undefined)
+      .slice(0, 4)
+  : [];
+
+const along = await getPlacesNear(cityId, d.slug);
+
+// "Pantheon (Basilica di Santa Maria ad Martyres)"; no brackets when the official name repeats the name.
+const showOfficial = d.officialName && !d.name.toLowerCase().includes(d.officialName.toLowerCase()) && !d.officialName.toLowerCase().includes(d.name.toLowerCase());
+const heading = showOfficial ? `${d.name} (${d.officialName})` : d.name;
+const tag = route ? `Site ${route.n} of ${route.total}${d.area ? ` · ${d.area}` : ''}` : d.area;
+const mapsUrl = d.geo
+  ? `https://www.google.com/maps/search/?api=1&query=${d.geo.lat},${d.geo.lng}`
+  : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.officialName ?? d.name}, ${city.data.name}`)}`;
+
+const toc = [
+  { id: 'story', label: 'The story' },
+  d.lookFor.length > 0 && { id: 'look-for', label: 'What to look for' },
+  tracks.length > 0 && { id: 'listen', label: 'Listen' },
+  d.faq.length > 0 && { id: 'questions', label: 'Questions' },
+  along.length > 0 && { id: 'along', label: 'Along the Way' },
+].filter((t): t is { id: string; label: string } => Boolean(t));
+
+// Fallback title, never cut mid-word: drop parts until it fits 60 characters.
+const title =
+  d.title ??
+  [`${d.name}, ${city.data.name}: what to know before you go`, `${d.name}: what to know before you go`, `${d.name}, ${city.data.name}`].find((t) => t.length <= 60) ??
+  d.name;
+const description = d.description ?? `${d.name} in ${city.data.name}: what to see, tickets, hours and how it fits a one-day walk.`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristAttraction',
+    name: d.name,
+    ...(d.officialName ? { alternateName: d.officialName } : {}),
+    ...(d.officialUrl ? { sameAs: d.officialUrl } : {}),
+    ...(d.geo ? { geo: { '@type': 'GeoCoordinates', latitude: d.geo.lat, longitude: d.geo.lng } } : {}),
+    containedInPlace: { '@type': 'City', name: city.data.name },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Cities', item: 'https://quickguide.app/cities' },
+      { '@type': 'ListItem', position: 2, name: city.data.name, item: `https://quickguide.app/${cityId}` },
+      { '@type': 'ListItem', position: 3, name: d.name, item: `https://quickguide.app/${cityId}/${d.slug}` },
+    ],
+  },
+  ...(d.faq.length
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        },
+      ]
+    : []),
+  ...playable.map((t) => ({
+    '@context': 'https://schema.org',
+    '@type': 'AudioObject',
+    name: `${t.title ?? d.name}: audio story`,
+    contentUrl: `https://quickguide.app${t.file}`,
+    encodingFormat: 'audio/mpeg',
+    inLanguage: 'en',
+    ...(t.seconds ? { duration: isoDuration(t.seconds) } : {}),
+    transcript: t.script,
+    about: { '@type': 'TouristAttraction', name: d.name },
+  })),
+];
+---
+
+<Base title={title} description={description} jsonLd={jsonLd} noindex={d.status === 'stub'} back={{ href: `/${cityId}`, label: city.data.name, title: d.name }}>
+  <div class="sp">
+    <nav class="container crumbs" aria-label="Breadcrumb">
+      <a href="/cities">Cities</a><span aria-hidden="true">/</span><CountryCrumb country={city.data.country} /><span aria-hidden="true">/</span><a href={`/${cityId}`}>{city.data.name}</a><span aria-hidden="true">/</span><span aria-current="page">{d.name}</span>
+    </nav>
+
+    <article class="container layout">
+      <div class="hero-col">
+        <TilePhoto size="L" as="h1" class="site-hero" photo={firstPhoto(site)} tag={tag} tagIcon="map-pin" title={heading} body={d.hook} />
+      </div>
+
+      <aside class="side">
+        <div class="plan">
+          <p class="overline">Plan your visit</p>
+          <div class="plan-btns">
+            {/* Outdoor Sites have nothing to book: the link is just the official page. */}
+            {d.officialUrl && <a class="btn btn-primary btn-block" href={d.officialUrl} rel="noopener"><Icon name="link" size={18} />{d.visit === 'outside' ? 'Official site' : 'Book on the official site'}</a>}
+            <a class="btn btn-secondary btn-block" href={mapsUrl} rel="noopener"><Icon name="navigation" size={18} />Open in Maps</a>
+          </div>
+          {
+            facts.length > 0 ? (
+              <dl class="facts">
+                {facts.map(([key, f]) => (
+                  <div class="fact">
+                    <Icon name={FACT_ICON[key] ?? 'info'} size={20} class="fact-icon" />
+                    <dt class="fact-label">{f.label ?? factLabel(key)}</dt>
+                    <dd class="fact-value">{f.status === 'to-recheck' ? NOT_CONFIRMED : f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p class="body-s muted">For hours and prices, see the official site.</p>
+            )
+          }
+          {lastChecked && <p class="caption">Last checked online {formatDate(lastChecked)}</p>}
+        </div>
+
+        <nav class="toc" aria-label="On this page">
+          <p class="overline toc-over">On this page</p>
+          <ul>
+            {toc.map((t, i) => <li><a class:list={{ active: i === 0 }} href={`#${t.id}`}>{t.label}</a></li>)}
+          </ul>
+        </nav>
+
+        {
+          d.skipIf && (
+            <div class="tip on-tint">
+              <p class="overline">Quick tip</p>
+              <p class="tip-text">{d.skipIf}</p>
+              <p class="caption">{d.name}</p>
+            </div>
+          )
+        }
+      </aside>
+
+      <div class="main">
+        {
+          playable.length > 0 && (
+            <div class="players">
+              {playable.map((t, i) => (
+                <AudioPlayer
+                  src={t.file!}
+                  seconds={t.seconds}
+                  title={`Listen · ${t.title ?? d.name}`}
+                  meta={i === 0 ? 'AI voice · transcript below' : 'AI voice · second track'}
+                />
+              ))}
+            </div>
+          )
+        }
+        {
+          d.shortAnswer && (
+            <div class="short-answer">
+              <p class="overline">Short answer</p>
+              <p class="answer">{d.shortAnswer}</p>
+            </div>
+          )
+        }
+
+        <section id="story" class="block">
+          <h2 class="heading-m">The story</h2>
+          <div class="prose body-l"><Content /></div>
+        </section>
+
+        {
+          d.lookFor.length > 0 && (
+            <section id="look-for" class="block">
+              <h2 class="heading-m">What to look for</h2>
+              <ul class="look">
+                {d.lookFor.map((l) => <li>{l}</li>)}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          tracks.length > 0 && (
+            <section id="listen" class="transcript" aria-labelledby="listen-title">
+              <div class="t-head">
+                <Icon name="headphones" size={20} />
+                <h2 id="listen-title" class="t-title">Transcript</h2>
+                <span class="caption t-meta">Audio · {audioMinutes} min · AI voice</span>
+              </div>
+              <div class="t-body" data-transcript>
+                {tracks.map((t) => (
+                  <>
+                    {t.title && tracks.length > 1 && <h3 class="t-track">{t.title}</h3>}
+                    {t.script!.split(/\n\s*\n/).map((para) => <p>{para.trim()}</p>)}
+                  </>
+                ))}
+              </div>
+              <button class="t-more" type="button" hidden data-transcript-toggle>
+                <span>Show full transcript</span><Icon name="chevron-down" size={16} />
+              </button>
+            </section>
+          )
+        }
+
+        {
+          d.faq.length > 0 && (
+            <section id="questions" class="block">
+              <h2 class="heading-m">Questions about {d.name}</h2>
+              <div class="faq">
+                {d.faq.map((f, i) => (
+                  <details open={i === 0}>
+                    <summary>
+                      <h3 class="faq-q">{f.q}</h3>
+                      <Icon name="chevron-down" size={20} class="faq-chev" />
+                    </summary>
+                    <p class="faq-a">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        {
+          (sources.length > 0 || d.photos.length > 0) && (
+            <section class="sources">
+              <h2 class="heading-xs">Sources</h2>
+              <ul class="body-s">
+                {sources.map((s) => (
+                  <li>
+                    <a href={s} rel="noopener">{hostOf(s)}</a> <span class="muted">{decodeURI(new URL(s).pathname).replace(/\/$/, '') || '/'}</span>
+                  </li>
+                ))}
+              </ul>
+              {sourcesChecked && <p class="caption">Last checked online {formatDate(sourcesChecked)}</p>}
+              {d.photos.length > 0 && (
+                <p class="caption">
+                  Photos:{' '}
+                  {d.photos.map((ph, i) => (
+                    <>
+                      {i > 0 && '; '}
+                      {ph.sourceUrl ? <a href={ph.sourceUrl} rel="noopener">{ph.credit}</a> : ph.credit}
+                      {LICENSE_INFO[ph.license]?.url && <> (<a href={LICENSE_INFO[ph.license].url} rel="license noopener">{LICENSE_INFO[ph.license].label}</a>)</>}
+                    </>
+                  ))}
+                </p>
+              )}
+            </section>
+          )
+        }
+      </div>
+    </article>
+
+    {
+      along.length > 0 && (
+        <section class="container section" id="along" aria-labelledby="along-title">
+          <div class="section-head">
+            <div>
+              <h2 id="along-title" class="heading-l">Along the Way</h2>
+              <p class="sub">Worth a stop on your way out.</p>
+            </div>
+          </div>
+          <ul class="along">
+            {along.map((p) => (
+              <li>
+                <RowPlace
+                  href={p.data.officialUrl}
+                  photo={p.data.photos[0] ?? null}
+                  kind={p.data.kind}
+                  overline={[PLACE_KIND[p.data.kind] ?? p.data.kind, p.data.area].join(' · ')}
+                  title={p.data.name}
+                  meta={p.data.why}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      route && (
+        <section class="container section">
+          <div class="band-inverse in-explore">
+            <div class="ie-text">
+              <p class="overline ie-over">In Explore · {route.title}</p>
+              <h2 class="heading-m">
+                Site {route.n} of {route.total}
+                {route.nextSlug && ` · next: ${nameOf(route.nextSlug)}`}
+              </h2>
+              {route.leg && <p class="body-m muted">{route.leg}</p>}
+            </div>
+            <div class="ie-actions">
+              <a class="btn btn-inverse" href={`/${cityId}/explore/${route.variant}#site-${route.n}`}><Icon name="map" size={18} />Open in Explore</a>
+              {route.nextSlug && <a class="ie-next" href={`/${cityId}/${route.nextSlug}`}>Next site<Icon name="arrow-right" size={18} /></a>}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      nearby.length > 0 && (
+        <section class="container section" aria-labelledby="nearby-title">
+          <div class="section-head">
+            <h2 id="nearby-title" class="heading-l">Nearby sites</h2>
+            <a class="more-link strong" href={`/${cityId}#top-sites`}>
+              <span class="desktop-text">All {citySites.filter((s) => s.data.status !== 'stub').length} sites</span>
+              <span class="mobile-text">All {citySites.filter((s) => s.data.status !== 'stub').length}</span>
+              <Icon name="arrow-right" size={18} class="desktop-icon" />
+            </a>
+          </div>
+          <ul class="nearby">
+            {nearby.map((s) => (
+              <li>
+                <CardPlace href={`/${cityId}/${s.data.slug}`} photo={firstPhoto(s)} overline={s.data.area} title={s.data.name} meta={VISIT_LABEL[s.data.visit]} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  // Transcript: show the first lines, the rest on "Show full transcript". Without JS the full text shows.
+  document.querySelectorAll<HTMLElement>('[data-transcript]').forEach((body) => {
+    const btn = body.parentElement?.querySelector<HTMLButtonElement>('[data-transcript-toggle]');
+    if (!btn) return;
+    body.classList.add('clamped');
+    btn.hidden = false;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', () => {
+      const open = body.classList.toggle('clamped') === false;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('span')!.textContent = open ? 'Show less' : 'Show full transcript';
+    });
+  });
+</script>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: var(--qg-spacing-8); padding-top: var(--qg-spacing-20); font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumbs [aria-current] { color: var(--qg-color-text-primary); }
+
+  .layout {
+    display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 1fr); column-gap: 64px;
+    grid-template-areas: 'hero side' 'main side'; align-items: start; padding-top: var(--qg-spacing-40);
+  }
+  .hero-col { grid-area: hero; }
+  .side { grid-area: side; position: sticky; top: var(--qg-spacing-24); display: grid; gap: var(--qg-spacing-24); }
+  .main { grid-area: main; display: flex; flex-direction: column; gap: var(--qg-spacing-40); padding-top: var(--qg-spacing-40); }
+  .hero-col :global(.site-hero) { height: 480px; }
+
+  .plan { display: grid; gap: var(--qg-spacing-16); padding: var(--qg-spacing-28); border-radius: var(--qg-radius-2xl); background: var(--qg-color-bg-surface); }
+  .plan-btns { display: grid; gap: var(--qg-spacing-12); }
+  .plan .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--qg-spacing-8); }
+  .facts { display: grid; gap: var(--qg-spacing-14); margin: 0; }
+  .fact { display: grid; grid-template-columns: 20px 1fr; column-gap: var(--qg-spacing-12); row-gap: var(--qg-spacing-2); }
+  .fact :global(.fact-icon) { grid-row: 1 / span 2; margin-top: 1px; }
+  .fact-label { font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .fact-value { margin: 0; font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+
+  .toc ul { list-style: none; display: grid; margin-top: var(--qg-spacing-8); border-left: 2px solid var(--qg-color-border-default); }
+  .toc-over { color: var(--qg-color-text-secondary); }
+  .toc a { display: block; margin-left: -2px; padding: var(--qg-spacing-6) var(--qg-spacing-12); border-left: 2px solid transparent; font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); text-decoration: none; }
+  .toc a:hover { color: var(--qg-color-text-primary); }
+  .toc a.active { border-left-color: var(--qg-color-accent-sun); color: var(--qg-color-text-primary); font-weight: 600; }
+
+  .tip { display: grid; gap: var(--qg-spacing-6); padding: var(--qg-spacing-20) var(--qg-spacing-24); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-warm); }
+  .tip-text { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+
+  .block { display: grid; gap: var(--qg-spacing-16); }
+  .look { list-style: none; display: grid; gap: var(--qg-spacing-16); font-size: 18px; line-height: 1.6; }
+
+  .players { display: grid; gap: var(--qg-spacing-12); }
+  .transcript { padding: var(--qg-spacing-20); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-surface); display: grid; gap: var(--qg-spacing-12); }
+  .t-head { display: flex; align-items: center; gap: var(--qg-spacing-10); }
+  .t-title { font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .t-meta { margin-left: auto; }
+  .t-body { display: grid; gap: var(--qg-spacing-12); font-size: 15px; line-height: 1.5; color: var(--qg-color-text-secondary); }
+  .t-body.clamped { max-height: calc(15px * 1.5 * 5); overflow: hidden; mask-image: linear-gradient(180deg, #000 60%, transparent); }
+  .t-track { font-size: 15px; font-weight: 700; color: var(--qg-color-text-primary); }
+  .t-more { justify-self: start; display: inline-flex; align-items: center; gap: var(--qg-spacing-4); padding: 0; border: 0; background: none; font: 600 14px/1.2 var(--qg-font-body); color: var(--qg-color-text-accent); cursor: pointer; }
+  .t-more[hidden] { display: none; }
+  .t-more[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
+
+  .faq { display: grid; }
+  .faq details { border-bottom: 1px solid var(--qg-color-border-default); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--qg-spacing-16); padding: var(--qg-spacing-24) 0; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq-q { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .faq :global(.faq-chev) { flex-shrink: 0; transition: transform 0.15s; }
+  .faq details[open] :global(.faq-chev) { transform: rotate(180deg); }
+  .faq-a { padding-bottom: var(--qg-spacing-24); font-size: 18px; line-height: 1.6; color: var(--qg-color-text-secondary); }
+
+  .sources { display: grid; gap: var(--qg-spacing-8); }
+  .sources ul { padding-left: var(--qg-spacing-20); display: grid; gap: var(--qg-spacing-4); }
+  .sources .muted { overflow-wrap: anywhere; }
+
+  .in-explore { display: flex; align-items: center; justify-content: space-between; gap: var(--qg-spacing-32); padding: var(--qg-spacing-32) var(--qg-spacing-40); }
+  .ie-text { display: grid; gap: var(--qg-spacing-8); }
+  .ie-over { color: var(--qg-color-accent-sun); }
+  .ie-actions { display: flex; align-items: center; gap: var(--qg-spacing-24); flex-shrink: 0; }
+  .ie-actions .btn { display: inline-flex; align-items: center; gap: var(--qg-spacing-8); }
+  .ie-next { display: inline-flex; align-items: center; gap: var(--qg-spacing-6); font-weight: 700; font-size: 16px; color: var(--qg-color-accent-sun); text-decoration: none; }
+  .ie-next:hover { text-decoration: underline; }
+
+  .mobile-text { display: none; }
+  .along { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--qg-spacing-16); }
+  .nearby { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--qg-spacing-20); }
+
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--qg-spacing-40); }
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hero' 'side' 'main'; row-gap: var(--qg-spacing-24); }
+    .side { position: static; }
+    .toc { display: none; }
+    .main { padding-top: 0; }
+  }
+
+  @media (max-width: 720px) {
+    .sp { --qg-gutter: 16px; }
+    .crumbs { display: none; }
+    .layout { padding-top: var(--qg-spacing-4); row-gap: var(--qg-spacing-16); }
+    .hero-col :global(.site-hero) { height: 400px; }
+    .plan { padding: var(--qg-spacing-20); }
+    .main { gap: var(--qg-spacing-32); }
+    .block h2 { font-size: 22px; line-height: 1.15; }
+    .look, .faq-a { font-size: 16px; }
+    .faq-q { font-family: var(--qg-font-body); font-size: 15px; line-height: 1.3; }
+    .in-explore { flex-direction: column; align-items: stretch; padding: var(--qg-spacing-24) var(--qg-spacing-20); gap: var(--qg-spacing-16); }
+    .in-explore h2 { font-size: 22px; line-height: 1.15; }
+    .ie-actions { flex-direction: column; align-items: stretch; gap: var(--qg-spacing-12); }
+    .ie-actions .btn { justify-content: center; }
+    .ie-next { justify-content: center; }
+    .section-head .heading-l { font-size: 22px; line-height: 1.15; }
+    .section-head :global(.desktop-icon), .desktop-text { display: none; }
+    .mobile-text { display: inline; }
+    .along { grid-template-columns: minmax(0, 1fr); gap: var(--qg-spacing-12); }
+    .nearby { display: flex; overflow-x: auto; gap: var(--qg-spacing-12); scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: calc(-1 * var(--qg-gutter)); }
+    .nearby li { flex: 0 0 160px; scroll-snap-align: start; }
+  }
+</style>

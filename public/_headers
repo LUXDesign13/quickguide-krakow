@@ -1,0 +1,6 @@
+# Cloudflare Workers Static Assets headers (copied to dist/ by Astro).
+# The workers.dev host and its preview URLs are temporary mirrors of quickguide.app:
+# keep them out of search results. The custom domain does not match this rule,
+# so the noindex goes away by itself once quickguide.app is connected.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

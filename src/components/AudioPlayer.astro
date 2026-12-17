@@ -1,0 +1,194 @@
+---
+// Audio / Player v2.2 (Figma 733:5159, approved 2026-10-31): seek by dragging the handle or tapping the bar
+// (finger, mouse or keys), −15 / +15, time played and time left. Compact = the Explore variant.
+// Native <audio>, preload="none" so nothing downloads until the visitor presses play.
+// Without JS the custom controls stay hidden and the browser's own controls show instead.
+import Icon from './Icon.astro';
+
+interface Props {
+  src: string;
+  title: string;
+  seconds?: number;
+  meta?: string;
+  class?: string;
+  compact?: boolean;
+}
+
+const { src, title, seconds, meta, class: className, compact = false } = Astro.props;
+const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const duration = seconds ? fmt(seconds) : '';
+---
+
+<div class:list={['player', { compact }, className]} data-player data-seconds={seconds ?? ''}>
+  <div class="head">
+    <p class="title">{title}</p>
+    {compact ? duration && <p class="time caption" data-time data-total={duration}>{duration}</p> : meta && <p class="meta caption">{meta}</p>}
+  </div>
+  <div class="seek" data-seek hidden role="slider" tabindex="0" aria-label={`Position in ${title}`} aria-valuemin="0" aria-valuemax={seconds ?? 0} aria-valuenow="0" aria-valuetext={`0:00 of ${duration || 'the track'}`}>
+    <span class="track"><span class="played" data-played></span><span class="thumb" data-thumb></span></span>
+  </div>
+  {!compact && (
+    <p class="times caption" data-times hidden>
+      <span data-elapsed>0:00</span>
+      <span data-left>{duration ? `−${duration}` : ''}</span>
+    </p>
+  )}
+  <div class="ctrls" data-ctrls hidden>
+    <button class="skip back" type="button" data-skip="-15" aria-label="Back 15 seconds">−15</button>
+    <button class="play" type="button" aria-label={`Play: ${title}`} data-play>
+      <Icon name="play" size={compact ? 16 : 22} class="i-play" />
+      <Icon name="pause" size={compact ? 16 : 22} class="i-pause" />
+    </button>
+    <button class="skip fwd" type="button" data-skip="15" aria-label="Forward 15 seconds">+15</button>
+  </div>
+  <audio src={src} preload="none" controls data-audio></audio>
+</div>
+
+<script>
+  const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  document.querySelectorAll<HTMLElement>('[data-player]').forEach((root) => {
+    const audio = root.querySelector<HTMLAudioElement>('[data-audio]')!;
+    const btn = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const seekEl = root.querySelector<HTMLElement>('[data-seek]')!;
+    const played = root.querySelector<HTMLElement>('[data-played]')!;
+    const thumb = root.querySelector<HTMLElement>('[data-thumb]')!;
+    const time = root.querySelector<HTMLElement>('[data-time]');
+    const elapsedEl = root.querySelector<HTMLElement>('[data-elapsed]');
+    const leftEl = root.querySelector<HTMLElement>('[data-left]');
+    const known = Number(root.dataset.seconds) || 0;
+    const total = () => (Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : known);
+    // JS is on: show the custom controls, hide the native ones.
+    audio.controls = false;
+    audio.hidden = true;
+    root.querySelectorAll<HTMLElement>('[data-seek], [data-times], [data-ctrls]').forEach((el) => (el.hidden = false));
+    root.classList.add('js');
+    const label = btn.getAttribute('aria-label')!.replace(/^Play: /, '');
+
+    let dragging = false;
+    function paint(sec: number) {
+      const d = total();
+      const pct = d ? Math.min(100, (sec / d) * 100) : 0;
+      played.style.width = `${pct}%`;
+      thumb.style.left = `${pct}%`;
+      seekEl.setAttribute('aria-valuenow', String(Math.floor(sec)));
+      seekEl.setAttribute('aria-valuetext', `${fmt(sec)} of ${d ? fmt(d) : 'the track'}`);
+      if (elapsedEl) elapsedEl.textContent = fmt(sec);
+      if (leftEl && d) leftEl.textContent = `−${fmt(Math.max(0, d - sec))}`;
+      if (time) time.textContent = sec > 0 ? `${fmt(sec)} / ${time.dataset.total}` : time.dataset.total!;
+    }
+    // Seeking before the first play: load the metadata first, then jump.
+    function seekTo(sec: number) {
+      const go = () => {
+        audio.currentTime = Math.max(0, Math.min(audio.duration || total(), sec));
+        paint(audio.currentTime);
+      };
+      if (audio.readyState >= 1) go();
+      else {
+        paint(Math.max(0, Math.min(total(), sec)));
+        audio.addEventListener('loadedmetadata', go, { once: true });
+        audio.load();
+      }
+    }
+
+    btn.addEventListener('click', () => {
+      if (audio.paused) {
+        // One track at a time on the page.
+        document.querySelectorAll<HTMLAudioElement>('[data-audio]').forEach((a) => a !== audio && a.pause());
+        audio.play();
+      } else audio.pause();
+    });
+    audio.addEventListener('play', () => { root.classList.add('playing'); btn.setAttribute('aria-label', `Pause: ${label}`); });
+    audio.addEventListener('pause', () => { root.classList.remove('playing'); btn.setAttribute('aria-label', `Play: ${label}`); });
+    audio.addEventListener('timeupdate', () => { if (!dragging) paint(audio.currentTime); });
+    audio.addEventListener('loadedmetadata', () => { if (!dragging) paint(audio.currentTime); });
+    audio.addEventListener('ended', () => { audio.currentTime = 0; paint(0); });
+
+    // Drag the handle or tap the bar: finger, pen or mouse. Vertical swipes still scroll the page.
+    const ratioAt = (x: number) => {
+      const r = seekEl.querySelector<HTMLElement>('.track')!.getBoundingClientRect();
+      return Math.max(0, Math.min(1, (x - r.left) / r.width));
+    };
+    let pending = 0;
+    seekEl.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      seekEl.setPointerCapture(e.pointerId);
+      root.classList.add('dragging');
+      pending = ratioAt(e.clientX) * total();
+      paint(pending);
+    });
+    seekEl.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      pending = ratioAt(e.clientX) * total();
+      paint(pending);
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      root.classList.remove('dragging');
+      seekTo(pending);
+    };
+    seekEl.addEventListener('pointerup', end);
+    seekEl.addEventListener('pointercancel', end);
+    seekEl.addEventListener('keydown', (e) => {
+      const now = audio.readyState >= 1 ? audio.currentTime : Number(seekEl.getAttribute('aria-valuenow'));
+      const step: Record<string, number> = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 15, PageDown: -15 };
+      if (e.key in step) seekTo(now + step[e.key]);
+      else if (e.key === 'Home') seekTo(0);
+      else if (e.key === 'End') seekTo(total());
+      else return;
+      e.preventDefault();
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-skip]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const now = audio.readyState >= 1 ? audio.currentTime : Number(seekEl.getAttribute('aria-valuenow'));
+        seekTo(now + Number(b.dataset.skip));
+      }),
+    );
+  });
+</script>
+
+<style>
+  /* Site page (Figma Platform=Mobile / Desktop): title, seek bar, times, then −15 · play · +15. */
+  .player {
+    display: grid; gap: var(--qg-spacing-12);
+    padding: var(--qg-spacing-16);
+    border: 1px solid var(--qg-color-border-default); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-page);
+  }
+  .head { min-width: 0; display: grid; gap: var(--qg-spacing-2); }
+  .title { min-width: 0; font-weight: 700; font-size: 16px; line-height: 1.3; }
+  .time, .meta { color: var(--qg-color-text-secondary); }
+  .time, .times { font-variant-numeric: tabular-nums; }
+  .seek { position: relative; height: 20px; margin: -12px 0; padding: 12px 0; box-sizing: content-box; cursor: pointer; touch-action: pan-y; }
+  .seek[hidden], .times[hidden], .ctrls[hidden] { display: none; }
+  .track { position: absolute; left: 0; right: 0; top: calc(50% - 3px); height: 6px; border-radius: 3px; background: var(--qg-color-border-default); }
+  .played { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: var(--qg-color-accent-sun); }
+  .thumb { position: absolute; top: 50%; left: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 4px solid var(--qg-color-accent-sun); border-radius: 50%; background: var(--qg-color-bg-page); box-sizing: border-box; transition: transform 0.15s; }
+  .dragging .thumb, .seek:hover .thumb { transform: scale(1.15); }
+  .times { display: flex; justify-content: space-between; margin-top: calc(-1 * var(--qg-spacing-4)); color: var(--qg-color-text-secondary); }
+  .ctrls { display: flex; align-items: center; justify-content: center; gap: var(--qg-spacing-24); }
+  .play {
+    flex-shrink: 0; width: 56px; height: 56px; border: 0; border-radius: var(--qg-radius-full);
+    display: grid; place-items: center; cursor: pointer;
+    background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse);
+  }
+  .skip { width: 44px; height: 44px; border: 0; border-radius: var(--qg-radius-full); background: var(--qg-color-bg-surface); color: var(--qg-color-text-primary); font: 600 13px/1 var(--qg-font-body); font-variant-numeric: tabular-nums; cursor: pointer; }
+  .skip:hover { background: var(--qg-color-bg-surface-2); }
+  .play :global(.i-pause), .playing .play :global(.i-play) { display: none; }
+  .playing .play :global(.i-pause) { display: block; }
+  .play:focus-visible, .skip:focus-visible, .seek:focus-visible { outline: 2px solid var(--qg-color-accent-sun); outline-offset: 2px; }
+  audio { width: 100%; }
+
+  /* Explore (Figma Platform=Compact): play · title and time · −15 · +15, the seek bar under them. */
+  .compact { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: 'play head back fwd' 'seek seek seek seek'; column-gap: var(--qg-spacing-12); row-gap: var(--qg-spacing-8); padding: var(--qg-spacing-12); border-radius: var(--qg-radius-lg); }
+  .compact .head { grid-area: head; align-self: center; }
+  .compact .title { font-size: 15px; }
+  .compact .seek { grid-area: seek; }
+  .compact.js .ctrls { display: contents; }
+  .compact .play { grid-area: play; width: 40px; height: 40px; }
+  .compact .back { grid-area: back; }
+  .compact .fwd { grid-area: fwd; }
+  .compact .skip { width: 32px; height: 32px; font-size: 12px; align-self: center; }
+  .compact audio { grid-column: 1 / -1; }
+  .compact:not(.js) .head { grid-column: 1 / -1; }
+</style>

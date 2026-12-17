@@ -1,0 +1,297 @@
+---
+// Guide page: /barcelona/guides/park-guell-or-sagrada-familia — Figma V2 · D6 (321:2613), mobile V2 · 06 (326:1186).
+// Header (type tag, H1, updated) → photo → reading column (short answer, side-by-side table, prose sections,
+// "Do it in Explore", questions, sources) + sticky sidebar (On this page, Quick tip) → Related reading.
+// Only reviewed/published guides get a page.
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import CountryCrumb from '../../../components/CountryCrumb.astro';
+import Icon from '../../../components/Icon.astro';
+import Photo from '../../../components/Photo.astro';
+import CardPlace from '../../../components/CardPlace.astro';
+import { GUIDE_TYPE, firstPhoto, formatDate, getCity, getExploreVariants, getSites } from '../../../lib/data';
+
+export async function getStaticPaths() {
+  const guides = (await getCollection('guides')).filter((g) => g.data.status === 'reviewed' || g.data.status === 'published');
+  return guides.map((g) => ({ params: { city: g.data.city.id, slug: g.data.slug }, props: { guide: g, all: guides } }));
+}
+
+const { guide, all } = Astro.props;
+const d = guide.data;
+const cityId = d.city.id;
+const city = await getCity(cityId);
+if (!city) throw new Error(`City ${cityId} is missing from content/cities.yaml`);
+const { Content, headings } = await render(guide);
+const sites = await getSites(cityId);
+const bySlug = new Map(sites.map((s) => [s.data.slug, s]));
+const missing = d.sites.filter((s) => !bySlug.has(s));
+if (missing.length) throw new Error(`Guide ${guide.id}: unknown site(s) ${missing.join(', ')}`);
+
+const guidePhoto = (g: typeof guide) => g.data.photos[0] ?? (g.data.sites.map((s) => bySlug.get(s)).find((s) => s && firstPhoto(s)) ? firstPhoto(g.data.sites.map((s) => bySlug.get(s)).find((s) => s && firstPhoto(s))!) : null);
+const photo = guidePhoto(guide);
+
+// "Do it in Explore": the first Site of this guide that is on an Explore walk.
+const variants = await getExploreVariants(cityId);
+let explore: { href: string; title: string; site: string; n: number; total: number } | null = null;
+for (const v of variants) {
+  const stops = v.data.parts.flatMap((p) => p.stops.map((s) => s.site));
+  const hit = d.sites.find((s) => stops.includes(s));
+  if (hit) {
+    explore = { href: `/${cityId}/explore/${v.data.variant}#site-${stops.indexOf(hit) + 1}`, title: v.data.title.split('·')[0].trim(), site: bySlug.get(hit)!.data.name, n: stops.indexOf(hit) + 1, total: stops.length };
+    break;
+  }
+}
+
+const h2s = headings.filter((h) => h.depth === 2);
+const toc = [
+  { id: 'in-brief', label: 'In brief' },
+  d.comparison && { id: 'side-by-side', label: 'Side by side' },
+  ...h2s.map((h) => ({ id: h.slug, label: h.text })),
+  d.faq.length > 0 && { id: 'questions', label: 'Questions' },
+].filter((t): t is { id: string; label: string } => Boolean(t));
+
+const related = all.filter((g) => g.data.city.id === cityId && g.id !== guide.id).slice(0, 4);
+const factList = Object.values(d.facts);
+const sourceLinks = d.sources.length ? d.sources : [...new Set(factList.map((f) => f.source).filter((x): x is string => !!x))].map((url) => ({ title: new URL(url).hostname.replace(/^www\./, ''), url }));
+const typeLabel = `${GUIDE_TYPE[d.type]}${d.readMinutes ? ` · ${d.readMinutes} min read` : ''}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.title,
+    description: d.description,
+    dateModified: d.updated.toISOString().slice(0, 10),
+    about: { '@type': 'City', name: city.data.name },
+    mainEntityOfPage: `https://quickguide.app/${cityId}/guides/${d.slug}`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: city.data.name, item: `https://quickguide.app/${cityId}` },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `https://quickguide.app/${cityId}/guides` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: `https://quickguide.app/${cityId}/guides/${d.slug}` },
+    ],
+  },
+  ...(d.faq.length
+    ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]
+    : []),
+];
+---
+
+<Base title={d.title} description={d.description} jsonLd={jsonLd} back={{ href: `/${cityId}/guides`, label: 'Guides', title: d.title }}>
+  <div class="gp">
+    <nav class="container crumbs" aria-label="Breadcrumb">
+      <a href="/cities">Cities</a><span aria-hidden="true">/</span><CountryCrumb country={city.data.country} /><span aria-hidden="true">/</span><a href={`/${cityId}`}>{city.data.name}</a><span aria-hidden="true">/</span><a href={`/${cityId}/guides`}>Guides</a><span aria-hidden="true">/</span><span aria-current="page">{d.title}</span>
+    </nav>
+
+    <header class="container head">
+      <span class="tag">{typeLabel}</span>
+      <h1 class="title">{d.title}</h1>
+      <p class="caption">Updated {formatDate(d.updated)}</p>
+    </header>
+
+    {photo && <div class="container"><Photo photo={photo} class="g-photo" eager sizes="(max-width: 1440px) 100vw, 1280px" /></div>}
+
+    <div class="container layout">
+      <div class="main">
+        <div class="short-answer" id="in-brief">
+          <p class="overline">Short answer</p>
+          <p class="answer">{d.shortAnswer}</p>
+          <p class="caption">In brief · updated {formatDate(d.updated)}</p>
+        </div>
+
+        {
+          d.comparison && (
+            <div class="table-wrap" id="side-by-side">
+              <table class="side-by-side">
+                <caption class="visually-hidden">{d.comparison.columns.join(' or ')}</caption>
+                <thead>
+                  <tr><td></td>{d.comparison.columns.map((c) => <th scope="col">{c}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {d.comparison.rows.map((r) => (
+                    <tr><th scope="row">{r.label}</th>{r.values.map((v) => <td>{v}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )
+        }
+
+        <div class="prose g-body"><Content /></div>
+
+        {
+          explore && (
+            <div class="band">
+              <div class="band-text">
+                <p class="overline band-over">Do it in Explore</p>
+                <p class="band-title">{explore.site} is site {explore.n} in Explore · {explore.title}.</p>
+                <p class="band-sub">Follow all {explore.total} sites on one map, with a short story at each one.</p>
+              </div>
+              <a class="btn btn-inverse band-btn" href={explore.href}><Icon name="map" size={18} />Open Explore</a>
+            </div>
+          )
+        }
+
+        {
+          d.faq.length > 0 && (
+            <section id="questions" class="block">
+              <h2 class="heading-m">Questions</h2>
+              <div class="faq">
+                {d.faq.map((f, i) => (
+                  <details open={i === 0}>
+                    <summary>
+                      <h3 class="faq-q">{f.q}</h3>
+                      <Icon name="chevron-down" size={20} class="faq-chev" />
+                    </summary>
+                    <p class="faq-a">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )
+        }
+
+        {
+          sourceLinks.length > 0 && (
+            <section class="sources" aria-labelledby="g-sources">
+              <h2 id="g-sources" class="sources-title">Sources</h2>
+              <ul>{sourceLinks.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}</ul>
+            </section>
+          )
+        }
+      </div>
+
+      <aside class="side">
+        <nav class="toc" aria-label="On this page">
+          <p class="overline toc-over">On this page</p>
+          <ul>{toc.map((t, i) => <li><a class:list={{ active: i === 0 }} href={`#${t.id}`}>{t.label}</a></li>)}</ul>
+        </nav>
+        {
+          d.tip && (
+            <div class="tip on-tint">
+              <p class="overline">Quick tip</p>
+              <p class="tip-text">“{d.tip.text}”</p>
+              <p class="caption">{d.tip.about}</p>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="container section" aria-labelledby="related-title">
+          <div class="section-head">
+            <h2 id="related-title" class="heading-l">Related reading</h2>
+            <a class="more-link strong" href={`/${cityId}/guides`}>All {city.data.name} guides<Icon name="arrow-right" size={18} /></a>
+          </div>
+          <div class="related">
+            {related.map((g) => (
+              <CardPlace
+                href={`/${cityId}/guides/${g.data.slug}`}
+                photo={guidePhoto(g)}
+                overline={`${GUIDE_TYPE[g.data.type]}${g.data.readMinutes ? ` · ${g.data.readMinutes} min` : ''}`}
+                title={g.data.title}
+                meta={g.data.teaser}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: var(--qg-spacing-8); padding-top: var(--qg-spacing-48); font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumbs [aria-current] { color: var(--qg-color-text-primary); }
+  .head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--qg-spacing-16); padding-top: var(--qg-spacing-48); }
+  .tag { display: inline-flex; padding: var(--qg-spacing-6) var(--qg-spacing-12); border-radius: var(--qg-radius-full); background: var(--qg-color-bg-page); box-shadow: 0 0 0 1px var(--qg-color-border-default); font-size: 12px; font-weight: 600; line-height: 1.2; }
+  .title { max-width: 960px; font-family: var(--qg-font-heading); font-weight: 700; font-size: 64px; line-height: 0.98; letter-spacing: -0.03em; }
+  .gp :global(.g-photo) { height: 480px; margin-top: var(--qg-spacing-40); border-radius: var(--qg-radius-2xl); overflow: hidden; }
+
+  .layout { display: grid; grid-template-columns: 720px 496px; justify-content: space-between; align-items: start; padding-top: var(--qg-spacing-40); }
+  .main { display: flex; flex-direction: column; gap: var(--qg-spacing-40); min-width: 0; }
+  .side { position: sticky; top: var(--qg-spacing-24); display: grid; gap: var(--qg-spacing-24); }
+
+  .short-answer { display: grid; gap: var(--qg-spacing-8); }
+
+  .table-wrap { border: 1px solid var(--qg-color-border-default); border-radius: var(--qg-radius-xl); overflow: hidden; }
+  .side-by-side { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .side-by-side thead { background: var(--qg-color-bg-surface); }
+  .side-by-side th, .side-by-side td { padding: var(--qg-spacing-14) var(--qg-spacing-16); text-align: left; vertical-align: top; }
+  .side-by-side th { font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .side-by-side td { font-size: 15px; line-height: 1.5; color: var(--qg-color-text-secondary); }
+  .side-by-side tbody tr { border-top: 1px solid var(--qg-color-border-default); }
+
+  .g-body { font-size: 18px; line-height: 1.6; }
+  .g-body :global(h2) { font-family: var(--qg-font-heading); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; margin: var(--qg-spacing-40) 0 var(--qg-spacing-16); }
+  .g-body :global(h2:first-child) { margin-top: 0; }
+  .g-body :global(h3) { font-family: var(--qg-font-heading); font-weight: 700; font-size: 20px; line-height: 1.2; margin: var(--qg-spacing-24) 0 var(--qg-spacing-8); }
+  .g-body :global(ul), .g-body :global(ol) { padding-left: var(--qg-spacing-24); display: grid; gap: var(--qg-spacing-6); margin-top: var(--qg-spacing-12); }
+  .g-body :global(a) { color: var(--qg-color-text-accent); }
+  .g-body :global(table) { width: 100%; border-collapse: collapse; margin-top: var(--qg-spacing-16); font-size: 15px; }
+  .g-body :global(th), .g-body :global(td) { padding: var(--qg-spacing-10) var(--qg-spacing-12); border-bottom: 1px solid var(--qg-color-border-default); text-align: left; vertical-align: top; }
+
+  .band { display: flex; align-items: center; gap: var(--qg-spacing-24); padding: var(--qg-spacing-24) var(--qg-spacing-28); border-radius: var(--qg-radius-2xl); background: var(--qg-color-bg-inverse); color: var(--qg-color-text-inverse); }
+  .band-text { flex: 1; min-width: 0; display: grid; gap: var(--qg-spacing-6); }
+  .band-over { color: var(--qg-color-accent-sun); }
+  .band-title { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .band-sub { font-size: 13px; line-height: 1.4; color: var(--qg-color-text-inverse-muted); }
+  .band-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: var(--qg-spacing-8); }
+
+  .faq { display: grid; margin-top: var(--qg-spacing-16); }
+  .faq details { border-bottom: 1px solid var(--qg-color-border-default); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--qg-spacing-16); padding: var(--qg-spacing-24) 0; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq-q { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .faq :global(.faq-chev) { flex-shrink: 0; transition: transform 0.15s; }
+  .faq details[open] :global(.faq-chev) { transform: rotate(180deg); }
+  .faq-a { padding-bottom: var(--qg-spacing-24); font-size: 18px; line-height: 1.6; color: var(--qg-color-text-secondary); }
+
+  .sources { display: grid; gap: var(--qg-spacing-8); }
+  .sources-title { font-size: 16px; font-weight: 700; }
+  .sources ul { padding-left: var(--qg-spacing-20); display: grid; gap: var(--qg-spacing-4); font-size: 14px; overflow-wrap: anywhere; }
+
+  .toc ul { list-style: none; display: grid; margin-top: var(--qg-spacing-8); border-left: 2px solid var(--qg-color-border-default); }
+  .toc-over { color: var(--qg-color-text-secondary); }
+  .toc a { display: block; margin-left: -2px; padding: var(--qg-spacing-6) var(--qg-spacing-12); border-left: 2px solid transparent; font-size: 13px; line-height: 1.4; color: var(--qg-color-text-secondary); text-decoration: none; }
+  .toc a:hover { color: var(--qg-color-text-primary); }
+  .toc a.active { border-left-color: var(--qg-color-accent-sun); color: var(--qg-color-text-primary); font-weight: 600; }
+  .tip { display: grid; gap: var(--qg-spacing-6); padding: var(--qg-spacing-20) var(--qg-spacing-24); border-radius: var(--qg-radius-xl); background: var(--qg-color-bg-warm); }
+  .tip-text { font-family: var(--qg-font-heading); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+
+  .related { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--qg-spacing-24); }
+
+  @media (max-width: 1280px) {
+    .layout { grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--qg-spacing-40); }
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: minmax(0, 1fr); row-gap: var(--qg-spacing-24); }
+    .side { position: static; grid-row: 1; }
+    .toc { display: none; }
+    .related { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .gp { --qg-gutter: 16px; }
+    .crumbs { display: none; }
+    .head { padding-top: var(--qg-spacing-16); gap: var(--qg-spacing-10); }
+    .title { font-size: 34px; line-height: 1.05; }
+    .gp :global(.g-photo) { height: 240px; margin-top: var(--qg-spacing-20); }
+    .main { gap: var(--qg-spacing-32); }
+    .g-body { font-size: 16px; line-height: 1.65; }
+    .g-body :global(h2) { font-size: 22px; }
+    .side-by-side th, .side-by-side td { padding: var(--qg-spacing-10); font-size: 13px; }
+    .band { flex-direction: column; align-items: stretch; padding: var(--qg-spacing-20); }
+    .band-btn { justify-content: center; }
+    .faq-a { font-size: 16px; }
+    .faq-q { font-family: var(--qg-font-body); font-size: 15px; line-height: 1.3; }
+    .related { display: flex; overflow-x: auto; gap: var(--qg-spacing-12); margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+    .related > :global(*) { flex: 0 0 62%; }
+  }
+</style>

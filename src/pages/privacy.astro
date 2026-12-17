@@ -1,0 +1,41 @@
+---
+// Privacy — Figma V2 · D16 (340:3741), mobile V2 · 16 (341:1683).
+// Only what is true for the site today. The full legal text needs review before launch.
+import Base from '../layouts/Base.astro';
+import { formatDate } from '../lib/data';
+
+const updated = new Date('2026-10-30');
+const sections = [
+  { h: 'What we collect', p: 'Nothing that identifies you. The site has no accounts, and its forms are not connected yet, so they send nothing.' },
+  { h: 'Cookies and analytics', p: 'No tracking cookies, no ad networks and no analytics. Fonts are served from our own site.' },
+  { h: 'Maps', p: 'The Explore map loads its map tiles from OpenFreeMap, so your browser asks their servers for map pictures. The location button asks your browser for your position, which stays on your device.' },
+  { h: 'Links to other sites', p: 'Ticket and venue links go to official sites. Their own privacy policies apply there.' },
+];
+---
+
+<Base title="Privacy" description="How QuickGuide handles your data." noindex>
+  <section class="container page-top privacy">
+    <h1 class="display-l">Privacy</h1>
+    <p class="caption">Updated {formatDate(updated)}</p>
+    <div class="short-answer">
+      <p class="overline">Short answer</p>
+      <p class="answer">You don’t need an account to use QuickGuide, and we don’t use tracking cookies.</p>
+      <p class="caption">Privacy in brief · updated {formatDate(updated)}</p>
+    </div>
+    {
+      sections.map((s) => (
+        <section class="p-block">
+          <h2 class="heading-s">{s.h}</h2>
+          <p class="body-l">{s.p}</p>
+        </section>
+      ))
+    }
+    <p class="caption">Draft. The full privacy text needs legal review before launch.</p>
+  </section>
+</Base>
+
+<style>
+  .privacy { display: grid; gap: var(--qg-spacing-20); max-width: calc(640px + 2 * var(--qg-gutter)); margin-left: 0; padding-bottom: var(--qg-spacing-48); }
+  .privacy .short-answer { margin: var(--qg-spacing-8) 0; }
+  .p-block { display: grid; gap: var(--qg-spacing-8); }
+</style>

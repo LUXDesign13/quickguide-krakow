@@ -1,0 +1,535 @@
+# The 35 launch cities, in the order the user set (2026-10-29).
+# status: live = published; in-progress = being written; planned = not started.
+london:
+  name: London
+  country: United Kingdom
+  rank: 1
+  status: planned
+  pitch: "The Tower, St Paul's and Westminster Abbey, on foot, east to west, in one long day."
+  photos:
+    - file: "/photos/cities/london.jpg"
+      alt: "Big Ben tower in daylight beside a Westminster Underground sign and the old stone buildings around it"
+      credit: "Vision plug / Pexels"
+      creditUrl: "https://www.pexels.com/photo/view-of-the-big-ben-and-the-westminster-underground-station-sign-in-london-england-uk-15257861/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/view-of-the-big-ben-and-the-westminster-underground-station-sign-in-london-england-uk-15257861/"
+      license: "pexels"
+      checked: 2026-11-02
+      note: "Homepage photo, from the user's Pexels pick. Big Ben is the subject; the Underground sign is in the foreground. No faces. Portrait crop 3:4, self-hosted 1200 px."
+istanbul:
+  name: Istanbul
+  country: Türkiye
+  rank: 2
+  status: planned
+  pitch: "Hagia Sophia, the Blue Mosque and the Grand Bazaar, walkable in one long day from Sultanahmet to Taksim."
+  photos:
+    - file: "/photos/cities/istanbul.jpg"
+      alt: "Süleymaniye Mosque and its minarets above the Istanbul waterfront, with ferries at the quay in the foreground"
+      credit: "Okan DEMİRCAN / Pexels"
+      creditUrl: "https://www.pexels.com/photo/scenic-view-of-istanbul-skyline-with-suleymaniye-mosque-35463790/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/scenic-view-of-istanbul-skyline-with-suleymaniye-mosque-35463790/"
+      license: "pexels"
+      checked: 2026-11-02
+      note: "Homepage photo, from the user's Pexels pick. Mosque is the subject; boat names and a few shop signs are small and not the subject. No faces. Portrait crop 3:4, self-hosted 1200 px."
+paris:
+  name: Paris
+  country: France
+  rank: 3
+  status: planned
+  pitch: "Notre-Dame, the Louvre, the Arc de Triomphe and the Eiffel Tower, walkable in one long day."
+  photos:
+    - file: "/photos/cities/paris.jpg"
+      alt: "A quiet cobbled street in Paris with the Eiffel Tower rising between stone apartment buildings"
+      credit: "Betül Çürüktaş / Pexels"
+      creditUrl: "https://www.pexels.com/photo/a-street-with-a-view-of-the-eiffel-tower-27538832/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/a-street-with-a-view-of-the-eiffel-tower-27538832/"
+      license: "pexels"
+      checked: 2026-11-02
+      note: "Homepage photo, from the user's Pexels pick. Eiffel Tower is the subject, street is empty. No faces. Portrait crop 3:4, self-hosted 1200 px."
+barcelona:
+  name: Barcelona
+  country: Spain
+  rank: 4
+  status: planned
+  pitch: "Gaudí, the Gothic Quarter and the sea, walkable in one long day."
+  photos:
+    - file: "/photos/cities/barcelona.jpg"
+      alt: "Casa Batlló facade in Barcelona, with its mosaic walls, blue tiled roof and bone-shaped balconies"
+      credit: "Ciro Palomba / Pexels"
+      creditUrl: "https://www.pexels.com/photo/casa-batllo-facade-in-barcelona-spain-32251399/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/casa-batllo-facade-in-barcelona-spain-32251399/"
+      license: "pexels"
+      checked: 2026-11-02
+      note: "Homepage photo, from the user's Pexels pick. Casa Batlló is the subject; street signs and the neighbouring buildings are small. No faces. Portrait crop 3:4, self-hosted 1200 px."
+venice:
+  name: Venice
+  country: Italy
+  rank: 5
+  status: planned
+  pitch: "St Mark's, the Doge's Palace and the Grand Canal in one long day. On foot from the station, back by water."
+  photos:
+    - file: "/photos/cities/venice.jpg"
+      alt: "Gondolas on a green canal in Venice under the Bridge of Sighs, with gondoliers in striped shirts and tourists aboard"
+      credit: "Chinar Minar / Pexels"
+      creditUrl: "https://www.pexels.com/@chinar-minar-1265133847/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/gondolas-navigating-venice-s-historic-canals-36437435/"
+      license: "pexels"
+      checked: 2026-11-02
+      note: "Chosen by the user from Pexels for the Venice city card (rank 5). Bridge of Sighs and gondolas are the subject; tourists are small and turned away, gondoliers' faces are not shown. No logos. Full frame 9:16, self-hosted 1200 px; the card crops it to fit."
+rome:
+  name: Rome
+  country: Italy
+  rank: 6
+  status: planned
+  pitch: "The Colosseum, the Pantheon and the Vatican Museums, walkable in one long day."
+  photos:
+    - file: "/photos/cities/rome.jpg"
+      alt: "The dome of St Peter's Basilica above the rooftops of Rome, seen from the Janiculum hill"
+      credit: "Amaunet / Wikimedia Commons, CC BY-SA 3.0"
+      creditUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File%3A20110327_Roma_-_Gianicolo_006.jpg"
+      license: "cc-by-sa-3.0"
+      checked: 2026-10-30
+      note: "Daylight view over Rome with St Peter's dome, no people. Bare trees at right, light haze. Other Rome candidates were hazy or showed ruins only. Sky cropped, 1600 px."
+amsterdam:
+  name: Amsterdam
+  country: Netherlands
+  rank: 7
+  status: planned
+  photos:
+    - file: "/photos/cities/amsterdam.jpg"
+      alt: "The Prinsengracht canal in Amsterdam lined with trees, gabled brick houses and moored boats on a sunny day"
+      credit: "Zairon / Wikimedia Commons, CC BY-SA 4.0"
+      creditUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File%3AAmsterdam_Prinsengracht_29.jpg"
+      license: "cc-by-sa-4.0"
+      checked: 2026-10-30
+      note: "Daylight canal view. Parked cars visible; licence plates not legible; no faces. Self-hosted 1600 px."
+lisbon:
+  name: Lisbon
+  country: Portugal
+  rank: 8
+  status: planned
+  photos:
+    - file: "/photos/cities/lisbon.jpg"
+      alt: "Terracotta rooftops of Alfama in Lisbon falling toward the Tagus River under a clear blue sky"
+      credit: "Dale Cruse / Wikimedia Commons, CC BY 4.0"
+      creditUrl: "https://creativecommons.org/licenses/by/4.0/"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File%3AAlfama_Rooftops_and_Tagus_River_View%2C_Lisbon_%2854733828355%29.jpg"
+      license: "cc-by-4.0"
+      checked: 2026-10-30
+      note: "Daylight, Alfama rooftops and Tagus. Street-art mural bottom center is not the subject. Sky cropped, 1600 px. Review: could be swapped for a view with more landmarks."
+madrid:
+  name: Madrid
+  country: Spain
+  rank: 9
+  status: planned
+  photos:
+    - file: "/photos/cities/madrid.jpg"
+      alt: "Plaza Mayor in Madrid, with its red arcaded buildings, the Casa de la Panadería and the statue of Philip III"
+      credit: "Nemo / Wikimedia Commons, CC BY-SA 4.0"
+      creditUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File%3APlaza_Mayor_de_Madrid_%28panor%C3%A1mica%29.jpg"
+      license: "cc-by-sa-4.0"
+      checked: 2026-10-30
+      note: "Daylight panorama of Plaza Mayor. No usable skyline found under allowed licences: the night shot and CC BY-SA 2.0 Gran Via shots were rejected. People are small. Self-hosted 1600 px."
+prague:
+  name: Prague
+  country: Czechia
+  rank: 10
+  status: planned
+  photos:
+    - file: "/photos/cities/prague.jpg"
+      alt: "Prague Castle and St Vitus Cathedral above the red roofs of Malá Strana, seen across the Vltava River"
+      credit: "Chris Caines / Wikimedia Commons, CC BY 2.0"
+      creditUrl: "https://creativecommons.org/licenses/by/2.0/"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File%3AView_of_Prague_Castle.jpg"
+      license: "cc-by-2.0"
+      checked: 2026-10-30
+      note: "Daylight, castle above Malá Strana from the river. Mild HDR/clarity look, reviewer to confirm it is not a heavy filter. Hazy aerial Prague shot rejected. Cropped, 1600 px."
+vienna:
+  name: Vienna
+  country: Austria
+  rank: 11
+  status: planned
+  photos:
+    - file: "/photos/cities/vienna.jpg"
+      alt: "Rooftops of Vienna's old town from St. Stephen's Cathedral, with the tiled cathedral roof and a green cupola in daylight"
+      credit: "Dietmar Rabich / Wikimedia Commons, CC BY-SA 4.0"
+      creditUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Wien,_Stephansdom,_Blick_vom_S%C3%BCdturm_--_2018_--_3271-3.jpg"
+      license: "cc-by-sa-4.0"
+      checked: 2026-10-31
+      note: "Taken 2018-06-17; category Views from St. Stephen's Cathedral, Vienna. Daylight view over the old town with the patterned cathedral roof, so it reads as Vienna, not one building. Replaces the Karlskirche-in-trees shot. No people, no logos. Looked at and rejected: Fabian Lackner and Andrzej Otrebski Donaustadt skyline shots (modern towers, not the old city). Other Rabich views from the South Tower (3274-6, 3280) were listed but not compared. Some modern towers are on the horizon; the foreground is the old town. Not cropped, 1600 px."
+budapest:
+  name: Budapest
+  country: Hungary
+  rank: 12
+  status: planned
+  photos:
+    - file: "/photos/cities/budapest.jpg"
+      alt: "The Danube in Budapest with the Chain Bridge, the Parliament building and St Stephen's Basilica on the Pest bank"
+      credit: "Marc Ryckaert (MJJR) / Wikimedia Commons, CC BY 3.0"
+      creditUrl: "https://creativecommons.org/licenses/by/3.0/"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File%3ABudapest_Panorama_R01.jpg"
+      license: "cc-by-3.0"
+      checked: 2026-10-30
+      note: "Daylight Danube panorama from Buda Castle Hill. Foliage in the foreground. Parliament night shot rejected (night, single building). Sky cropped, 1600 px."
+berlin:
+  name: Berlin
+  country: Germany
+  rank: 13
+  status: planned
+  pitch: "The Brandenburg Gate, Museum Island and the East Side Gallery, walkable in one long day, Oberbaum Bridge to Reichstag."
+  photos:
+    - file: "/photos/cities/berlin.jpg"
+      alt: "The Brandenburg Gate at the end of the Straße des 17. Juni, with Berlin Cathedral and the Rotes Rathaus beyond the Tiergarten"
+      credit: "Ввласенко / Wikimedia Commons, CC BY-SA 3.0"
+      creditUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File%3AView_of_the_Brandenburg_Gate_from_Victory_Column._Berlin%2C_Germany.jpg"
+      license: "cc-by-sa-3.0"
+      checked: 2026-10-30
+      note: "Daylight view from the Victory Column. Small billboard on a building is not the subject. Grey Reichstag-dome shot rejected (overcast). Cropped, 1600 px."
+munich:
+  name: Munich
+  country: Germany
+  rank: 14
+  status: planned
+  photos:
+    - file: "/photos/cities/munich.jpg"
+      alt: "Marienplatz in Munich with the Neues Rathaus, its clock tower and the twin domes of the Frauenkirche under a deep blue sky"
+      credit: "Guido Radig / Wikimedia Commons, CC BY 4.0"
+      creditUrl: "https://creativecommons.org/licenses/by/4.0/"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File%3AMarienplatz_mit_Rathaus_M%C3%BCnchen_%28Panorama%29_mit_Frauenkirche_%282019%29.jpg"
+      license: "cc-by-4.0"
+      checked: 2026-10-30
+      note: "Daylight panorama of Marienplatz. Pedestrians small, no faces as subject. Stitched panorama has mild distortion. Self-hosted 1600 px."
+milan:
+  name: Milan
+  country: Italy
+  rank: 15
+  status: planned
+  photos:
+    - file: "/photos/cities/milan.jpg"
+      alt: "The Porta Nuova skyline of Milan with the Unicredit Tower and Bosco Verticale, seen over a green park under a blue sky"
+      credit: "Francesco Ungaro / Wikimedia Commons, CC0"
+      creditUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File%3AMilan_skyline_skyscrapers_of_Porta_Nuova_business_district.jpg"
+      license: "cc0"
+      checked: 2026-10-30
+      note: "CC0, originally from Pexels (credit kept). Daylight, no people. Skyline instead of the Duomo piazza pano (crowd in the foreground). Sky cropped, 1600 px."
+florence:
+  name: Florence
+  country: Italy
+  rank: 16
+  status: planned
+  photos:
+    - file: "/photos/cities/florence.jpg"
+      alt: "Florence seen from Piazzale Michelangelo, with the Duomo dome, the Palazzo Vecchio tower, Santa Croce and the Arno bridges"
+      credit: "Ray in Manila / Wikimedia Commons, CC BY 2.0"
+      creditUrl: "https://creativecommons.org/licenses/by/2.0/"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File%3AFlorence_panorama_as_seen_from_The_Piazza_Michelangelo.jpg"
+      license: "cc-by-2.0"
+      checked: 2026-10-30
+      note: "Daylight panorama with Duomo, Palazzo Vecchio, Ponte Vecchio. A few tiny people and a car at left. Sky cropped, 1600 px."
+seville:
+  name: Seville
+  country: Spain
+  rank: 17
+  status: planned
+  photos:
+    - file: "/photos/cities/seville.jpg"
+      alt: "The Guadalquivir river in Seville on a clear day, with the colorful houses of Triana and the Isabel II bridge"
+      credit: "Alvesgaspar / Wikimedia Commons, CC BY-SA 4.0"
+      creditUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Seville_April_2019-9.jpg"
+      license: "cc-by-sa-4.0"
+      checked: 2026-10-31
+      note: "Taken 2019-04-13; categories Views of Seville, Embankments of Guadalquivir in Seville. Clear daylight, whole riverfront with Triana and the Puente de Isabel II; replaces the hazy Alcázar-from-Giralda shot. No people, no logos. Judgement call: the Torre Sevilla skyscraper stands at the right, so this is a river-and-Triana view, not a cathedral view; the Giralda is tiny at the bridge end. Other candidates (Gzzz views from Torre del Oro, Plaza de España, Giralda rooftop views) were listed but their previews could not be opened, so they were not compared. Cropped 10% off the bottom (water), 1600 px."
+copenhagen:
+  name: Copenhagen
+  country: Denmark
+  rank: 18
+  status: planned
+  photos:
+    - file: "/photos/cities/copenhagen.jpg"
+      alt: "Colorful 17th-century townhouses and wooden sailing ships along the Nyhavn canal in Copenhagen on a sunny day"
+      credit: "kallerna / Wikimedia Commons, CC BY-SA 4.0"
+      creditUrl: "https://commons.wikimedia.org/wiki/User:Kallerna"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Nyhavn_Copenhagen_2.jpg"
+      license: "cc-by-sa-4.0"
+      checked: 2026-10-30
+      note: "Viewed at 1920 px. Nyhavn is the classic Copenhagen waterfront; sunny, sharp, no faces as subject (diners are small and distant), Nyhavn lettering on a facade is incidental. Resized to 1600 px, not cropped."
+edinburgh:
+  name: Edinburgh
+  country: United Kingdom
+  rank: 19
+  status: planned
+  photos:
+    - file: "/photos/cities/edinburgh.jpg"
+      alt: "An Old Town street in Edinburgh with stone tenements and colored bunting overhead"
+      credit: "Oleksiy Yeshtokyn / Pexels"
+      creditUrl: "https://www.pexels.com/@oleksiy-yeshtokyn-2147541276/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/charming-edinburgh-street-scene-with-colorful-bunting-37076511/"
+      license: "pexels"
+      checked: 2026-10-30
+      note: "Chosen by the user (Pexels link, 2026-10-30); looked at before use: no faces as subject, no logo as subject."
+dublin:
+  name: Dublin
+  country: Ireland
+  rank: 20
+  status: planned
+  photos:
+    - file: "/photos/cities/dublin.jpg"
+      alt: "The white cast-iron Ha'penny Bridge over the River Liffey in Dublin under a blue sky with clouds"
+      credit: "Chris Morgan / Wikimedia Commons, CC BY-SA 2.0"
+      creditUrl: "https://commons.wikimedia.org/wiki/User:Chris_Morgan_(geograph)"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Ha'penny_Bridge,_Dublin_-_geograph.org.uk_-_5163539.jpg"
+      license: "cc-by-sa-2.0"
+      checked: 2026-10-30
+      note: "Viewed at 1920 px. Ha'penny Bridge matches the file title and description. Sunny; walkers on the bridge are small silhouettes, not the subject. Replaced a Liffey view with Pride flags and heavy cloud. Resized to 1600 px, not cropped."
+porto:
+  name: Porto
+  country: Portugal
+  rank: 21
+  status: planned
+  photos:
+    - file: "/photos/cities/porto.jpg"
+      alt: "The Ribeira waterfront in Porto seen across the Douro river, with rabelo boats and stacked red-roofed houses"
+      credit: "Krzysztof Golik / Wikimedia Commons, CC BY-SA 4.0"
+      creditUrl: "https://commons.wikimedia.org/wiki/User:Krzysztof_Golik"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Ribeira_from_Dom_Luis_I_bridge_(4).jpg"
+      license: "cc-by-sa-4.0"
+      checked: 2026-10-30
+      note: "Viewed at 1920 px. Matches the Commons description (Ribeira from Dom Luis I bridge, Porto). Daylight, clear sky, crowds distant, no logos as subject. Resized to 1600 px, not cropped."
+bruges:
+  name: Bruges
+  country: Belgium
+  rank: 22
+  status: planned
+  photos:
+    - file: "/photos/cities/bruges.jpg"
+      alt: "A canal in Bruges with a tour boat, brick houses with stepped gables and Gothic spires"
+      credit: "Cristian Salinas Cisternas / Pexels"
+      creditUrl: "https://www.pexels.com/@icarus/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/people-on-boat-on-river-in-old-town-5612487/"
+      license: "pexels"
+      checked: 2026-10-30
+      note: "Chosen by the user (Pexels link, 2026-10-30); looked at before use: no faces as subject, no logo as subject."
+krakow:
+  name: Kraków
+  country: Poland
+  rank: 23
+  status: live
+  pitch: "Wawel Hill, the Main Market Square and Schindler's Factory, walkable in one long day from the Barbican to Podgórze."
+  photos:
+    - file: "/photos/cities/krakow.jpg"
+      alt: "Wawel Cathedral and the royal castle courtyard in Kraków on a sunny day"
+      credit: "Sergei Gussev / Pexels"
+      creditUrl: "https://www.pexels.com/@sergei/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/wawel-cathedral-in-krakow-on-a-sunny-day-39632739/"
+      license: "pexels"
+      checked: 2026-10-30
+      note: "Chosen by the user (Pexels link, 2026-10-30); looked at before use: no faces as subject, no logo as subject."
+dubrovnik:
+  name: Dubrovnik
+  country: Croatia
+  rank: 24
+  status: planned
+  photos:
+    - file: "/photos/cities/dubrovnik.jpg"
+      alt: "Aerial view of the walled Old Town of Dubrovnik with orange roofs on a rocky headland above the Adriatic Sea"
+      credit: "dronepicr / Wikimedia Commons, CC BY 2.0"
+      creditUrl: "https://commons.wikimedia.org/wiki/User:Dronepicr"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Steep_coast_near_the_city_wall_in_the_Old_Town_of_Dubrovnik,_Croatia_(48613191222).jpg"
+      license: "cc-by-2.0"
+      checked: 2026-10-30
+      note: "Viewed at 1920 px. Aerial of the walls and Old Town, daylight; light haze at the top edge. No people as subject. Resized to 1600 px, not cropped."
+stockholm:
+  name: Stockholm
+  country: Sweden
+  rank: 25
+  status: planned
+  photos:
+    - file: "/photos/cities/stockholm.jpg"
+      alt: "Riddarholmen Church spire and the Gamla stan waterfront across the water in Stockholm"
+      credit: "Vish Pix / Pexels"
+      creditUrl: "https://www.pexels.com/@vishpix/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/view-on-stockholm-24022780/"
+      license: "pexels"
+      checked: 2026-10-30
+      note: "Chosen by the user (Pexels link, 2026-10-30); looked at before use: no faces as subject, no logo as subject."
+tallinn:
+  name: Tallinn
+  country: Estonia
+  rank: 26
+  status: planned
+  photos:
+    - file: "/photos/cities/tallinn.jpg"
+      alt: "Tallinn Old Town in winter: red-roofed wall towers and the spire of St. Olaf's Church"
+      credit: "Cheyenne Olander / Pexels"
+      creditUrl: "https://www.pexels.com/@cheyenne-olander-188976496/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/winter-view-of-tallinn-old-town-with-towers-and-rooftops-39281349/"
+      license: "pexels"
+      checked: 2026-10-30
+      note: "Chosen by the user (Pexels link, 2026-10-30); looked at before use: no faces as subject, no logo as subject."
+warsaw:
+  name: Warsaw
+  country: Poland
+  rank: 27
+  status: planned
+  photos:
+    - file: "/photos/cities/warsaw.jpg"
+      alt: "Castle Square in Warsaw's Old Town with Sigismund's Column and colorful houses"
+      credit: "Ganijon Matkarimov / Pexels"
+      creditUrl: "https://www.pexels.com/@walker/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/colorful-warsaw-old-town-square-during-daytime-37368854/"
+      license: "pexels"
+      checked: 2026-10-30
+      note: "Chosen by the user (Pexels link, 2026-10-30); looked at before use: no faces as subject, no logo as subject."
+ljubljana:
+  name: Ljubljana
+  country: Slovenia
+  rank: 28
+  status: planned
+  photos:
+    - file: "/photos/cities/ljubljana.jpg"
+      alt: "Ljubljana's old town rooftops and pink Franciscan church below the castle on its wooded hill"
+      credit: "detait / Pexels"
+      creditUrl: "https://www.pexels.com/@detait/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/panorama-of-ljubljana-old-town-with-a-castle-on-a-hill-6594360/"
+      license: "pexels"
+      checked: 2026-10-30
+      note: "Chosen by the user (Pexels link, 2026-10-30); looked at before use: no faces as subject, no logo as subject."
+salzburg:
+  name: Salzburg
+  country: Austria
+  rank: 29
+  status: planned
+  photos:
+    - file: "/photos/cities/salzburg.jpg"
+      alt: "Salzburg's old town from above, with the cathedral domes, the Salzach river and hills behind"
+      credit: "Alvin Xue / Pexels"
+      creditUrl: "https://www.pexels.com/@alvin-xue-124362441/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/aerial-view-of-city-buildings-10126207/"
+      license: "pexels"
+      checked: 2026-10-30
+      note: "Chosen by the user (Pexels link, 2026-10-30); looked at before use: no faces as subject, no logo as subject."
+vilnius:
+  name: Vilnius
+  country: Lithuania
+  rank: 30
+  status: planned
+  photos:
+    - file: "/photos/cities/vilnius.jpg"
+      alt: "Red-tiled roofs of Vilnius Old Town seen from the bell tower of St. John's Church, with St. Anne's Church and wooded hills behind"
+      credit: "Karmen media / Wikimedia Commons, CC BY-SA 3.0"
+      creditUrl: "https://commons.wikimedia.org/wiki/User:Karmen_media"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Vilnius_old_town_2.JPG"
+      license: "cc-by-sa-3.0"
+      checked: 2026-10-30
+      note: "Viewed at 1920 px. Commons description: Old Town panorama from the St. John's bell tower. Daylight, overcast sky, no faces or logos as subject. Resized to 1600 px, not cropped."
+riga:
+  name: Riga
+  country: Latvia
+  rank: 31
+  status: planned
+  photos:
+    - file: "/photos/cities/riga.jpg"
+      alt: "Riga's old town roofs and church towers from above, with the Daugava river behind"
+      credit: "Boris K. / Pexels"
+      creditUrl: "https://www.pexels.com/@borisk/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/aerial-view-of-riga-latvia-s-historic-center-33830451/"
+      license: "pexels"
+      checked: 2026-10-30
+      note: "Chosen by the user (Pexels link, 2026-10-30); looked at before use: no faces as subject, no logo as subject."
+geneva:
+  name: Geneva
+  country: Switzerland
+  rank: 32
+  status: planned
+  photos:
+    - file: "/photos/cities/geneva.jpg"
+      alt: "The Jet d'Eau fountain with a rainbow over Lake Geneva, with the city shore behind"
+      credit: "Toba Oduwaiye / Pexels"
+      creditUrl: "https://www.pexels.com/@toba-oduwaiye-151630379/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/jet-d-eau-with-rainbow-in-geneva-switzerland-36700766/"
+      license: "pexels"
+      checked: 2026-10-30
+      note: "Chosen by the user (Pexels link, 2026-10-30); looked at before use: no faces as subject, no logo as subject."
+cologne:
+  name: Cologne
+  country: Germany
+  rank: 33
+  status: planned
+  photos:
+    - file: "/photos/cities/cologne.jpg"
+      alt: "Cologne Cathedral and the lit Hohenzollern Bridge over the Rhine at dusk"
+      credit: "Renato Dehnhardt / Pexels"
+      creditUrl: "https://www.pexels.com/@rawnato/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/night-cityscape-of-cologne-germany-18883682/"
+      license: "pexels"
+      checked: 2026-10-30
+      note: "Chosen by the user (Pexels link, 2026-10-30); looked at before use: no faces as subject, no logo as subject."
+brussels:
+  name: Brussels
+  country: Belgium
+  rank: 34
+  status: planned
+  photos:
+    - file: "/photos/cities/brussels.jpg"
+      alt: "Wide view of the Grand-Place in Brussels with the Town Hall tower, gilded guildhalls and the King's House"
+      credit: "Celuici / Wikimedia Commons, CC BY-SA 4.0"
+      creditUrl: "https://commons.wikimedia.org/wiki/User:Celuici"
+      source: "wikimedia"
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Grand-Place,_Brussels_-_panorama,_June_2018.jpg"
+      license: "cc-by-sa-4.0"
+      checked: 2026-10-30
+      note: "Viewed at 1920 px. Stitched panorama (disclosed in the file description); overcast but daylight, recognizable Town Hall and guildhalls. Visitors are small and not the subject; shop signs are incidental. Resized to 1600 px, not cropped."
+zurich:
+  name: Zurich
+  country: Switzerland
+  rank: 35
+  status: planned
+  photos:
+    - file: "/photos/cities/zurich.jpg"
+      alt: "Zurich from above: the Limmat river, a stone bridge and the old town with the Grossmünster towers"
+      credit: "OConnor Studios / Pexels"
+      creditUrl: "https://www.pexels.com/@oconnor/"
+      source: "pexels"
+      sourceUrl: "https://www.pexels.com/photo/aerial-view-of-zurich-cityscape-with-river-and-historic-buildings-28445206/"
+      license: "pexels"
+      checked: 2026-10-30
+      note: "Chosen by the user (Pexels link, 2026-10-30); looked at before use: no faces as subject, no logo as subject."
