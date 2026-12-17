@@ -2,7 +2,7 @@
 city: krakow
 slug: krakow-new-years-eve
 type: plan-for
-status: draft
+status: reviewed
 title: "Kraków New Year's Eve 2026: fireworks, square, trams"
 description: "New Year's Eve 2026 in Kraków: the square, fireworks, what is open, and trams on Dec 31 and Jan 1."
 question: "I'm in Kraków on Dec 31: is there a free party on the Main Market Square, are fireworks allowed, what's open, and how do I get home?"
@@ -50,7 +50,7 @@ facts:
     status: verified-online
     note: "Full text opened 2026-12-17."
   mpkTimetables:
-    value: "Dec 28–31, 2026: weekday timetables. Jan 1, 2027: holiday timetables; trams 5 and 13 start at about 13:30/14:00; lines 104, 137, 168, 191 and 578 are suspended. The announcement lists no night lines or extra New Year's Eve service."
+    value: "Dec 28–31, 2026: weekday timetables, with lines 49, 116, 132, 146, 156 and 420 suspended. Jan 1, 2027: holiday timetables; trams 5 and 13 start at about 13:30/14:00; lines 104, 137, 168, 191 and 578 are suspended. The announcement lists no night lines or extra New Year's Eve service."
     source: "https://mpk.krakow.pl/announcement/107"
     checked: 2026-12-17
     status: verified-online
@@ -109,11 +109,11 @@ faq:
   - q: "Is there a free New Year's Eve concert on the Main Market Square in 2026?"
     a: "No program is published yet. As of Dec 17, krakow.pl lists no 2026/27 stage, artists or times for the square. The city ran free events there in 2017/18. Check the city's news page on Dec 31 before you plan around a concert."
   - q: "Are fireworks banned in Kraków on New Year's Eve 2026?"
-    a: "Press reports say the city ban is gone. Notes from Poland and RMF24 report that a court declared resolution XLI/846/25 invalid. Notes from Poland says the city did not appeal. No city notice for this New Year has been found, so check before you light anything."
+    a: "Press reports say the city ban is gone. Notes from Poland and RMF24 report that a court struck down the November 2025 ban. Notes from Poland says the city did not appeal. No city notice for this New Year has been found, so check before you light anything."
   - q: "What is open in Kraków on Jan 1, 2027?"
     a: "Schindler's Factory and the Rynek Underground are closed on Jan 1, and both close at 15:00 on Dec 31. The Christmas market runs until Jan 1, 2027, but its hours are not published. Check Wawel's site for Dec 31 and Jan 1 before you go up the hill."
   - q: "How do you get home in Kraków after midnight on New Year's Eve?"
-    a: "Trams and buses run on weekday timetables on Dec 31. MPK's holiday announcement lists no night lines or extra service for New Year's Eve. On Jan 1, holiday timetables apply, and trams 5 and 13 start only at about 13:30. Plan a taxi or a walk home."
+    a: "Trams and buses run on weekday timetables on Dec 31. MPK's holiday announcement lists no night lines or extra service for New Year's Eve. On Jan 1, holiday timetables apply, and trams 5 and 13 start only at about 13:30–14:00. Plan a taxi or a walk home."
 sources:
   - title: "City of Kraków: Sylwester w Krakowie, four places and four stages (2017/18 edition)"
     url: "https://krakow.pl/aktualnosci/215081,31,komunikat,_sylwester_w_krakowie____cztery_miejsca_i_cztery_sceny.html"
@@ -161,7 +161,7 @@ The Christmas market on the square runs until Jan 1. Its daily hours are not pub
 
 ## Getting home after midnight
 
-MPK Kraków has one announcement for the holiday season, "Funkcjonowanie KMK w okresie świąteczno-noworocznym". It covers Dec 23, 2026 to Jan 6, 2027. On Dec 31 trams and buses run on weekday timetables, and it lists no night lines or extra service. On Jan 1 holiday timetables apply. Trams 5 and 13 start only at about 13:30, and five bus lines are suspended.
+MPK Kraków has one announcement for the holiday season, "Funkcjonowanie KMK w okresie świąteczno-noworocznym". It covers Dec 23, 2026 to Jan 6, 2027. On Dec 31 trams and buses run on weekday timetables, and it lists no night lines or extra service. On Jan 1 holiday timetables apply. Trams 5 and 13 start only at about 13:30–14:00, and five bus lines are suspended.
 
 Plan the way back before midnight. If you stay in the Old Town, you can walk back. For anything farther, book a taxi early.
 
