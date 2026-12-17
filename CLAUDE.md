@@ -24,9 +24,9 @@ src/pages/                                page templates and URLs
 src/styles/tokens.css                     design tokens from Figma (var(--qg-…))
 scripts/lint-content.mjs                  deterministic text and fact checks
 scripts/audit-seo.mjs                     SEO/GEO checks of the built site in dist/
-.claude/skills/                           editorial-standard, natural-writing, fact-check, seo-geo, platform-rules, photos
+.claude/skills/                           editorial-standard, natural-writing, content-selection (topics + depth, topic maps), fact-check, seo-geo, platform-rules, photos
 scripts/ai-tells.mjs                      banned AI-writing words and patterns (used by the lint and the natural-writing skill)
-.claude/agents/                           writer, reviewer, scout (places), photo-editor (photos), qa-tech, qa-ui (testers)
+.claude/agents/                           curator (what to write next, briefs), writer, reviewer, scout (places), photo-editor (photos), qa-tech, qa-ui (testers)
 scripts/qa.mjs                            browser QA of the built site (status, JS errors, overflow, axe WCAG 2.2 AA, 404)
 qa/figma-map.json                         Figma frame for each page, and known differences (used by qa-ui)
 scripts/find-photos.mjs                   photo candidates from Wikimedia Commons and Pexels (PEXELS_API_KEY)
@@ -63,6 +63,7 @@ No feature is built in code without an approved design. Planned features are in 
 
 ## Workflow for content
 
+0. Curator agent picks topics with the `content-selection` skill and writes briefs (topic map in its `references/`).
 1. Writer agent edits files from a brief → `status: draft`.
 2. `npm run lint:content`, `npm run build` and `npm run audit:seo` pass.
 3. Reviewer agent (separate context) returns PASS/FAIL. On PASS set `status: reviewed`.
